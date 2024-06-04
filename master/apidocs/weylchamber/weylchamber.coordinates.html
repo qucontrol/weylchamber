@@ -1,0 +1,554 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>weylchamber.coordinates &mdash; weylchamber 0.6.0+dev (fb5da89) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" href="../../_static/mycss.css" type="text/css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=37b9631f"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/docs-versions-menu.js?v=2187e224"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "macros": {"tr": "\\operatorname{tr}", "diag": "\\operatorname{diag}", "abs": "\\operatorname{abs}", "pop": "\\operatorname{pop}", "ee": "\\text{e}", "ii": "\\text{i}", "aux": "\\text{aux}", "opt": "\\text{opt}", "tgt": "\\text{tgt}", "init": "\\text{init}", "lab": "\\text{lab}", "rwa": "\\text{rwa}", "bra": ["\\langle#1\\vert", 1], "ket": ["\\vert#1\\rangle", 1], "Bra": ["\\left\\langle#1\\right\\vert", 1], "Braket": ["\\left\\langle #1\\vphantom{#2} \\mid #2\\vphantom{#1}\\right\\rangle", 2], "ketbra": ["\\vert#1\\rangle\\!\\langle#2\\vert", 2], "Ket": ["\\left\\vert#1\\right\\rangle", 1], "mat": ["\\mathbf{#1}", 1], "op": ["\\hat{#1}", 1], "Op": ["\\hat{#1}", 1], "dd": "\\,\\text{d}", "daggered": "^{\\dagger}", "transposed": "^{\\text{T}}", "Liouville": "\\mathcal{L}", "DynMap": "\\mathcal{E}", "identity": "\\mathbf{1}", "Norm": ["\\left\\lVert#1\\right\\rVert", 1], "norm": ["\\lVert#1\\rVert", 1], "Abs": ["\\left\\vert#1\\right\\vert", 1], "avg": ["\\langle#1\\rangle", 1], "Avg": ["\\left\\langle#1\\right\\rangle", 1], "AbsSq": ["\\left\\vert#1\\right\\vert^2", 1], "Re": "\\operatorname{Re}", "Im": "\\operatorname{Im}", "Real": "\\mathbb{R}", "Complex": "\\mathbb{C}", "Integer": "\\mathbb{N}"}}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="weylchamber.gates" href="weylchamber.gates.html" />
+    <link rel="prev" title="weylchamber.cartan_decomposition" href="weylchamber.cartan_decomposition.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="../../index.html" class="icon icon-home">
+    weylchamber
+  </a>
+
+  <div class="version">
+    v0.6.0+dev
+  </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#usage">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#development">Development</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="weylchamber.html">API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="weylchamber.html#classes">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weylchamber.html#functions">Functions</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="weylchamber.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="weylchamber.cartan_decomposition.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.cartan_decomposition</span></code></a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.coordinates</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#module-contents">Module Contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="weylchamber.gates.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.gates</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="weylchamber.local_invariants.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.local_invariants</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="weylchamber.perfect_entanglers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.perfect_entanglers</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="weylchamber.prec.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.prec</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="weylchamber.visualize.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.visualize</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../authors.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">weylchamber</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="weylchamber.html">API</a> &raquo;</li>
+        
+      <li><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.coordinates</span></code></li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="module-weylchamber.coordinates">
+<span id="weylchamber-coordinates"></span><h1><a class="reference internal" href="#module-weylchamber.coordinates" title="weylchamber.coordinates"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.coordinates</span></code></a><a class="headerlink" href="#module-weylchamber.coordinates" title="Link to this heading"></a></h1>
+<p>Weyl chamber coordinates of two-qubit gates, and Weyl chamber regions.</p>
+<p>All Weyl chamber coordinates <span class="math notranslate nohighlight">\((c_1, c_2, c_3)\)</span> are in units of π.</p>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<section id="functions">
+<h3>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h3>
+<table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#weylchamber.coordinates.c1c2c3" title="weylchamber.coordinates.c1c2c3"><code class="xref py py-obj docutils literal notranslate"><span class="pre">c1c2c3</span></code></a></p></td>
+<td><p>Calculate the Weyl chamber coordinates <span class="math notranslate nohighlight">\((c_1, c_2, c_3)\)</span>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#weylchamber.coordinates.canonical_gate" title="weylchamber.coordinates.canonical_gate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">canonical_gate</span></code></a></p></td>
+<td><p>Return the canonical gate for the given <span class="math notranslate nohighlight">\((c_1, c_2, c_3)\)</span>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#weylchamber.coordinates.from_magic" title="weylchamber.coordinates.from_magic"><code class="xref py py-obj docutils literal notranslate"><span class="pre">from_magic</span></code></a></p></td>
+<td><p>Convert <code class="docutils literal notranslate"><span class="pre">A</span></code> from the “magic” Bell basis to the canonical basis.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#weylchamber.coordinates.point_in_region" title="weylchamber.coordinates.point_in_region"><code class="xref py py-obj docutils literal notranslate"><span class="pre">point_in_region</span></code></a></p></td>
+<td><p>Check if <span class="math notranslate nohighlight">\((c_1, c_2, c_3)\)</span> is in the given region of the Weyl chamber.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#weylchamber.coordinates.point_in_weyl_chamber" title="weylchamber.coordinates.point_in_weyl_chamber"><code class="xref py py-obj docutils literal notranslate"><span class="pre">point_in_weyl_chamber</span></code></a></p></td>
+<td><p>Check if the coordinates <span class="math notranslate nohighlight">\((c_1, c_2, c_3)\)</span> are inside the Weyl chamber.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#weylchamber.coordinates.random_gate" title="weylchamber.coordinates.random_gate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">random_gate</span></code></a></p></td>
+<td><p>Return a random two-qubit gate.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#weylchamber.coordinates.random_weyl_point" title="weylchamber.coordinates.random_weyl_point"><code class="xref py py-obj docutils literal notranslate"><span class="pre">random_weyl_point</span></code></a></p></td>
+<td><p>Return a random point <span class="math notranslate nohighlight">\((c_1, c_2, c_3)\)</span> in the Weyl chamber.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#weylchamber.coordinates.to_magic" title="weylchamber.coordinates.to_magic"><code class="xref py py-obj docutils literal notranslate"><span class="pre">to_magic</span></code></a></p></td>
+<td><p>Convert <code class="docutils literal notranslate"><span class="pre">A</span></code> from the canonical basis to the “magic” Bell basis.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#weylchamber.coordinates.weyl_region" title="weylchamber.coordinates.weyl_region"><code class="xref py py-obj docutils literal notranslate"><span class="pre">weyl_region</span></code></a></p></td>
+<td><p>Return the region of the Weyl chamber that the given point is in.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="api">
+<h3>API<a class="headerlink" href="#api" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="weylchamber.coordinates.c1c2c3">
+<span class="sig-prename descclassname"><span class="pre">weylchamber.coordinates.</span></span><span class="sig-name descname"><span class="pre">c1c2c3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">U</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://qutip.readthedocs.io/en/stable/apidoc/quantumobject.html#qutip.core.qobj.Qobj" title="(in QuTiP: Quantum Toolbox in Python v5.4)"><span class="pre">qutip.Qobj</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">numpy.ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ndigits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">DEFAULT_WEYL_PRECISSION</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../_modules/weylchamber/coordinates.html#c1c2c3"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#weylchamber.coordinates.c1c2c3" title="Link to this definition"></a></dt>
+<dd><p>Calculate the Weyl chamber coordinates <span class="math notranslate nohighlight">\((c_1, c_2, c_3)\)</span>.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">U</span></code> (<a class="reference external" href="https://qutip.readthedocs.io/en/stable/apidoc/quantumobject.html#qutip.core.qobj.Qobj" title="(in QuTiP: Quantum Toolbox in Python v5.4)"><code class="xref py py-class docutils literal notranslate"><span class="pre">qutip.Qobj</span></code></a> or <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>): Two-qubit gate, in
+the canonical basis</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ndigits</span></code> (<code class="docutils literal notranslate"><span class="pre">int</span></code>): Number of decimal digits to which to round the
+coordinates, cf. the built-in <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#round" title="(in Python v3.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">round()</span></code></a> function</p></li>
+</ul>
+<p>Returns the tuple <span class="math notranslate nohighlight">\((c_1, c_2, c_3)\)</span> of coordinates (<code class="docutils literal notranslate"><span class="pre">float</span></code>), in units of
+π.</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ValueError</span></code>: If <code class="docutils literal notranslate"><span class="pre">U</span></code> is not a 4×4 matrix</p></li>
+</ul>
+<p>The coordinates are rounded in order to facilitate numerical stability.
+Otherwise, rounding errors would be likely to result in points that are not
+in the Weyl chamber, e.g., <span class="math notranslate nohighlight">\((0.1, 0.0, 10^{-13})\)</span>.</p>
+<p>On the base of the Weyl chamber, <span class="math notranslate nohighlight">\(c_3 = 0\)</span>, the points <span class="math notranslate nohighlight">\((c_1, c_2, 0)\)</span> and
+<span class="math notranslate nohighlight">\((1 - c_1, c_2, 0)\)</span> are locally equivalent. The result is always the point
+with <span class="math notranslate nohighlight">\(c_1 \leq 0.5\)</span>.</p>
+<p>The algorithm is from <a class="reference external" href="https://doi.org/10.1103/PhysRevA.68.052311">Childs et al., Phys. Rev. A 68, 052311
+(2003)</a>.</p>
+<p>Example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="si">%.2f</span><span class="s2"> </span><span class="si">%.2f</span><span class="s2"> </span><span class="si">%.2f</span><span class="s2">"</span> <span class="o">%</span> <span class="n">c1c2c3</span><span class="p">(</span><span class="n">qutip</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">gates</span><span class="o">.</span><span class="n">cnot</span><span class="p">()))</span>
+<span class="go">0.50 0.00 0.00</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="si">%.2f</span><span class="s2"> </span><span class="si">%.2f</span><span class="s2"> </span><span class="si">%.2f</span><span class="s2">"</span> <span class="o">%</span> <span class="n">c1c2c3</span><span class="p">(</span><span class="n">canonical_gate</span><span class="p">(</span><span class="mf">0.75</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mi">0</span><span class="p">)))</span>
+<span class="go">0.25 0.25 0.00</span>
+
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="weylchamber.coordinates.canonical_gate">
+<span class="sig-prename descclassname"><span class="pre">weylchamber.coordinates.</span></span><span class="sig-name descname"><span class="pre">canonical_gate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">c1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">c2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">c3</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://qutip.readthedocs.io/en/stable/apidoc/quantumobject.html#qutip.core.qobj.Qobj" title="(in QuTiP: Quantum Toolbox in Python v5.4)"><span class="pre">qutip.Qobj</span></a></span></span><a class="reference internal" href="../../_modules/weylchamber/coordinates.html#canonical_gate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#weylchamber.coordinates.canonical_gate" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical gate for the given <span class="math notranslate nohighlight">\((c_1, c_2, c_3)\)</span>.</p>
+<p>The canonical gate is defined as</p>
+<div class="math notranslate nohighlight">
+\[\Op{A} = e^{i \frac{\pi}{2} \left(
+    c_1 \Op{\sigma}_x \Op{\sigma}_x +
+    c_2 \Op{\sigma}_y \Op{\sigma}_y +
+    c_3 \Op{\sigma}_z \Op{\sigma}_z \right)}\]</div>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">c1</span></code>, <code class="docutils literal notranslate"><span class="pre">c2</span></code>, <code class="docutils literal notranslate"><span class="pre">c3</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>): Weyl chamber coordinates, in units of π</p></li>
+</ul>
+<p>Returns the gate <span class="math notranslate nohighlight">\(\Op{A}\)</span> (<a class="reference external" href="https://qutip.readthedocs.io/en/stable/apidoc/quantumobject.html#qutip.core.qobj.Qobj" title="(in QuTiP: Quantum Toolbox in Python v5.4)"><code class="xref py py-class docutils literal notranslate"><span class="pre">qutip.Qobj</span></code></a>).</p>
+<p>Example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">0.707107</span><span class="p">,</span> <span class="mf">0.707107</span><span class="n">j</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">gate</span> <span class="o">=</span> <span class="n">qutip</span><span class="o">.</span><span class="n">Qobj</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="p">[[</span><span class="n">a</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">b</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">a</span><span class="p">]],</span>
+<span class="gp">... </span>    <span class="n">dims</span><span class="o">=</span><span class="p">[[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">]],</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">U</span> <span class="o">=</span> <span class="n">canonical_gate</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">assert</span> <span class="p">(</span><span class="n">U</span> <span class="o">-</span> <span class="n">gate</span><span class="p">)</span><span class="o">.</span><span class="n">norm</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">1e-5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">c1c2c3</span><span class="p">(</span><span class="n">U</span><span class="p">))</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])))</span> <span class="o">&lt;</span> <span class="mf">1e-15</span>
+
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="weylchamber.coordinates.from_magic">
+<span class="sig-prename descclassname"><span class="pre">weylchamber.coordinates.</span></span><span class="sig-name descname"><span class="pre">from_magic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">A</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://qutip.readthedocs.io/en/stable/apidoc/quantumobject.html#qutip.core.qobj.Qobj" title="(in QuTiP: Quantum Toolbox in Python v5.4)"><span class="pre">qutip.Qobj</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">numpy.ndarray</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://qutip.readthedocs.io/en/stable/apidoc/quantumobject.html#qutip.core.qobj.Qobj" title="(in QuTiP: Quantum Toolbox in Python v5.4)"><span class="pre">qutip.Qobj</span></a></span></span><a class="reference internal" href="../../_modules/weylchamber/coordinates.html#from_magic"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#weylchamber.coordinates.from_magic" title="Link to this definition"></a></dt>
+<dd><p>Convert <code class="docutils literal notranslate"><span class="pre">A</span></code> from the “magic” Bell basis to the canonical basis.</p>
+<p>This is the inverse of <a class="reference internal" href="#weylchamber.coordinates.to_magic" title="weylchamber.coordinates.to_magic"><code class="xref py py-func docutils literal notranslate"><span class="pre">to_magic()</span></code></a>.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">A</span></code> (<a class="reference external" href="https://qutip.readthedocs.io/en/stable/apidoc/quantumobject.html#qutip.core.qobj.Qobj" title="(in QuTiP: Quantum Toolbox in Python v5.4)"><code class="xref py py-class docutils literal notranslate"><span class="pre">qutip.Qobj</span></code></a> or <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>): Two-qubit gate in
+the “magic” Bell basis</p></li>
+</ul>
+<p>Returns the gate in the canonical basis (<a class="reference external" href="https://qutip.readthedocs.io/en/stable/apidoc/quantumobject.html#qutip.core.qobj.Qobj" title="(in QuTiP: Quantum Toolbox in Python v5.4)"><code class="xref py py-class docutils literal notranslate"><span class="pre">qutip.Qobj</span></code></a>).</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ValueError</span></code>: If <code class="docutils literal notranslate"><span class="pre">A</span></code> is not a 4×4 matrix</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="weylchamber.coordinates.point_in_region">
+<span class="sig-prename descclassname"><span class="pre">weylchamber.coordinates.</span></span><span class="sig-name descname"><span class="pre">point_in_region</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">region</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">c1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">c2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">c3</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_weyl</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-12</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="reference internal" href="../../_modules/weylchamber/coordinates.html#point_in_region"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#weylchamber.coordinates.point_in_region" title="Link to this definition"></a></dt>
+<dd><p>Check if <span class="math notranslate nohighlight">\((c_1, c_2, c_3)\)</span> is in the given region of the Weyl chamber.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">region</span></code> (<code class="docutils literal notranslate"><span class="pre">str</span></code>): Name of the region, see below</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">c1</span></code>, <code class="docutils literal notranslate"><span class="pre">c2</span></code>, <code class="docutils literal notranslate"><span class="pre">c3</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code> or array-like): Weyl chamber coordinates, in
+units of π</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">check_weyl</span></code> (<code class="docutils literal notranslate"><span class="pre">bool</span></code>): If <code class="docutils literal notranslate"><span class="pre">True</span></code>, raise an exception for any points
+outside of the Weyl chamber</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tol</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>): Tolerance for numerical errors in the coordinates, see
+<a class="reference internal" href="#weylchamber.coordinates.point_in_weyl_chamber" title="weylchamber.coordinates.point_in_weyl_chamber"><code class="xref py py-func docutils literal notranslate"><span class="pre">point_in_weyl_chamber()</span></code></a></p></li>
+</ul>
+<p>The possible values for <code class="docutils literal notranslate"><span class="pre">region</span></code> are</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">'W0'</span></code>: between the origin O and the perfect entanglers polyhedron</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'W0*'</span></code>: between the point A1 and the perfect entanglers polyhedron</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'W1'</span></code>: between the point A3 (SWAP) and the perfect entanglers polyhedron</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'PE'</span></code>: inside the perfect entanglers polyhedron</p></li>
+</ul>
+<p>Points on the surface of the perfect entanglers polyhedron are in the
+region <code class="docutils literal notranslate"><span class="pre">'PE'</span></code>. Points outside of the Weyl chamber are not in any region.</p>
+<p>Returns whether the point is in the <code class="docutils literal notranslate"><span class="pre">region</span></code> (<code class="docutils literal notranslate"><span class="pre">bool</span></code>). If the coordinates
+are array-like, returns a boolean <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>.</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ValueError</span></code>: If <code class="docutils literal notranslate"><span class="pre">region</span></code> is not one of the possible values, or if
+<code class="docutils literal notranslate"><span class="pre">check_weyl</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code> and any points are outside of the Weyl chamber</p></li>
+</ul>
+<p>Examples:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">weylchamber.visualize</span><span class="w"> </span><span class="kn">import</span> <span class="n">WeylChamber</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_in_region</span><span class="p">(</span><span class="s1">'W0'</span><span class="p">,</span> <span class="o">*</span><span class="n">WeylChamber</span><span class="o">.</span><span class="n">O</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_in_region</span><span class="p">(</span><span class="s1">'W0'</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_in_region</span><span class="p">(</span><span class="s1">'W0'</span><span class="p">,</span> <span class="o">*</span><span class="n">WeylChamber</span><span class="o">.</span><span class="n">L</span><span class="p">)</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_in_region</span><span class="p">(</span><span class="s1">'W0'</span><span class="p">,</span> <span class="o">*</span><span class="n">WeylChamber</span><span class="o">.</span><span class="n">Q</span><span class="p">)</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_in_region</span><span class="p">(</span><span class="s1">'PE'</span><span class="p">,</span> <span class="o">*</span><span class="n">WeylChamber</span><span class="o">.</span><span class="n">Q</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_in_region</span><span class="p">(</span><span class="s1">'W0*'</span><span class="p">,</span> <span class="o">*</span><span class="n">WeylChamber</span><span class="o">.</span><span class="n">A1</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_in_region</span><span class="p">(</span><span class="s1">'W0*'</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_in_region</span><span class="p">(</span><span class="s1">'W1'</span><span class="p">,</span> <span class="o">*</span><span class="n">WeylChamber</span><span class="o">.</span><span class="n">A3</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_in_region</span><span class="p">(</span><span class="s1">'W1'</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_in_region</span><span class="p">(</span><span class="s1">'W1'</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_in_region</span><span class="p">(</span><span class="s1">'PE'</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="go">True</span>
+
+</pre></div>
+</div>
+<p>The function may also be applied to arrays:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">res</span> <span class="o">=</span> <span class="n">point_in_region</span><span class="p">(</span><span class="s1">'W1'</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">res</span> <span class="o">==</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">]))</span>
+
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="weylchamber.coordinates.point_in_weyl_chamber">
+<span class="sig-prename descclassname"><span class="pre">weylchamber.coordinates.</span></span><span class="sig-name descname"><span class="pre">point_in_weyl_chamber</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">c1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">c2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">c3</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">raise_exception</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-12</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="reference internal" href="../../_modules/weylchamber/coordinates.html#point_in_weyl_chamber"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#weylchamber.coordinates.point_in_weyl_chamber" title="Link to this definition"></a></dt>
+<dd><p>Check if the coordinates <span class="math notranslate nohighlight">\((c_1, c_2, c_3)\)</span> are inside the Weyl chamber.</p>
+<p>Points on the surface of the Weyl chamber are inside the Weyl chamber.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">c1</span></code>, <code class="docutils literal notranslate"><span class="pre">c2</span></code>, <code class="docutils literal notranslate"><span class="pre">c3</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code> or array-like): Weyl chamber coordinates, in
+units of π</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">raise_exception</span></code> (<code class="docutils literal notranslate"><span class="pre">bool</span></code>): If <code class="docutils literal notranslate"><span class="pre">True</span></code>, raise an exception if any values
+are outside the Weyl chamber</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tol</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>): Tolerance of all conditions for numerical errors in the
+coordinates. The default value accounts for rounding errors. Use a larger
+value for coordinates with a lower accuracy.</p></li>
+</ul>
+<p>Returns whether the point is inside the Weyl chamber (<code class="docutils literal notranslate"><span class="pre">bool</span></code>). If the
+coordinates are array-like, returns a boolean <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>.</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ValueError</span></code>: If <code class="docutils literal notranslate"><span class="pre">raise_exception</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code> and any values are outside
+the Weyl chamber</p></li>
+</ul>
+<p>Examples:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">BGATE</span> <span class="o">=</span> <span class="n">qutip</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">gates</span><span class="o">.</span><span class="n">berkeley</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_in_weyl_chamber</span><span class="p">(</span><span class="o">*</span><span class="n">c1c2c3</span><span class="p">(</span><span class="n">BGATE</span><span class="p">))</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_in_weyl_chamber</span><span class="p">(</span><span class="o">*</span><span class="n">c1c2c3</span><span class="p">(</span><span class="n">qutip</span><span class="o">.</span><span class="n">identity</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">])))</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_in_weyl_chamber</span><span class="p">(</span><span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">)</span>  <span class="c1"># 1 - 0.9 &lt; 0.1</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_in_weyl_chamber</span><span class="p">(</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.1</span><span class="p">)</span>
+<span class="go">False</span>
+
+</pre></div>
+</div>
+<p>The coordinates may also be array-like:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">res</span> <span class="o">=</span> <span class="n">point_in_weyl_chamber</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">res</span> <span class="o">==</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">]))</span>
+
+</pre></div>
+</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">raise_exception=True</span></code>, points outside of the Weyl chamber are an
+error:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">point_in_weyl_chamber</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">raise_exception</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">... </span><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+<span class="go">(1, 0.5, 0) is not in the Weyl chamber</span>
+
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="weylchamber.coordinates.random_gate">
+<span class="sig-prename descclassname"><span class="pre">weylchamber.coordinates.</span></span><span class="sig-name descname"><span class="pre">random_gate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">region</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://qutip.readthedocs.io/en/stable/apidoc/quantumobject.html#qutip.core.qobj.Qobj" title="(in QuTiP: Quantum Toolbox in Python v5.4)"><span class="pre">qutip.Qobj</span></a></span></span><a class="reference internal" href="../../_modules/weylchamber/coordinates.html#random_gate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#weylchamber.coordinates.random_gate" title="Link to this definition"></a></dt>
+<dd><p>Return a random two-qubit gate.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">region</span></code> (<code class="docutils literal notranslate"><span class="pre">None</span></code> or <code class="docutils literal notranslate"><span class="pre">str</span></code>): If given, the gate will be in the specified
+region of the Weyl chamber</p></li>
+</ul>
+<p>The possible values for <code class="docutils literal notranslate"><span class="pre">region</span></code> are</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">'SQ'</span></code>: single-qubit gates, consisting of the Weyl chamber points O and
+A1</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'PE'</span></code>: polyhedron of perfect entanglers</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'W0'</span></code>: region between the point O and the PE polyhedron</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'W0*'</span></code>: region between the point A1 and the PE polyhedron</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'W1'</span></code>: region between the point A3 (SWAP) and the PE polyhedron</p></li>
+</ul>
+<p>Returns the gate in the canonical basis (<a class="reference external" href="https://qutip.readthedocs.io/en/stable/apidoc/quantumobject.html#qutip.core.qobj.Qobj" title="(in QuTiP: Quantum Toolbox in Python v5.4)"><code class="xref py py-class docutils literal notranslate"><span class="pre">qutip.Qobj</span></code></a>).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="weylchamber.coordinates.random_weyl_point">
+<span class="sig-prename descclassname"><span class="pre">weylchamber.coordinates.</span></span><span class="sig-name descname"><span class="pre">random_weyl_point</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">region</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../_modules/weylchamber/coordinates.html#random_weyl_point"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#weylchamber.coordinates.random_weyl_point" title="Link to this definition"></a></dt>
+<dd><p>Return a random point <span class="math notranslate nohighlight">\((c_1, c_2, c_3)\)</span> in the Weyl chamber.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">region</span></code> (<code class="docutils literal notranslate"><span class="pre">None</span></code> or <code class="docutils literal notranslate"><span class="pre">str</span></code>): If given as one of <code class="docutils literal notranslate"><span class="pre">'W0'</span></code>, <code class="docutils literal notranslate"><span class="pre">'W0*'</span></code>, <code class="docutils literal notranslate"><span class="pre">'W1'</span></code>,
+<code class="docutils literal notranslate"><span class="pre">'PE'</span></code>, the point will be in the specified region of the Weyl chamber,
+see <a class="reference internal" href="#weylchamber.coordinates.point_in_region" title="weylchamber.coordinates.point_in_region"><code class="xref py py-func docutils literal notranslate"><span class="pre">point_in_region()</span></code></a></p></li>
+</ul>
+<p>Returns the tuple <span class="math notranslate nohighlight">\((c_1, c_2, c_3)\)</span> of coordinates (<code class="docutils literal notranslate"><span class="pre">float</span></code>), in units of
+π.</p>
+<p>Example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">,</span> <span class="n">c3</span> <span class="o">=</span> <span class="n">random_weyl_point</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_in_weyl_chamber</span><span class="p">(</span><span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">,</span> <span class="n">c3</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">,</span> <span class="n">c3</span> <span class="o">=</span> <span class="n">random_weyl_point</span><span class="p">(</span><span class="n">region</span><span class="o">=</span><span class="s1">'PE'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_in_region</span><span class="p">(</span><span class="s1">'PE'</span><span class="p">,</span> <span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">,</span> <span class="n">c3</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">,</span> <span class="n">c3</span> <span class="o">=</span> <span class="n">random_weyl_point</span><span class="p">(</span><span class="n">region</span><span class="o">=</span><span class="s1">'W0'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_in_region</span><span class="p">(</span><span class="s1">'W0'</span><span class="p">,</span> <span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">,</span> <span class="n">c3</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">,</span> <span class="n">c3</span> <span class="o">=</span> <span class="n">random_weyl_point</span><span class="p">(</span><span class="n">region</span><span class="o">=</span><span class="s1">'W0*'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_in_region</span><span class="p">(</span><span class="s1">'W0*'</span><span class="p">,</span> <span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">,</span> <span class="n">c3</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">,</span> <span class="n">c3</span> <span class="o">=</span> <span class="n">random_weyl_point</span><span class="p">(</span><span class="n">region</span><span class="o">=</span><span class="s1">'W1'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">point_in_region</span><span class="p">(</span><span class="s1">'W1'</span><span class="p">,</span> <span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">,</span> <span class="n">c3</span><span class="p">)</span>
+<span class="go">True</span>
+
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="weylchamber.coordinates.to_magic">
+<span class="sig-prename descclassname"><span class="pre">weylchamber.coordinates.</span></span><span class="sig-name descname"><span class="pre">to_magic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">A</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://qutip.readthedocs.io/en/stable/apidoc/quantumobject.html#qutip.core.qobj.Qobj" title="(in QuTiP: Quantum Toolbox in Python v5.4)"><span class="pre">qutip.Qobj</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">numpy.ndarray</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://qutip.readthedocs.io/en/stable/apidoc/quantumobject.html#qutip.core.qobj.Qobj" title="(in QuTiP: Quantum Toolbox in Python v5.4)"><span class="pre">qutip.Qobj</span></a></span></span><a class="reference internal" href="../../_modules/weylchamber/coordinates.html#to_magic"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#weylchamber.coordinates.to_magic" title="Link to this definition"></a></dt>
+<dd><p>Convert <code class="docutils literal notranslate"><span class="pre">A</span></code> from the canonical basis to the “magic” Bell basis.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">A</span></code> (<a class="reference external" href="https://qutip.readthedocs.io/en/stable/apidoc/quantumobject.html#qutip.core.qobj.Qobj" title="(in QuTiP: Quantum Toolbox in Python v5.4)"><code class="xref py py-class docutils literal notranslate"><span class="pre">qutip.Qobj</span></code></a> or <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>): Two-qubit gate in
+the canonical basis</p></li>
+</ul>
+<p>Returns the gate in the basis defined by <a class="reference internal" href="weylchamber.gates.html#weylchamber.gates.Qmagic" title="weylchamber.gates.Qmagic"><code class="xref py py-data docutils literal notranslate"><span class="pre">Qmagic</span></code></a>
+(<a class="reference external" href="https://qutip.readthedocs.io/en/stable/apidoc/quantumobject.html#qutip.core.qobj.Qobj" title="(in QuTiP: Quantum Toolbox in Python v5.4)"><code class="xref py py-class docutils literal notranslate"><span class="pre">qutip.Qobj</span></code></a>).</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ValueError</span></code>: If <code class="docutils literal notranslate"><span class="pre">A</span></code> is not a 4×4 matrix</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="weylchamber.coordinates.weyl_region">
+<span class="sig-prename descclassname"><span class="pre">weylchamber.coordinates.</span></span><span class="sig-name descname"><span class="pre">weyl_region</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">c1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">c2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">c3</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_weyl</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-12</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../../_modules/weylchamber/coordinates.html#weyl_region"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#weylchamber.coordinates.weyl_region" title="Link to this definition"></a></dt>
+<dd><p>Return the region of the Weyl chamber that the given point is in.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">c1</span></code>, <code class="docutils literal notranslate"><span class="pre">c2</span></code>, <code class="docutils literal notranslate"><span class="pre">c3</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>): Weyl chamber coordinates, in units of π. Only
+scalar values are accepted.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">check_weyl</span></code> (<code class="docutils literal notranslate"><span class="pre">bool</span></code>): If <code class="docutils literal notranslate"><span class="pre">True</span></code>, raise an exception if the point is
+outside of the Weyl chamber</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tol</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>): Tolerance for numerical errors in the coordinates, see
+<a class="reference internal" href="#weylchamber.coordinates.point_in_weyl_chamber" title="weylchamber.coordinates.point_in_weyl_chamber"><code class="xref py py-func docutils literal notranslate"><span class="pre">point_in_weyl_chamber()</span></code></a></p></li>
+</ul>
+<p>Returns one of <code class="docutils literal notranslate"><span class="pre">'W0'</span></code>, <code class="docutils literal notranslate"><span class="pre">'W0*'</span></code>, <code class="docutils literal notranslate"><span class="pre">'W1'</span></code>, <code class="docutils literal notranslate"><span class="pre">'PE'</span></code> (<code class="docutils literal notranslate"><span class="pre">str</span></code>), see
+<a class="reference internal" href="#weylchamber.coordinates.point_in_region" title="weylchamber.coordinates.point_in_region"><code class="xref py py-func docutils literal notranslate"><span class="pre">point_in_region()</span></code></a>. Points on the surface of the perfect entanglers
+polyhedron are in the region <code class="docutils literal notranslate"><span class="pre">'PE'</span></code>.</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ValueError</span></code>: If <code class="docutils literal notranslate"><span class="pre">check_weyl</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code> and the point is outside of the
+Weyl chamber</p></li>
+</ul>
+<p>Examples:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">weylchamber.visualize</span><span class="w"> </span><span class="kn">import</span> <span class="n">WeylChamber</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">weyl_region</span><span class="p">(</span><span class="o">*</span><span class="n">WeylChamber</span><span class="o">.</span><span class="n">O</span><span class="p">))</span>
+<span class="go">W0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">weyl_region</span><span class="p">(</span><span class="o">*</span><span class="n">WeylChamber</span><span class="o">.</span><span class="n">A1</span><span class="p">))</span>
+<span class="go">W0*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">weyl_region</span><span class="p">(</span><span class="o">*</span><span class="n">WeylChamber</span><span class="o">.</span><span class="n">A3</span><span class="p">))</span>
+<span class="go">W1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">weyl_region</span><span class="p">(</span><span class="o">*</span><span class="n">WeylChamber</span><span class="o">.</span><span class="n">L</span><span class="p">))</span>
+<span class="go">PE</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">weyl_region</span><span class="p">(</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
+<span class="go">W0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">weyl_region</span><span class="p">(</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">))</span>
+<span class="go">W0*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">weyl_region</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="go">PE</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">weyl_region</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">))</span>
+<span class="go">W1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">weyl_region</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="gp">... </span><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+<span class="go">(1, 0.5, 0) is not in the Weyl chamber</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">weyl_region</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">check_weyl</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="go">W0*</span>
+
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="weylchamber.cartan_decomposition.html" class="btn btn-neutral float-left" title="weylchamber.cartan_decomposition" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="weylchamber.gates.html" class="btn btn-neutral float-right" title="weylchamber.gates" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2027, Michael Goerz.
+      <span class="lastupdated">Last updated on Jan 01, 2027.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

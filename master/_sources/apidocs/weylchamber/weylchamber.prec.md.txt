@@ -1,0 +1,37 @@
+# {py:mod}`weylchamber.prec`
+
+```{py:module} weylchamber.prec
+```
+
+```{autodoc2-docstring} weylchamber.prec
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`DEFAULT_WEYL_PRECISSION <weylchamber.prec.DEFAULT_WEYL_PRECISSION>`
+  - ```{autodoc2-docstring} weylchamber.prec.DEFAULT_WEYL_PRECISSION
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} DEFAULT_WEYL_PRECISSION
+:canonical: weylchamber.prec.DEFAULT_WEYL_PRECISSION
+:value: >
+   8
+
+```{autodoc2-docstring} weylchamber.prec.DEFAULT_WEYL_PRECISSION
+:parser: myst
+```
+
+````

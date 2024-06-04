@@ -1,0 +1,86 @@
+# {py:mod}`weylchamber.local_invariants`
+
+```{py:module} weylchamber.local_invariants
+```
+
+```{autodoc2-docstring} weylchamber.local_invariants
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`g1g2g3 <weylchamber.local_invariants.g1g2g3>`
+  - ```{autodoc2-docstring} weylchamber.local_invariants.g1g2g3
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`g1g2g3_from_c1c2c3 <weylchamber.local_invariants.g1g2g3_from_c1c2c3>`
+  - ```{autodoc2-docstring} weylchamber.local_invariants.g1g2g3_from_c1c2c3
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`J_T_LI <weylchamber.local_invariants.J_T_LI>`
+  - ```{autodoc2-docstring} weylchamber.local_invariants.J_T_LI
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`closest_LI <weylchamber.local_invariants.closest_LI>`
+  - ```{autodoc2-docstring} weylchamber.local_invariants.closest_LI
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`make_LI_krotov_chi_constructor <weylchamber.local_invariants.make_LI_krotov_chi_constructor>`
+  - ```{autodoc2-docstring} weylchamber.local_invariants.make_LI_krotov_chi_constructor
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} g1g2g3(U: qutip.Qobj | numpy.ndarray, ndigits=DEFAULT_WEYL_PRECISSION) -> tuple[float, float, float]
+:canonical: weylchamber.local_invariants.g1g2g3
+
+```{autodoc2-docstring} weylchamber.local_invariants.g1g2g3
+:parser: myst
+```
+````
+
+````{py:function} g1g2g3_from_c1c2c3(c1: float, c2: float, c3: float, ndigits=DEFAULT_WEYL_PRECISSION) -> tuple[float, float, float]
+:canonical: weylchamber.local_invariants.g1g2g3_from_c1c2c3
+
+```{autodoc2-docstring} weylchamber.local_invariants.g1g2g3_from_c1c2c3
+:parser: myst
+```
+````
+
+````{py:function} J_T_LI(O: qutip.Qobj | numpy.ndarray, U: qutip.Qobj | numpy.ndarray, form='g')
+:canonical: weylchamber.local_invariants.J_T_LI
+
+```{autodoc2-docstring} weylchamber.local_invariants.J_T_LI
+:parser: myst
+```
+````
+
+````{py:function} closest_LI(U: qutip.Qobj | numpy.ndarray, c1: float, c2: float, c3: float, method='leastsq', limit=1e-06)
+:canonical: weylchamber.local_invariants.closest_LI
+
+```{autodoc2-docstring} weylchamber.local_invariants.closest_LI
+:parser: myst
+```
+````
+
+````{py:function} make_LI_krotov_chi_constructor(gate, canonical_basis, unitarity_weight=0)
+:canonical: weylchamber.local_invariants.make_LI_krotov_chi_constructor
+
+```{autodoc2-docstring} weylchamber.local_invariants.make_LI_krotov_chi_constructor
+:parser: myst
+```
+````

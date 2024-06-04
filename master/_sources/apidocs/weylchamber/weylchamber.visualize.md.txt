@@ -1,0 +1,555 @@
+# {py:mod}`weylchamber.visualize`
+
+```{py:module} weylchamber.visualize
+```
+
+```{autodoc2-docstring} weylchamber.visualize
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`WeylChamber <weylchamber.visualize.WeylChamber>`
+  - ```{autodoc2-docstring} weylchamber.visualize.WeylChamber
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} WeylChamber()
+:canonical: weylchamber.visualize.WeylChamber
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber
+:parser: myst
+```
+
+````{py:attribute} A1
+:canonical: weylchamber.visualize.WeylChamber.A1
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.A1
+:parser: myst
+```
+
+````
+
+````{py:attribute} A2
+:canonical: weylchamber.visualize.WeylChamber.A2
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.A2
+:parser: myst
+```
+
+````
+
+````{py:attribute} A3
+:canonical: weylchamber.visualize.WeylChamber.A3
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.A3
+:parser: myst
+```
+
+````
+
+````{py:attribute} O
+:canonical: weylchamber.visualize.WeylChamber.O
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.O
+:parser: myst
+```
+
+````
+
+````{py:attribute} L
+:canonical: weylchamber.visualize.WeylChamber.L
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.L
+:parser: myst
+```
+
+````
+
+````{py:attribute} M
+:canonical: weylchamber.visualize.WeylChamber.M
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.M
+:parser: myst
+```
+
+````
+
+````{py:attribute} N
+:canonical: weylchamber.visualize.WeylChamber.N
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.N
+:parser: myst
+```
+
+````
+
+````{py:attribute} P
+:canonical: weylchamber.visualize.WeylChamber.P
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.P
+:parser: myst
+```
+
+````
+
+````{py:attribute} Q
+:canonical: weylchamber.visualize.WeylChamber.Q
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.Q
+:parser: myst
+```
+
+````
+
+````{py:attribute} weyl_points
+:canonical: weylchamber.visualize.WeylChamber.weyl_points
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.weyl_points
+:parser: myst
+```
+
+````
+
+````{py:attribute} normal
+:canonical: weylchamber.visualize.WeylChamber.normal
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.normal
+:parser: myst
+```
+
+````
+
+````{py:attribute} anchor
+:canonical: weylchamber.visualize.WeylChamber.anchor
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.anchor
+:parser: myst
+```
+
+````
+
+````{py:attribute} fig_width
+:canonical: weylchamber.visualize.WeylChamber.fig_width
+:type: float
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.fig_width
+:parser: myst
+```
+
+````
+
+````{py:attribute} fig_height
+:canonical: weylchamber.visualize.WeylChamber.fig_height
+:type: float
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.fig_height
+:parser: myst
+```
+
+````
+
+````{py:attribute} left_margin
+:canonical: weylchamber.visualize.WeylChamber.left_margin
+:type: float
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.left_margin
+:parser: myst
+```
+
+````
+
+````{py:attribute} bottom_margin
+:canonical: weylchamber.visualize.WeylChamber.bottom_margin
+:type: float
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.bottom_margin
+:parser: myst
+```
+
+````
+
+````{py:attribute} right_margin
+:canonical: weylchamber.visualize.WeylChamber.right_margin
+:type: float
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.right_margin
+:parser: myst
+```
+
+````
+
+````{py:attribute} top_margin
+:canonical: weylchamber.visualize.WeylChamber.top_margin
+:type: float
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.top_margin
+:parser: myst
+```
+
+````
+
+````{py:attribute} azim
+:canonical: weylchamber.visualize.WeylChamber.azim
+:type: float
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.azim
+:parser: myst
+```
+
+````
+
+````{py:attribute} elev
+:canonical: weylchamber.visualize.WeylChamber.elev
+:type: float
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.elev
+:parser: myst
+```
+
+````
+
+````{py:attribute} dpi
+:canonical: weylchamber.visualize.WeylChamber.dpi
+:type: int
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.dpi
+:parser: myst
+```
+
+````
+
+````{py:attribute} linecolor
+:canonical: weylchamber.visualize.WeylChamber.linecolor
+:type: str
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.linecolor
+:parser: myst
+```
+
+````
+
+````{py:attribute} show_c1_label
+:canonical: weylchamber.visualize.WeylChamber.show_c1_label
+:type: bool
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.show_c1_label
+:parser: myst
+```
+
+````
+
+````{py:attribute} show_c2_label
+:canonical: weylchamber.visualize.WeylChamber.show_c2_label
+:type: bool
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.show_c2_label
+:parser: myst
+```
+
+````
+
+````{py:attribute} show_c3_label
+:canonical: weylchamber.visualize.WeylChamber.show_c3_label
+:type: bool
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.show_c3_label
+:parser: myst
+```
+
+````
+
+````{py:attribute} c1_labelpad
+:canonical: weylchamber.visualize.WeylChamber.c1_labelpad
+:type: float
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.c1_labelpad
+:parser: myst
+```
+
+````
+
+````{py:attribute} c2_labelpad
+:canonical: weylchamber.visualize.WeylChamber.c2_labelpad
+:type: float
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.c2_labelpad
+:parser: myst
+```
+
+````
+
+````{py:attribute} c3_labelpad
+:canonical: weylchamber.visualize.WeylChamber.c3_labelpad
+:type: float
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.c3_labelpad
+:parser: myst
+```
+
+````
+
+````{py:attribute} c1_tickspad
+:canonical: weylchamber.visualize.WeylChamber.c1_tickspad
+:type: float
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.c1_tickspad
+:parser: myst
+```
+
+````
+
+````{py:attribute} c2_tickspad
+:canonical: weylchamber.visualize.WeylChamber.c2_tickspad
+:type: float
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.c2_tickspad
+:parser: myst
+```
+
+````
+
+````{py:attribute} c3_tickspad
+:canonical: weylchamber.visualize.WeylChamber.c3_tickspad
+:type: float
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.c3_tickspad
+:parser: myst
+```
+
+````
+
+````{py:attribute} weyl_edges
+:canonical: weylchamber.visualize.WeylChamber.weyl_edges
+:type: list
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.weyl_edges
+:parser: myst
+```
+
+````
+
+````{py:attribute} weyl_edge_fg_properties
+:canonical: weylchamber.visualize.WeylChamber.weyl_edge_fg_properties
+:type: dict
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.weyl_edge_fg_properties
+:parser: myst
+```
+
+````
+
+````{py:attribute} weyl_edge_bg_properties
+:canonical: weylchamber.visualize.WeylChamber.weyl_edge_bg_properties
+:type: dict
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.weyl_edge_bg_properties
+:parser: myst
+```
+
+````
+
+````{py:attribute} PE_edges
+:canonical: weylchamber.visualize.WeylChamber.PE_edges
+:type: list
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.PE_edges
+:parser: myst
+```
+
+````
+
+````{py:attribute} PE_edge_fg_properties
+:canonical: weylchamber.visualize.WeylChamber.PE_edge_fg_properties
+:type: dict
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.PE_edge_fg_properties
+:parser: myst
+```
+
+````
+
+````{py:attribute} PE_edge_bg_properties
+:canonical: weylchamber.visualize.WeylChamber.PE_edge_bg_properties
+:type: dict
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.PE_edge_bg_properties
+:parser: myst
+```
+
+````
+
+````{py:attribute} labels
+:canonical: weylchamber.visualize.WeylChamber.labels
+:type: dict
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.labels
+:parser: myst
+```
+
+````
+
+````{py:attribute} tex_labels
+:canonical: weylchamber.visualize.WeylChamber.tex_labels
+:type: bool
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.tex_labels
+:parser: myst
+```
+
+````
+
+````{py:attribute} label_properties
+:canonical: weylchamber.visualize.WeylChamber.label_properties
+:type: dict
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.label_properties
+:parser: myst
+```
+
+````
+
+````{py:attribute} z_axis_left
+:canonical: weylchamber.visualize.WeylChamber.z_axis_left
+:type: bool
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.z_axis_left
+:parser: myst
+```
+
+````
+
+````{py:attribute} grid
+:canonical: weylchamber.visualize.WeylChamber.grid
+:type: bool
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.grid
+:parser: myst
+```
+
+````
+
+````{py:attribute} panecolor
+:canonical: weylchamber.visualize.WeylChamber.panecolor
+:type: tuple | None
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.panecolor
+:parser: myst
+```
+
+````
+
+````{py:attribute} facecolor
+:canonical: weylchamber.visualize.WeylChamber.facecolor
+:type: str
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.facecolor
+:parser: myst
+```
+
+````
+
+````{py:attribute} ticklabelsize
+:canonical: weylchamber.visualize.WeylChamber.ticklabelsize
+:type: float
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.ticklabelsize
+:parser: myst
+```
+
+````
+
+````{py:attribute} full_cube
+:canonical: weylchamber.visualize.WeylChamber.full_cube
+:type: bool
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.full_cube
+:parser: myst
+```
+
+````
+
+````{py:property} figsize
+:canonical: weylchamber.visualize.WeylChamber.figsize
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.figsize
+:parser: myst
+```
+
+````
+
+````{py:property} fig
+:canonical: weylchamber.visualize.WeylChamber.fig
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.fig
+:parser: myst
+```
+
+````
+
+````{py:property} ax
+:canonical: weylchamber.visualize.WeylChamber.ax
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.ax
+:parser: myst
+```
+
+````
+
+````{py:property} artists
+:canonical: weylchamber.visualize.WeylChamber.artists
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.artists
+:parser: myst
+```
+
+````
+
+````{py:method} render(ax)
+:canonical: weylchamber.visualize.WeylChamber.render
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.render
+:parser: myst
+```
+
+````
+
+````{py:method} plot(fig=None)
+:canonical: weylchamber.visualize.WeylChamber.plot
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.plot
+:parser: myst
+```
+
+````
+
+````{py:method} scatter(c1, c2, c3, **kwargs)
+:canonical: weylchamber.visualize.WeylChamber.scatter
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.scatter
+:parser: myst
+```
+
+````
+
+````{py:method} add_point(c1, c2, c3, scatter_index=0, **kwargs)
+:canonical: weylchamber.visualize.WeylChamber.add_point
+
+```{autodoc2-docstring} weylchamber.visualize.WeylChamber.add_point
+:parser: myst
+```
+
+````
+
+`````

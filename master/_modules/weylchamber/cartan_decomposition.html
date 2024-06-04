@@ -1,0 +1,343 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>weylchamber.cartan_decomposition &mdash; weylchamber 0.6.0+dev (fb5da89) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" href="../../_static/mycss.css" type="text/css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=37b9631f"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/docs-versions-menu.js?v=2187e224"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="../../index.html" class="icon icon-home">
+    weylchamber
+  </a>
+
+  <div class="version">
+    v0.6.0+dev
+  </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#usage">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#development">Development</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../apidocs/weylchamber/weylchamber.html">API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../authors.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">weylchamber</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../index.html">Module code</a> &raquo;</li>
+        
+      <li>weylchamber.cartan_decomposition</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for weylchamber.cartan_decomposition</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Cartan decomposition of two-qubit gates."""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">qutip</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qutip</span><span class="w"> </span><span class="kn">import</span> <span class="n">Qobj</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Gate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.coordinates</span><span class="w"> </span><span class="kn">import</span> <span class="n">canonical_gate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.gates</span><span class="w"> </span><span class="kn">import</span> <span class="n">Qmagic</span><span class="p">,</span> <span class="n">SxSx</span><span class="p">,</span> <span class="n">SySy</span><span class="p">,</span> <span class="n">SzSz</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'cartan_decomposition'</span><span class="p">]</span>
+
+<span class="n">_Q</span> <span class="o">=</span> <span class="n">Qmagic</span><span class="o">.</span><span class="n">full</span><span class="p">()</span>
+
+<span class="n">_SIGMA</span> <span class="o">=</span> <span class="p">[</span><span class="n">op</span><span class="o">.</span><span class="n">full</span><span class="p">()</span> <span class="k">for</span> <span class="n">op</span> <span class="ow">in</span> <span class="p">(</span><span class="n">qutip</span><span class="o">.</span><span class="n">sigmax</span><span class="p">(),</span> <span class="n">qutip</span><span class="o">.</span><span class="n">sigmay</span><span class="p">(),</span> <span class="n">qutip</span><span class="o">.</span><span class="n">sigmaz</span><span class="p">())]</span>
+
+<span class="n">_SIGMA_SIGMA</span> <span class="o">=</span> <span class="p">[</span><span class="n">op</span><span class="o">.</span><span class="n">full</span><span class="p">()</span> <span class="k">for</span> <span class="n">op</span> <span class="ow">in</span> <span class="p">(</span><span class="n">SxSx</span><span class="p">,</span> <span class="n">SySy</span><span class="p">,</span> <span class="n">SzSz</span><span class="p">)]</span>
+
+
+<div class="viewcode-block" id="cartan_decomposition">
+<a class="viewcode-back" href="../../apidocs/weylchamber/weylchamber.cartan_decomposition.html#weylchamber.cartan_decomposition.cartan_decomposition">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">cartan_decomposition</span><span class="p">(</span><span class="n">U</span><span class="p">:</span> <span class="n">Gate</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Qobj</span><span class="p">,</span> <span class="n">Qobj</span><span class="p">,</span> <span class="n">Qobj</span><span class="p">]:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Calculate the Cartan decomposition of the given `U` in U(4).</span>
+
+<span class="sd">    $$</span>
+<span class="sd">    \Op{U} = e^{i \alpha} \Op{k}_1  \Op{A}  \Op{k}_2</span>
+<span class="sd">    $$</span>
+
+<span class="sd">    Arguments:</span>
+
+<span class="sd">    - `U` ({class}`qutip.Qobj` or {class}`numpy.ndarray`): Two-qubit quantum</span>
+<span class="sd">      gate. Must be unitary.</span>
+
+<span class="sd">    Returns a tuple $(\Op{k}_1, \Op{A}, \Op{k}_2)$ of {class}`qutip.Qobj`,</span>
+<span class="sd">    where $\Op{k}_1$ and $\Op{k}_2$ are local operations in SU(2) × SU(2), and</span>
+<span class="sd">    $\Op{A}$ is the {func}`.canonical_gate` for the Weyl chamber coordinates of</span>
+<span class="sd">    `U`.</span>
+
+<span class="sd">    Raises:</span>
+
+<span class="sd">    - `ValueError`: If `U` is not a unitary 4×4 matrix</span>
+
+<span class="sd">    Example:</span>
+
+<span class="sd">    The global phase is not part of the result. It follows from the product of</span>
+<span class="sd">    the three factors:</span>
+
+<span class="sd">    ```python</span>
+<span class="sd">    &gt;&gt;&gt; U = qutip.core.gates.cnot()</span>
+<span class="sd">    &gt;&gt;&gt; k1, A, k2 = cartan_decomposition(U)</span>
+<span class="sd">    &gt;&gt;&gt; phase_factor = ((k1 * A * k2).dag() * U).tr() / 4</span>
+<span class="sd">    &gt;&gt;&gt; assert (phase_factor * k1 * A * k2 - U).norm() &lt; 1e-13</span>
+
+<span class="sd">    ```</span>
+
+<span class="sd">    :::{note}</span>
+<span class="sd">    The phase factor $e^{i \alpha}$ is one of the four values of</span>
+<span class="sd">    $(\det \Op{U})^{\frac{1}{4}}$, but not necessarily the principal one.</span>
+
+<span class="sd">    The local operations are not unique. If $\Op{U}$ is on a face of the Weyl</span>
+<span class="sd">    chamber other than $c_3 = 0$, they have continuous degrees of freedom.</span>
+
+<span class="sd">    If you are working with a logical subspace, you should unitarize `U` before</span>
+<span class="sd">    calculating the Cartan decomposition. Deviations from unitarity below</span>
+<span class="sd">    $10^{-8}$ are allowed; the result is then the decomposition of the closest</span>
+<span class="sd">    unitary matrix.</span>
+<span class="sd">    :::</span>
+
+<span class="sd">    See [Zhang et al., Phys. Rev. A 67, 042313</span>
+<span class="sd">    (2003)](https://doi.org/10.1103/PhysRevA.67.042313) and [Bullock and</span>
+<span class="sd">    Markov, Phys. Rev. A 68, 012318</span>
+<span class="sd">    (2003)](https://doi.org/10.1103/PhysRevA.68.012318).</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">U</span><span class="p">,</span> <span class="n">Qobj</span><span class="p">):</span>
+        <span class="n">U</span> <span class="o">=</span> <span class="n">U</span><span class="o">.</span><span class="n">full</span><span class="p">()</span>
+    <span class="n">U</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">U</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">complex128</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">U</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Gates must have a 4×4 shape"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">U</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">U</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">identity</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">1e-8</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"U must be unitary"</span><span class="p">)</span>
+    <span class="n">V</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">Wh</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">U</span><span class="p">)</span>
+    <span class="n">U</span> <span class="o">=</span> <span class="n">V</span> <span class="o">@</span> <span class="n">Wh</span>  <span class="c1"># closest unitary matrix</span>
+
+    <span class="c1"># In the magic basis, UB = O_1 F O_2 with O_1, O_2 in SO(4) and the</span>
+    <span class="c1"># diagonal matrix F = exp(i θ). Thus, O_2 diagonalizes m = O_2^T F^2 O_2.</span>
+    <span class="n">UB</span> <span class="o">=</span> <span class="n">_Q</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">U</span> <span class="o">@</span> <span class="n">_Q</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">UB</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">UB</span>
+    <span class="n">O_2</span> <span class="o">=</span> <span class="n">_real_eigenbasis</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+    <span class="n">theta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">angle</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">O_2</span> <span class="o">@</span> <span class="n">m</span> <span class="o">@</span> <span class="n">O_2</span><span class="o">.</span><span class="n">T</span><span class="p">))</span> <span class="o">/</span> <span class="mi">2</span>
+    <span class="n">O_1</span> <span class="o">=</span> <span class="p">(</span><span class="n">UB</span> <span class="o">@</span> <span class="n">O_2</span><span class="o">.</span><span class="n">T</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">theta</span><span class="p">))</span><span class="o">.</span><span class="n">real</span>
+    <span class="c1"># Orthogonal matrices with determinant -1 correspond to a local operation</span>
+    <span class="c1"># multiplied with SWAP</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">det</span><span class="p">(</span><span class="n">O_1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">theta</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span>
+        <span class="n">O_1</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*=</span> <span class="o">-</span><span class="mi">1</span>
+
+    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+        <span class="p">[</span><span class="n">theta</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">theta</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">theta</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">theta</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">theta</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">theta</span><span class="p">[</span><span class="mi">3</span><span class="p">]]</span>
+    <span class="p">)</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="p">(</span><span class="n">c</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span>
+    <span class="n">k1</span> <span class="o">=</span> <span class="n">_Q</span> <span class="o">@</span> <span class="n">O_1</span> <span class="o">@</span> <span class="n">_Q</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">T</span>
+    <span class="n">k2</span> <span class="o">=</span> <span class="n">_Q</span> <span class="o">@</span> <span class="n">O_2</span> <span class="o">@</span> <span class="n">_Q</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">T</span>
+    <span class="n">k1</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">k2</span> <span class="o">=</span> <span class="n">_move_to_weyl_chamber</span><span class="p">(</span><span class="n">k1</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">k2</span><span class="p">)</span>
+
+    <span class="n">dims</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">]]</span>
+    <span class="k">return</span> <span class="n">Qobj</span><span class="p">(</span><span class="n">k1</span><span class="p">,</span> <span class="n">dims</span><span class="o">=</span><span class="n">dims</span><span class="p">),</span> <span class="n">canonical_gate</span><span class="p">(</span><span class="o">*</span><span class="n">c</span><span class="p">),</span> <span class="n">Qobj</span><span class="p">(</span><span class="n">k2</span><span class="p">,</span> <span class="n">dims</span><span class="o">=</span><span class="n">dims</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_real_eigenbasis</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return a matrix O in SO(4) for which O m O^T is diagonal.</span>
+
+<span class="sd">    The matrix `m` must be unitary and symmetric. Its eigenvectors can be</span>
+<span class="sd">    chosen as real, but the eigenvectors that {func}`numpy.linalg.eig` returns</span>
+<span class="sd">    for degenerate eigenvalues are neither real nor orthogonal. They are</span>
+<span class="sd">    accurate only if the eigenvalues are well separated.</span>
+
+<span class="sd">    Instead, this diagonalizes the real symmetric matrix Re[exp(-i φ) m], which</span>
+<span class="sd">    has the same eigenvectors, unless φ is such that two different eigenvalues</span>
+<span class="sd">    of `m` have the same real part. Each of the six pairs of eigenvalues</span>
+<span class="sd">    excludes one value of φ (modulo π). Thus, for at least one out of seven</span>
+<span class="sd">    equidistant values, the eigenvalues are as well separated as those of `m`,</span>
+<span class="sd">    up to a factor sin(π/14).</span>
+<span class="sd">    """</span>
+    <span class="n">smallest_error</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span>
+    <span class="k">for</span> <span class="n">phi</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">7</span><span class="p">:</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">V</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigh</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">phi</span><span class="p">)</span> <span class="o">*</span> <span class="n">m</span><span class="p">)</span><span class="o">.</span><span class="n">real</span><span class="p">)</span>
+        <span class="n">D</span> <span class="o">=</span> <span class="n">V</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">m</span> <span class="o">@</span> <span class="n">V</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">D</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">D</span><span class="p">)))</span>
+        <span class="k">if</span> <span class="n">error</span> <span class="o">&lt;</span> <span class="n">smallest_error</span><span class="p">:</span>
+            <span class="n">smallest_error</span> <span class="o">=</span> <span class="n">error</span>
+            <span class="n">O</span> <span class="o">=</span> <span class="n">V</span><span class="o">.</span><span class="n">T</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">det</span><span class="p">(</span><span class="n">O</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">O</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*=</span> <span class="o">-</span><span class="mi">1</span>
+    <span class="k">return</span> <span class="n">O</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_move_to_weyl_chamber</span><span class="p">(</span><span class="n">k1</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">k2</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Move the coordinates `c` (in units of π) into the Weyl chamber.</span>
+
+<span class="sd">    Return new `k1`, `c`, `k2` so that k1 A(c) k2 is unchanged, up to a global</span>
+<span class="sd">    phase. On the base of the chamber (c3 = 0), choose the point with</span>
+<span class="sd">    c1 &lt;= 0.5.</span>
+<span class="sd">    """</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">shift</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Add n to c[i]."""</span>
+        <span class="k">nonlocal</span> <span class="n">k2</span>
+        <span class="n">c</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+=</span> <span class="n">n</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">k2</span> <span class="o">=</span> <span class="o">-</span><span class="n">_SIGMA_SIGMA</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">@</span> <span class="n">k2</span>  <span class="c1"># -σσ = (iσ)(iσ) is in SU(2) x SU(2)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">conjugate</span><span class="p">(</span><span class="n">V</span><span class="p">):</span>
+        <span class="k">nonlocal</span> <span class="n">k1</span><span class="p">,</span> <span class="n">k2</span>
+        <span class="n">k1</span> <span class="o">=</span> <span class="n">k1</span> <span class="o">@</span> <span class="n">V</span>
+        <span class="n">k2</span> <span class="o">=</span> <span class="n">V</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">k2</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">flip</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Reverse the signs of c[i] and c[j]."""</span>
+        <span class="n">conjugate</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">_SIGMA</span><span class="p">[</span><span class="mi">3</span> <span class="o">-</span> <span class="n">i</span> <span class="o">-</span> <span class="n">j</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">identity</span><span class="p">(</span><span class="mi">2</span><span class="p">)))</span>
+        <span class="n">c</span><span class="p">[[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">*=</span> <span class="o">-</span><span class="mi">1</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">sort</span><span class="p">():</span>
+<span class="w">        </span><span class="sd">"""Sort c in descending order."""</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)]:</span>
+            <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">c</span><span class="p">[</span><span class="n">j</span><span class="p">]:</span>
+                <span class="n">R</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">identity</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">_SIGMA</span><span class="p">[</span><span class="mi">3</span> <span class="o">-</span> <span class="n">i</span> <span class="o">-</span> <span class="n">j</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+                <span class="n">conjugate</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="n">R</span><span class="p">))</span>
+                <span class="n">c</span><span class="p">[[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">c</span><span class="p">[[</span><span class="n">j</span><span class="p">,</span> <span class="n">i</span><span class="p">]]</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+        <span class="n">shift</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="o">-</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">tol</span><span class="p">)))</span>
+    <span class="n">sort</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">c</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">tol</span><span class="p">:</span>
+        <span class="n">flip</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">shift</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">sort</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">tol</span> <span class="ow">and</span> <span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.5</span> <span class="o">+</span> <span class="n">tol</span><span class="p">:</span>
+        <span class="n">flip</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="n">shift</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">sort</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">k1</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">k2</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2027, Michael Goerz.
+      <span class="lastupdated">Last updated on Jan 01, 2027.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

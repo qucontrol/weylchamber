@@ -1,0 +1,251 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>weylchamber.cartan_decomposition &mdash; weylchamber 0.6.0+dev (fb5da89) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" href="../../_static/mycss.css" type="text/css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=37b9631f"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/docs-versions-menu.js?v=2187e224"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "macros": {"tr": "\\operatorname{tr}", "diag": "\\operatorname{diag}", "abs": "\\operatorname{abs}", "pop": "\\operatorname{pop}", "ee": "\\text{e}", "ii": "\\text{i}", "aux": "\\text{aux}", "opt": "\\text{opt}", "tgt": "\\text{tgt}", "init": "\\text{init}", "lab": "\\text{lab}", "rwa": "\\text{rwa}", "bra": ["\\langle#1\\vert", 1], "ket": ["\\vert#1\\rangle", 1], "Bra": ["\\left\\langle#1\\right\\vert", 1], "Braket": ["\\left\\langle #1\\vphantom{#2} \\mid #2\\vphantom{#1}\\right\\rangle", 2], "ketbra": ["\\vert#1\\rangle\\!\\langle#2\\vert", 2], "Ket": ["\\left\\vert#1\\right\\rangle", 1], "mat": ["\\mathbf{#1}", 1], "op": ["\\hat{#1}", 1], "Op": ["\\hat{#1}", 1], "dd": "\\,\\text{d}", "daggered": "^{\\dagger}", "transposed": "^{\\text{T}}", "Liouville": "\\mathcal{L}", "DynMap": "\\mathcal{E}", "identity": "\\mathbf{1}", "Norm": ["\\left\\lVert#1\\right\\rVert", 1], "norm": ["\\lVert#1\\rVert", 1], "Abs": ["\\left\\vert#1\\right\\vert", 1], "avg": ["\\langle#1\\rangle", 1], "Avg": ["\\left\\langle#1\\right\\rangle", 1], "AbsSq": ["\\left\\vert#1\\right\\vert^2", 1], "Re": "\\operatorname{Re}", "Im": "\\operatorname{Im}", "Real": "\\mathbb{R}", "Complex": "\\mathbb{C}", "Integer": "\\mathbb{N}"}}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="weylchamber.coordinates" href="weylchamber.coordinates.html" />
+    <link rel="prev" title="API" href="weylchamber.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="../../index.html" class="icon icon-home">
+    weylchamber
+  </a>
+
+  <div class="version">
+    v0.6.0+dev
+  </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#usage">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#development">Development</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="weylchamber.html">API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="weylchamber.html#classes">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weylchamber.html#functions">Functions</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="weylchamber.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.cartan_decomposition</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#module-contents">Module Contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="weylchamber.coordinates.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.coordinates</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="weylchamber.gates.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.gates</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="weylchamber.local_invariants.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.local_invariants</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="weylchamber.perfect_entanglers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.perfect_entanglers</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="weylchamber.prec.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.prec</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="weylchamber.visualize.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.visualize</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../authors.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">weylchamber</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="weylchamber.html">API</a> &raquo;</li>
+        
+      <li><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.cartan_decomposition</span></code></li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="module-weylchamber.cartan_decomposition">
+<span id="weylchamber-cartan-decomposition"></span><h1><a class="reference internal" href="#module-weylchamber.cartan_decomposition" title="weylchamber.cartan_decomposition"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.cartan_decomposition</span></code></a><a class="headerlink" href="#module-weylchamber.cartan_decomposition" title="Link to this heading"></a></h1>
+<p>Cartan decomposition of two-qubit gates.</p>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<section id="functions">
+<h3>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h3>
+<table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#weylchamber.cartan_decomposition.cartan_decomposition" title="weylchamber.cartan_decomposition.cartan_decomposition"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cartan_decomposition</span></code></a></p></td>
+<td><p>Calculate the Cartan decomposition of the given <code class="docutils literal notranslate"><span class="pre">U</span></code> in U(4).</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="api">
+<h3>API<a class="headerlink" href="#api" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="weylchamber.cartan_decomposition.cartan_decomposition">
+<span class="sig-prename descclassname"><span class="pre">weylchamber.cartan_decomposition.</span></span><span class="sig-name descname"><span class="pre">cartan_decomposition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">U</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://qutip.readthedocs.io/en/stable/apidoc/quantumobject.html#qutip.core.qobj.Qobj" title="(in QuTiP: Quantum Toolbox in Python v5.4)"><span class="pre">qutip.Qobj</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">numpy.ndarray</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://qutip.readthedocs.io/en/stable/apidoc/quantumobject.html#qutip.core.qobj.Qobj" title="(in QuTiP: Quantum Toolbox in Python v5.4)"><span class="pre">qutip.Qobj</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://qutip.readthedocs.io/en/stable/apidoc/quantumobject.html#qutip.core.qobj.Qobj" title="(in QuTiP: Quantum Toolbox in Python v5.4)"><span class="pre">qutip.Qobj</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://qutip.readthedocs.io/en/stable/apidoc/quantumobject.html#qutip.core.qobj.Qobj" title="(in QuTiP: Quantum Toolbox in Python v5.4)"><span class="pre">qutip.Qobj</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../_modules/weylchamber/cartan_decomposition.html#cartan_decomposition"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#weylchamber.cartan_decomposition.cartan_decomposition" title="Link to this definition"></a></dt>
+<dd><p>Calculate the Cartan decomposition of the given <code class="docutils literal notranslate"><span class="pre">U</span></code> in U(4).</p>
+<div class="math notranslate nohighlight">
+\[\Op{U} = e^{i \alpha} \Op{k}_1  \Op{A}  \Op{k}_2\]</div>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">U</span></code> (<a class="reference external" href="https://qutip.readthedocs.io/en/stable/apidoc/quantumobject.html#qutip.core.qobj.Qobj" title="(in QuTiP: Quantum Toolbox in Python v5.4)"><code class="xref py py-class docutils literal notranslate"><span class="pre">qutip.Qobj</span></code></a> or <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>): Two-qubit quantum
+gate. Must be unitary.</p></li>
+</ul>
+<p>Returns a tuple <span class="math notranslate nohighlight">\((\Op{k}_1, \Op{A}, \Op{k}_2)\)</span> of <a class="reference external" href="https://qutip.readthedocs.io/en/stable/apidoc/quantumobject.html#qutip.core.qobj.Qobj" title="(in QuTiP: Quantum Toolbox in Python v5.4)"><code class="xref py py-class docutils literal notranslate"><span class="pre">qutip.Qobj</span></code></a>,
+where <span class="math notranslate nohighlight">\(\Op{k}_1\)</span> and <span class="math notranslate nohighlight">\(\Op{k}_2\)</span> are local operations in SU(2) × SU(2), and
+<span class="math notranslate nohighlight">\(\Op{A}\)</span> is the <a class="reference internal" href="weylchamber.coordinates.html#weylchamber.coordinates.canonical_gate" title="weylchamber.coordinates.canonical_gate"><code class="xref py py-func docutils literal notranslate"><span class="pre">canonical_gate()</span></code></a> for the Weyl chamber coordinates of
+<code class="docutils literal notranslate"><span class="pre">U</span></code>.</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ValueError</span></code>: If <code class="docutils literal notranslate"><span class="pre">U</span></code> is not a unitary 4×4 matrix</p></li>
+</ul>
+<p>Example:</p>
+<p>The global phase is not part of the result. It follows from the product of
+the three factors:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">U</span> <span class="o">=</span> <span class="n">qutip</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">gates</span><span class="o">.</span><span class="n">cnot</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">k1</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">k2</span> <span class="o">=</span> <span class="n">cartan_decomposition</span><span class="p">(</span><span class="n">U</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">phase_factor</span> <span class="o">=</span> <span class="p">((</span><span class="n">k1</span> <span class="o">*</span> <span class="n">A</span> <span class="o">*</span> <span class="n">k2</span><span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()</span> <span class="o">*</span> <span class="n">U</span><span class="p">)</span><span class="o">.</span><span class="n">tr</span><span class="p">()</span> <span class="o">/</span> <span class="mi">4</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">assert</span> <span class="p">(</span><span class="n">phase_factor</span> <span class="o">*</span> <span class="n">k1</span> <span class="o">*</span> <span class="n">A</span> <span class="o">*</span> <span class="n">k2</span> <span class="o">-</span> <span class="n">U</span><span class="p">)</span><span class="o">.</span><span class="n">norm</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">1e-13</span>
+
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The phase factor <span class="math notranslate nohighlight">\(e^{i \alpha}\)</span> is one of the four values of
+<span class="math notranslate nohighlight">\((\det \Op{U})^{\frac{1}{4}}\)</span>, but not necessarily the principal one.</p>
+<p>The local operations are not unique. If <span class="math notranslate nohighlight">\(\Op{U}\)</span> is on a face of the Weyl
+chamber other than <span class="math notranslate nohighlight">\(c_3 = 0\)</span>, they have continuous degrees of freedom.</p>
+<p>If you are working with a logical subspace, you should unitarize <code class="docutils literal notranslate"><span class="pre">U</span></code> before
+calculating the Cartan decomposition. Deviations from unitarity below
+<span class="math notranslate nohighlight">\(10^{-8}\)</span> are allowed; the result is then the decomposition of the closest
+unitary matrix.</p>
+</div>
+<p>See <a class="reference external" href="https://doi.org/10.1103/PhysRevA.67.042313">Zhang et al., Phys. Rev. A 67, 042313
+(2003)</a> and <a class="reference external" href="https://doi.org/10.1103/PhysRevA.68.012318">Bullock and
+Markov, Phys. Rev. A 68, 012318
+(2003)</a>.</p>
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="weylchamber.html" class="btn btn-neutral float-left" title="API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="weylchamber.coordinates.html" class="btn btn-neutral float-right" title="weylchamber.coordinates" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2027, Michael Goerz.
+      <span class="lastupdated">Last updated on Jan 01, 2027.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+# {py:mod}`weylchamber.perfect_entanglers`
+
+```{py:module} weylchamber.perfect_entanglers
+```
+
+```{autodoc2-docstring} weylchamber.perfect_entanglers
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`project_to_PE <weylchamber.perfect_entanglers.project_to_PE>`
+  - ```{autodoc2-docstring} weylchamber.perfect_entanglers.project_to_PE
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`F_PE <weylchamber.perfect_entanglers.F_PE>`
+  - ```{autodoc2-docstring} weylchamber.perfect_entanglers.F_PE
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`concurrence <weylchamber.perfect_entanglers.concurrence>`
+  - ```{autodoc2-docstring} weylchamber.perfect_entanglers.concurrence
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`make_PE_krotov_chi_constructor <weylchamber.perfect_entanglers.make_PE_krotov_chi_constructor>`
+  - ```{autodoc2-docstring} weylchamber.perfect_entanglers.make_PE_krotov_chi_constructor
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} project_to_PE(c1: float, c2: float, c3: float, check_weyl=True) -> tuple[float, float, float]
+:canonical: weylchamber.perfect_entanglers.project_to_PE
+
+```{autodoc2-docstring} weylchamber.perfect_entanglers.project_to_PE
+:parser: myst
+```
+````
+
+````{py:function} F_PE(g1: float, g2: float, g3: float) -> float
+:canonical: weylchamber.perfect_entanglers.F_PE
+
+```{autodoc2-docstring} weylchamber.perfect_entanglers.F_PE
+:parser: myst
+```
+````
+
+````{py:function} concurrence(c1: float, c2: float, c3: float) -> float
+:canonical: weylchamber.perfect_entanglers.concurrence
+
+```{autodoc2-docstring} weylchamber.perfect_entanglers.concurrence
+:parser: myst
+```
+````
+
+````{py:function} make_PE_krotov_chi_constructor(canonical_basis, unitarity_weight=0)
+:canonical: weylchamber.perfect_entanglers.make_PE_krotov_chi_constructor
+
+```{autodoc2-docstring} weylchamber.perfect_entanglers.make_PE_krotov_chi_constructor
+:parser: myst
+```
+````

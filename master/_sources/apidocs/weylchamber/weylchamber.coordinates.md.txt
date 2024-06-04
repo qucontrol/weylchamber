@@ -1,0 +1,138 @@
+# {py:mod}`weylchamber.coordinates`
+
+```{py:module} weylchamber.coordinates
+```
+
+```{autodoc2-docstring} weylchamber.coordinates
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`c1c2c3 <weylchamber.coordinates.c1c2c3>`
+  - ```{autodoc2-docstring} weylchamber.coordinates.c1c2c3
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`canonical_gate <weylchamber.coordinates.canonical_gate>`
+  - ```{autodoc2-docstring} weylchamber.coordinates.canonical_gate
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`from_magic <weylchamber.coordinates.from_magic>`
+  - ```{autodoc2-docstring} weylchamber.coordinates.from_magic
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`point_in_region <weylchamber.coordinates.point_in_region>`
+  - ```{autodoc2-docstring} weylchamber.coordinates.point_in_region
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`point_in_weyl_chamber <weylchamber.coordinates.point_in_weyl_chamber>`
+  - ```{autodoc2-docstring} weylchamber.coordinates.point_in_weyl_chamber
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`random_gate <weylchamber.coordinates.random_gate>`
+  - ```{autodoc2-docstring} weylchamber.coordinates.random_gate
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`random_weyl_point <weylchamber.coordinates.random_weyl_point>`
+  - ```{autodoc2-docstring} weylchamber.coordinates.random_weyl_point
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`to_magic <weylchamber.coordinates.to_magic>`
+  - ```{autodoc2-docstring} weylchamber.coordinates.to_magic
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`weyl_region <weylchamber.coordinates.weyl_region>`
+  - ```{autodoc2-docstring} weylchamber.coordinates.weyl_region
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} c1c2c3(U: qutip.Qobj | numpy.ndarray, ndigits=DEFAULT_WEYL_PRECISSION) -> tuple[float, float, float]
+:canonical: weylchamber.coordinates.c1c2c3
+
+```{autodoc2-docstring} weylchamber.coordinates.c1c2c3
+:parser: myst
+```
+````
+
+````{py:function} canonical_gate(c1: float, c2: float, c3: float) -> qutip.Qobj
+:canonical: weylchamber.coordinates.canonical_gate
+
+```{autodoc2-docstring} weylchamber.coordinates.canonical_gate
+:parser: myst
+```
+````
+
+````{py:function} from_magic(A: qutip.Qobj | numpy.ndarray) -> qutip.Qobj
+:canonical: weylchamber.coordinates.from_magic
+
+```{autodoc2-docstring} weylchamber.coordinates.from_magic
+:parser: myst
+```
+````
+
+````{py:function} point_in_region(region: str, c1: float, c2: float, c3: float, check_weyl=False, tol=1e-12) -> bool
+:canonical: weylchamber.coordinates.point_in_region
+
+```{autodoc2-docstring} weylchamber.coordinates.point_in_region
+:parser: myst
+```
+````
+
+````{py:function} point_in_weyl_chamber(c1: float, c2: float, c3: float, raise_exception=False, tol=1e-12) -> bool
+:canonical: weylchamber.coordinates.point_in_weyl_chamber
+
+```{autodoc2-docstring} weylchamber.coordinates.point_in_weyl_chamber
+:parser: myst
+```
+````
+
+````{py:function} random_gate(region=None) -> qutip.Qobj
+:canonical: weylchamber.coordinates.random_gate
+
+```{autodoc2-docstring} weylchamber.coordinates.random_gate
+:parser: myst
+```
+````
+
+````{py:function} random_weyl_point(region=None) -> tuple[float, float, float]
+:canonical: weylchamber.coordinates.random_weyl_point
+
+```{autodoc2-docstring} weylchamber.coordinates.random_weyl_point
+:parser: myst
+```
+````
+
+````{py:function} to_magic(A: qutip.Qobj | numpy.ndarray) -> qutip.Qobj
+:canonical: weylchamber.coordinates.to_magic
+
+```{autodoc2-docstring} weylchamber.coordinates.to_magic
+:parser: myst
+```
+````
+
+````{py:function} weyl_region(c1: float, c2: float, c3: float, check_weyl=True, tol=1e-12) -> str
+:canonical: weylchamber.coordinates.weyl_region
+
+```{autodoc2-docstring} weylchamber.coordinates.weyl_region
+:parser: myst
+```
+````

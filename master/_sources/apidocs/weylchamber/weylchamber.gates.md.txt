@@ -1,0 +1,124 @@
+# {py:mod}`weylchamber.gates`
+
+```{py:module} weylchamber.gates
+```
+
+```{autodoc2-docstring} weylchamber.gates
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`bell_basis <weylchamber.gates.bell_basis>`
+  - ```{autodoc2-docstring} weylchamber.gates.bell_basis
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`gate <weylchamber.gates.gate>`
+  - ```{autodoc2-docstring} weylchamber.gates.gate
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`mapped_basis <weylchamber.gates.mapped_basis>`
+  - ```{autodoc2-docstring} weylchamber.gates.mapped_basis
+    :parser: myst
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`Qmagic <weylchamber.gates.Qmagic>`
+  - ```{autodoc2-docstring} weylchamber.gates.Qmagic
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`SxSx <weylchamber.gates.SxSx>`
+  - ```{autodoc2-docstring} weylchamber.gates.SxSx
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`SySy <weylchamber.gates.SySy>`
+  - ```{autodoc2-docstring} weylchamber.gates.SySy
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`SzSz <weylchamber.gates.SzSz>`
+  - ```{autodoc2-docstring} weylchamber.gates.SzSz
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+````{py:data} Qmagic
+:canonical: weylchamber.gates.Qmagic
+
+```{autodoc2-docstring} weylchamber.gates.Qmagic
+:parser: myst
+```
+
+````
+
+````{py:data} SxSx
+:canonical: weylchamber.gates.SxSx
+
+```{autodoc2-docstring} weylchamber.gates.SxSx
+:parser: myst
+```
+
+````
+
+````{py:data} SySy
+:canonical: weylchamber.gates.SySy
+
+```{autodoc2-docstring} weylchamber.gates.SySy
+:parser: myst
+```
+
+````
+
+````{py:data} SzSz
+:canonical: weylchamber.gates.SzSz
+
+```{autodoc2-docstring} weylchamber.gates.SzSz
+:parser: myst
+```
+
+````
+
+````{py:function} bell_basis(canonical_basis)
+:canonical: weylchamber.gates.bell_basis
+
+```{autodoc2-docstring} weylchamber.gates.bell_basis
+:parser: myst
+```
+````
+
+````{py:function} gate(basis, states)
+:canonical: weylchamber.gates.gate
+
+```{autodoc2-docstring} weylchamber.gates.gate
+:parser: myst
+```
+````
+
+````{py:function} mapped_basis(gate, basis)
+:canonical: weylchamber.gates.mapped_basis
+
+```{autodoc2-docstring} weylchamber.gates.mapped_basis
+:parser: myst
+```
+````

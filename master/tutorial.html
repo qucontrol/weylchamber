@@ -1,35 +1,36 @@
+
+
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" data-content_root="./">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tutorial &mdash; weylchamber c756cfb documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=649a27d8" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
-      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=fd3f3429" />
-      <link rel="stylesheet" type="text/css" href="_static/nbsphinx-code-cells.css" />
+  <title>Tutorial &mdash; weylchamber 0.6.0+dev (fb5da89) documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/nbsphinx-code-cells.css?v=2aa19091" />
       <link rel="stylesheet" href="_static/mycss.css" type="text/css" />
 
   
-  <!--[if lt IE 9]>
-    <script src="_static/js/html5shiv.min.js"></script>
-  <![endif]-->
-  
-        <script src="_static/jquery.js?v=5d32c60e"></script>
-        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="_static/documentation_options.js?v=1bd04038"></script>
-        <script src="_static/doctools.js?v=9a2dae69"></script>
-        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
-        <script src="_static/docs-versions-menu.js?v=3d6a1aea"></script>
-        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
-        <script type="text/x-mathjax-config">MathJax.Hub.Config({"extensions": ["tex2jax.js"], "jax": ["input/TeX", "output/SVG"], "TeX": {"extensions": ["AMSmath.js", "AMSsymbols.js", "noErrors.js", "noUndefined.js"], "Macros": {"tr": ["{\\operatorname{tr}}", 0], "diag": ["{\\operatorname{diag}}", 0], "abs": ["{\\operatorname{abs}}", 0], "pop": ["{\\operatorname{pop}}", 0], "ee": ["{\\text{e}}", 0], "ii": ["{\\text{i}}", 0], "aux": ["{\\text{aux}}", 0], "opt": ["{\\text{opt}}", 0], "tgt": ["{\\text{tgt}}", 0], "init": ["{\\text{init}}", 0], "lab": ["{\\text{lab}}", 0], "rwa": ["{\\text{rwa}}", 0], "bra": ["{\\langle#1\\vert}", 1], "ket": ["{\\vert#1\\rangle}", 1], "Bra": ["{\\left\\langle#1\\right\\vert}", 1], "Braket": ["{\\left\\langle #1\\vphantom{#2} \\mid #2\\vphantom{#1}\\right\\rangle}", 2], "Ket": ["{\\left\\vert#1\\right\\rangle}", 1], "mat": ["{\\mathbf{#1}}", 1], "op": ["{\\hat{#1}}", 1], "Op": ["{\\hat{#1}}", 1], "dd": ["{\\,\\text{d}}", 0], "daggered": ["{^{\\dagger}}", 0], "transposed": ["{^{\\text{T}}}", 0], "Liouville": ["{\\mathcal{L}}", 0], "DynMap": ["{\\mathcal{E}}", 0], "identity": ["{\\mathbf{1}}", 0], "Norm": ["{\\lVert#1\\rVert}", 1], "Abs": ["{\\left\\vert#1\\right\\vert}", 1], "avg": ["{\\langle#1\\rangle}", 1], "Avg": ["{\\left\\langle#1\\right\\rangle}", 1], "AbsSq": ["{\\left\\vert#1\\right\\vert^2}", 1], "Re": ["{\\operatorname{Re}}", 0], "Im": ["{\\operatorname{Im}}", 0], "Real": ["{\\mathbb{R}}", 0], "Complex": ["{\\mathbb{C}}", 0], "Integer": ["{\\mathbb{N}}", 0]}}, "tex2jax": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "ignoreClass": "tex2jax_ignore|mathjax_ignore|document", "processClass": "tex2jax_process|mathjax_process|math|output_area"}})</script>
-        <script async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js"></script>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=37b9631f"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/docs-versions-menu.js?v=2187e224"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "macros": {"tr": "\\operatorname{tr}", "diag": "\\operatorname{diag}", "abs": "\\operatorname{abs}", "pop": "\\operatorname{pop}", "ee": "\\text{e}", "ii": "\\text{i}", "aux": "\\text{aux}", "opt": "\\text{opt}", "tgt": "\\text{tgt}", "init": "\\text{init}", "lab": "\\text{lab}", "rwa": "\\text{rwa}", "bra": ["\\langle#1\\vert", 1], "ket": ["\\vert#1\\rangle", 1], "Bra": ["\\left\\langle#1\\right\\vert", 1], "Braket": ["\\left\\langle #1\\vphantom{#2} \\mid #2\\vphantom{#1}\\right\\rangle", 2], "ketbra": ["\\vert#1\\rangle\\!\\langle#2\\vert", 2], "Ket": ["\\left\\vert#1\\right\\rangle", 1], "mat": ["\\mathbf{#1}", 1], "op": ["\\hat{#1}", 1], "Op": ["\\hat{#1}", 1], "dd": "\\,\\text{d}", "daggered": "^{\\dagger}", "transposed": "^{\\text{T}}", "Liouville": "\\mathcal{L}", "DynMap": "\\mathcal{E}", "identity": "\\mathbf{1}", "Norm": ["\\left\\lVert#1\\right\\rVert", 1], "norm": ["\\lVert#1\\rVert", 1], "Abs": ["\\left\\vert#1\\right\\vert", 1], "avg": ["\\langle#1\\rangle", 1], "Avg": ["\\left\\langle#1\\right\\rangle", 1], "AbsSq": ["\\left\\vert#1\\right\\vert^2", 1], "Re": "\\operatorname{Re}", "Im": "\\operatorname{Im}", "Real": "\\mathbb{R}", "Complex": "\\mathbb{C}", "Integer": "\\mathbb{N}"}}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="weylchamber package" href="API/weylchamber.html" />
-    <link rel="prev" title="History" href="history.html" /> 
+    <link rel="next" title="API" href="apidocs/weylchamber/weylchamber.html" />
+    <link rel="prev" title="Installation" href="readme.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -37,15 +38,13 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
+  <a href="index.html" class="icon icon-home">
+    weylchamber
+  </a>
 
-          
-          
-          <a href="index.html" class="icon icon-home">
-            weylchamber
-          </a>
-              <div class="version">
-                0.6.0
-              </div>
+  <div class="version">
+    v0.6.0+dev
+  </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -54,16 +53,25 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="readme.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="readme.html#usage">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="readme.html#development">Development</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="readme.html">The weylchamber package</a></li>
-<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
-<li class="toctree-l1"><a class="reference internal" href="authors.html">Credits</a></li>
-<li class="toctree-l1"><a class="reference internal" href="history.html">History</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Tutorial</a></li>
 </ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="API/weylchamber.html">API of the weylchamber package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="apidocs/weylchamber/weylchamber.html">API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="authors.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a></li>
 </ul>
 
         </div>
@@ -122,21 +130,21 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <p><span class="raw-html"><a href="http://nbviewer.jupyter.org/github/qucontrol/weylchamber/blob/c756cfb//home/runner/work/weylchamber/weylchamber/docs/tutorial.ipynb" target="_blank"><img alt="Render on nbviewer" src="https://img.shields.io/badge/render%20on-nbviewer-orange.svg" style="vertical-align:text-bottom"></a>&nbsp;<a href="https://mybinder.org/v2/gh/qucontrol/weylchamber/c756cfb?filepath=/home/runner/work/weylchamber/weylchamber/docs/tutorial.ipynb" target="_blank"><img alt="Launch Binder" src="https://mybinder.org/badge_logo.svg" style="vertical-align:text-bottom"></a></span></p>
+  <p><span class="raw-html"><a href="https://nbviewer.org/github/qucontrol/weylchamber/blob/fb5da892834d38d563097efecf57aca85834c79d/docs/sources/tutorial.ipynb" target="_blank"><img alt="Render on nbviewer" src="https://img.shields.io/badge/render%20on-nbviewer-orange.svg" style="vertical-align:text-bottom"></a>&nbsp;<a href="https://mybinder.org/v2/gh/qucontrol/weylchamber/fb5da892834d38d563097efecf57aca85834c79d?filepath=docs/sources/tutorial.ipynb" target="_blank"><img alt="Launch Binder" src="https://mybinder.org/badge_logo.svg" style="vertical-align:text-bottom"></a></span></p>
 <section id="Tutorial">
-<h1>Tutorial<a class="headerlink" href="#Tutorial" title="Link to this heading">¶</a></h1>
+<h1>Tutorial<a class="headerlink" href="#Tutorial" title="Link to this heading"></a></h1>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># NBVAL_IGNORE_OUTPUT</span>
 <span class="o">%</span><span class="k">load_ext</span> watermark
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">import</span> <span class="nn">qutip</span>
-<span class="kn">import</span> <span class="nn">matplotlib</span>
-<span class="kn">import</span> <span class="nn">matplotlib.pylab</span> <span class="k">as</span> <span class="nn">plt</span>
-<span class="kn">import</span> <span class="nn">weylchamber</span>
-<span class="kn">from</span> <span class="nn">weylchamber.visualize</span> <span class="kn">import</span> <span class="n">WeylChamber</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">qutip</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">weylchamber</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">weylchamber.visualize</span><span class="w"> </span><span class="kn">import</span> <span class="n">WeylChamber</span>
 <span class="o">%</span><span class="k">watermark</span> -v --iversions
 </pre></div>
 </div>
@@ -147,18 +155,21 @@
 <div class="output_area docutils container">
 <div class="highlight"><pre>
 Python implementation: CPython
-Python version       : 3.9.16
-IPython version      : 8.18.1
+Python version       : 3.15.0
+IPython version      : 9.19.1
 
-numpy      : 1.26.4
-qutip      : 5.0.2
-matplotlib : 3.9.0
-weylchamber: 0.5.0+dev
+matplotlib : 3.11.2
+numpy      : 2.6.0
+qutip      : 5.4.0
+weylchamber: 0.6.0+dev
 
 </pre></div></div>
 </div>
-<p><span class="math notranslate nohighlight">\(\newcommand{Re}[0]{\operatorname{Re}} \newcommand{Im}[0]{\operatorname{Im}} \newcommand{dd}[0]{\,\text{d}} \newcommand{abs}[0]{\operatorname{abs}}\)</span></p>
-<p>Every two-qubit gate is associated with a point in the “Weyl-chamber” that may be visualized in three dimensions as the following polyhedron:</p>
+<p><span class="math notranslate nohighlight">\(\newcommand{Re}[0]{\operatorname{Re}}
+\newcommand{Im}[0]{\operatorname{Im}}
+\newcommand{dd}[0]{\,\text{d}}
+\newcommand{abs}[0]{\operatorname{abs}}\)</span></p>
+<p>Every two-qubit gate is associated with a point in the “Weyl chamber” that may be visualized in three dimensions as the following polyhedron:</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
@@ -316,22 +327,22 @@ Quantum object: dims=[[2, 2], [2, 2]], shape=(4, 4), type='oper', dtype=CSR, ish
 <div class="math notranslate nohighlight">
 Quantum object: dims=[[2, 2], [2, 2]], shape=(4, 4), type='oper', dtype=Dense, isherm=False$$\left(\begin{array}{cc}0.707 &amp; 0 &amp; 0 &amp; 0.707j\\0 &amp; 0 &amp; 1j &amp; 0\\0 &amp; 1j &amp; 0 &amp; 0\\0.707j &amp; 0 &amp; 0 &amp; 0.707\end{array}\right)$$</div></div>
 </div>
-<p>All of these gates are situatated at special points in the Weyl chamber. We can print their Weyl chamber coordinates and add a point in the graphical representation</p>
+<p>All of these gates are situated at special points in the Weyl chamber. We can print their Weyl chamber coordinates and add a point in the graphical representation:</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">w</span> <span class="o">=</span> <span class="n">WeylChamber</span><span class="p">();</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">w</span> <span class="o">=</span> <span class="n">WeylChamber</span><span class="p">()</span>
 <span class="n">list_of_gates</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="p">(</span><span class="s1">&#39;Identity&#39;</span><span class="p">,</span> <span class="n">IDENTITY</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;CNOT&#39;</span><span class="p">,</span> <span class="n">CNOT</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;CPHASE&#39;</span><span class="p">,</span> <span class="n">CPHASE</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;BGATE&#39;</span><span class="p">,</span> <span class="n">BGATE</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;iSWAP&#39;</span><span class="p">,</span> <span class="n">iSWAP</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;sqrtISWAP&#39;</span><span class="p">,</span> <span class="n">sqrtISWAP</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;sqrtSWAP&#39;</span><span class="p">,</span> <span class="n">sqrtSWAP</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;MGATE&#39;</span><span class="p">,</span> <span class="n">MGATE</span><span class="p">)]</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Weyl Chamber Coordinates&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;----------------------------------&quot;</span><span class="p">)</span>
+    <span class="p">(</span><span class="s1">'Identity'</span><span class="p">,</span> <span class="n">IDENTITY</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">'CNOT'</span><span class="p">,</span> <span class="n">CNOT</span><span class="p">),</span> <span class="p">(</span><span class="s1">'CPHASE'</span><span class="p">,</span> <span class="n">CPHASE</span><span class="p">),</span> <span class="p">(</span><span class="s1">'BGATE'</span><span class="p">,</span> <span class="n">BGATE</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">'iSWAP'</span><span class="p">,</span> <span class="n">iSWAP</span><span class="p">),</span> <span class="p">(</span><span class="s1">'sqrtISWAP'</span><span class="p">,</span> <span class="n">sqrtISWAP</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">'sqrtSWAP'</span><span class="p">,</span> <span class="n">sqrtSWAP</span><span class="p">),</span> <span class="p">(</span><span class="s1">'MGATE'</span><span class="p">,</span> <span class="n">MGATE</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Weyl Chamber Coordinates"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"----------------------------------"</span><span class="p">)</span>
 <span class="k">for</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">gate</span><span class="p">)</span> <span class="ow">in</span> <span class="n">list_of_gates</span><span class="p">:</span>
     <span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">,</span> <span class="n">c3</span> <span class="o">=</span> <span class="n">weylchamber</span><span class="o">.</span><span class="n">c1c2c3</span><span class="p">(</span><span class="n">gate</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%10s</span><span class="s2">: </span><span class="se">\t</span><span class="si">%.2f</span><span class="s2">π </span><span class="si">%.2f</span><span class="s2">π </span><span class="si">%.2f</span><span class="s2">π&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">,</span> <span class="n">c3</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="si">%10s</span><span class="s2">: </span><span class="se">\t</span><span class="si">%.2f</span><span class="s2">π </span><span class="si">%.2f</span><span class="s2">π </span><span class="si">%.2f</span><span class="s2">π"</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">,</span> <span class="n">c3</span><span class="p">))</span>
     <span class="n">w</span><span class="o">.</span><span class="n">add_point</span><span class="p">(</span><span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">,</span> <span class="n">c3</span><span class="p">)</span>
 <span class="n">w</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
 </pre></div>
@@ -351,29 +362,18 @@ Weyl Chamber Coordinates
      iSWAP:     0.50π 0.50π 0.00π
  sqrtISWAP:     0.25π 0.25π 0.00π
   sqrtSWAP:     0.75π 0.25π 0.25π
-     MGATE:     0.75π 0.25π 0.00π
-</pre></div></div>
-</div>
-<div class="nboutput docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area stderr docutils container">
-<div class="highlight"><pre>
-/Users/goerz/Documents/Programming/weylchamber/.venv/py39/lib/python3.9/site-packages/numpy/linalg/linalg.py:2180: RuntimeWarning: divide by zero encountered in det
-  r = _umath_linalg.det(a, signature=signature)
-/Users/goerz/Documents/Programming/weylchamber/.venv/py39/lib/python3.9/site-packages/numpy/linalg/linalg.py:2180: RuntimeWarning: invalid value encountered in det
-  r = _umath_linalg.det(a, signature=signature)
+     MGATE:     0.25π 0.25π 0.00π
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="_images/tutorial_16_2.png" src="_images/tutorial_16_2.png" />
+<img alt="_images/tutorial_16_1.png" src="_images/tutorial_16_1.png" />
 </div>
 </div>
-<p>The gates locally equivalent to the controlled-phase gates are on an the axis 0 - A1 in the Weyl chamber:</p>
-<div class="nbinput docutils container">
+<p>The gates locally equivalent to the controlled-phase gates are on the axis O - A1 in the Weyl chamber. On the base of the Weyl chamber (<span class="math notranslate nohighlight">\(c_3 = 0\)</span>), the points <span class="math notranslate nohighlight">\((c_1, c_2, 0)\)</span> and <span class="math notranslate nohighlight">\((1 - c_1, c_2, 0)\)</span> are locally equivalent, and <code class="docutils literal notranslate"><span class="pre">c1c2c3</span></code> always returns the one with <span class="math notranslate nohighlight">\(c_1 \leq 0.5\)</span>. Thus, all points are between O and L:</p>
+<div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
 </pre></div>
 </div>
@@ -382,17 +382,6 @@ Weyl Chamber Coordinates
     <span class="k">for</span> <span class="n">phase</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">20</span><span class="p">)]))</span>
 </pre></div>
 </div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area stderr docutils container">
-<div class="highlight"><pre>
-/Users/goerz/Documents/Programming/weylchamber/.venv/py39/lib/python3.9/site-packages/numpy/linalg/linalg.py:2180: RuntimeWarning: divide by zero encountered in det
-  r = _umath_linalg.det(a, signature=signature)
-/Users/goerz/Documents/Programming/weylchamber/.venv/py39/lib/python3.9/site-packages/numpy/linalg/linalg.py:2180: RuntimeWarning: invalid value encountered in det
-  r = _umath_linalg.det(a, signature=signature)
-</pre></div></div>
 </div>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
@@ -409,20 +398,20 @@ Weyl Chamber Coordinates
 <img alt="_images/tutorial_19_0.png" src="_images/tutorial_19_0.png" />
 </div>
 </div>
-<p>The Weyl chamber coordinates <span class="math notranslate nohighlight">\((c_1, c_2, c_3)\)</span> are closely associated with the <em>local invariants</em> <span class="math notranslate nohighlight">\((g_1, g_2, g_3)\)</span></p>
+<p>The Weyl chamber coordinates <span class="math notranslate nohighlight">\((c_1, c_2, c_3)\)</span> are closely associated with the <em>local invariants</em> <span class="math notranslate nohighlight">\((g_1, g_2, g_3)\)</span>:</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Local Invariants&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;----------------------------------&quot;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Local Invariants"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"----------------------------------"</span><span class="p">)</span>
 <span class="k">for</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">gate</span><span class="p">)</span> <span class="ow">in</span> <span class="n">list_of_gates</span><span class="p">:</span>
     <span class="n">g1</span><span class="p">,</span> <span class="n">g2</span><span class="p">,</span> <span class="n">g3</span> <span class="o">=</span> <span class="n">weylchamber</span><span class="o">.</span><span class="n">g1g2g3</span><span class="p">(</span><span class="n">gate</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%10s</span><span class="s2">: </span><span class="se">\t</span><span class="si">%5.2f</span><span class="s2"> </span><span class="si">%5.2f</span><span class="s2"> </span><span class="si">%5.2f</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">g1</span><span class="p">,</span> <span class="n">g2</span><span class="p">,</span> <span class="n">g3</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="si">%10s</span><span class="s2">: </span><span class="se">\t</span><span class="si">%5.2f</span><span class="s2"> </span><span class="si">%5.2f</span><span class="s2"> </span><span class="si">%5.2f</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">g1</span><span class="p">,</span> <span class="n">g2</span><span class="p">,</span> <span class="n">g3</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
-<div class="nboutput docutils container">
+<div class="nboutput nblast docutils container">
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
@@ -436,36 +425,25 @@ Local Invariants
      iSWAP:      0.00  0.00 -1.00
  sqrtISWAP:      0.25  0.00  1.00
   sqrtSWAP:      0.00 -0.25  0.00
-     MGATE:      0.25 -0.00  1.00
+     MGATE:      0.25  0.00  1.00
 </pre></div></div>
 </div>
-<div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area stderr docutils container">
-<div class="highlight"><pre>
-/Users/goerz/Documents/Programming/weylchamber/.venv/py39/lib/python3.9/site-packages/numpy/linalg/linalg.py:2180: RuntimeWarning: divide by zero encountered in det
-  r = _umath_linalg.det(a, signature=signature)
-/Users/goerz/Documents/Programming/weylchamber/.venv/py39/lib/python3.9/site-packages/numpy/linalg/linalg.py:2180: RuntimeWarning: invalid value encountered in det
-  r = _umath_linalg.det(a, signature=signature)
-</pre></div></div>
-</div>
-<p>This shows that the MGATE and <span class="math notranslate nohighlight">\(\sqrt{\text{iSWAP}}\)</span> are actually locally equivalent, despite being different Weyl chamber coordinates (M and Q, respectively)</p>
+<p>This shows that the MGATE and <span class="math notranslate nohighlight">\(\sqrt{\text{iSWAP}}\)</span> are actually locally equivalent. They were defined via different points on the base of the Weyl chamber (M and Q, respectively), but <code class="docutils literal notranslate"><span class="pre">c1c2c3</span></code> returns the coordinates of Q for both.</p>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="history.html" class="btn btn-neutral float-left" title="History" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="API/weylchamber.html" class="btn btn-neutral float-right" title="weylchamber package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="readme.html" class="btn btn-neutral float-left" title="Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="apidocs/weylchamber/weylchamber.html" class="btn btn-neutral float-right" title="API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, Michael Goerz.
-      <span class="lastupdated">Last updated on Jun 04, 2024.
+    <p>&#169; Copyright 2027, Michael Goerz.
+      <span class="lastupdated">Last updated on Jan 01, 2027.
       </span></p>
   </div>
 

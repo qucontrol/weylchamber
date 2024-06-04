@@ -1,0 +1,617 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>weylchamber.visualize &mdash; weylchamber 0.6.0+dev (fb5da89) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" href="../../_static/mycss.css" type="text/css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=37b9631f"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/docs-versions-menu.js?v=2187e224"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "macros": {"tr": "\\operatorname{tr}", "diag": "\\operatorname{diag}", "abs": "\\operatorname{abs}", "pop": "\\operatorname{pop}", "ee": "\\text{e}", "ii": "\\text{i}", "aux": "\\text{aux}", "opt": "\\text{opt}", "tgt": "\\text{tgt}", "init": "\\text{init}", "lab": "\\text{lab}", "rwa": "\\text{rwa}", "bra": ["\\langle#1\\vert", 1], "ket": ["\\vert#1\\rangle", 1], "Bra": ["\\left\\langle#1\\right\\vert", 1], "Braket": ["\\left\\langle #1\\vphantom{#2} \\mid #2\\vphantom{#1}\\right\\rangle", 2], "ketbra": ["\\vert#1\\rangle\\!\\langle#2\\vert", 2], "Ket": ["\\left\\vert#1\\right\\rangle", 1], "mat": ["\\mathbf{#1}", 1], "op": ["\\hat{#1}", 1], "Op": ["\\hat{#1}", 1], "dd": "\\,\\text{d}", "daggered": "^{\\dagger}", "transposed": "^{\\text{T}}", "Liouville": "\\mathcal{L}", "DynMap": "\\mathcal{E}", "identity": "\\mathbf{1}", "Norm": ["\\left\\lVert#1\\right\\rVert", 1], "norm": ["\\lVert#1\\rVert", 1], "Abs": ["\\left\\vert#1\\right\\vert", 1], "avg": ["\\langle#1\\rangle", 1], "Avg": ["\\left\\langle#1\\right\\rangle", 1], "AbsSq": ["\\left\\vert#1\\right\\vert^2", 1], "Re": "\\operatorname{Re}", "Im": "\\operatorname{Im}", "Real": "\\mathbb{R}", "Complex": "\\mathbb{C}", "Integer": "\\mathbb{N}"}}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Contributing" href="../../contributing.html" />
+    <link rel="prev" title="weylchamber.prec" href="weylchamber.prec.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="../../index.html" class="icon icon-home">
+    weylchamber
+  </a>
+
+  <div class="version">
+    v0.6.0+dev
+  </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#usage">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#development">Development</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="weylchamber.html">API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="weylchamber.html#classes">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weylchamber.html#functions">Functions</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="weylchamber.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="weylchamber.cartan_decomposition.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.cartan_decomposition</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="weylchamber.coordinates.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.coordinates</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="weylchamber.gates.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.gates</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="weylchamber.local_invariants.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.local_invariants</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="weylchamber.perfect_entanglers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.perfect_entanglers</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="weylchamber.prec.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.prec</span></code></a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.visualize</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#module-contents">Module Contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../authors.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">weylchamber</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="weylchamber.html">API</a> &raquo;</li>
+        
+      <li><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.visualize</span></code></li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="module-weylchamber.visualize">
+<span id="weylchamber-visualize"></span><h1><a class="reference internal" href="#module-weylchamber.visualize" title="weylchamber.visualize"><code class="xref py py-mod docutils literal notranslate"><span class="pre">weylchamber.visualize</span></code></a><a class="headerlink" href="#module-weylchamber.visualize" title="Link to this heading"></a></h1>
+<p>Visualization of two-qubit gates in the Weyl chamber.</p>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<section id="classes">
+<h3>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h3>
+<table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#weylchamber.visualize.WeylChamber" title="weylchamber.visualize.WeylChamber"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WeylChamber</span></code></a></p></td>
+<td><p>Plot of data in the Weyl chamber.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="api">
+<h3>API<a class="headerlink" href="#api" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">weylchamber.visualize.</span></span><span class="sig-name descname"><span class="pre">WeylChamber</span></span><a class="reference internal" href="../../_modules/weylchamber/visualize.html#WeylChamber"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#weylchamber.visualize.WeylChamber" title="Link to this definition"></a></dt>
+<dd><p>Plot of data in the Weyl chamber.</p>
+<p>The attributes of an instance determine the properties of the plot. Set
+them before calling <a class="reference internal" href="#weylchamber.visualize.WeylChamber.plot" title="weylchamber.visualize.WeylChamber.plot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">plot()</span></code></a> or <a class="reference internal" href="#weylchamber.visualize.WeylChamber.render" title="weylchamber.visualize.WeylChamber.render"><code class="xref py py-meth docutils literal notranslate"><span class="pre">render()</span></code></a>. In a Jupyter notebook,
+an instance is displayed as the rendered plot.</p>
+<p>All points in the Weyl chamber are given by their coordinates
+<span class="math notranslate nohighlight">\((c_1, c_2, c_3)\)</span>, in units of π.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.A1">
+<span class="sig-name descname"><span class="pre">A1</span></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.A1" title="Link to this definition"></a></dt>
+<dd><p>The point (1, 0, 0), locally equivalent to the identity.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.A2">
+<span class="sig-name descname"><span class="pre">A2</span></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.A2" title="Link to this definition"></a></dt>
+<dd><p>The point (0.5, 0.5, 0), locally equivalent to iSWAP.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.A3">
+<span class="sig-name descname"><span class="pre">A3</span></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.A3" title="Link to this definition"></a></dt>
+<dd><p>The point (0.5, 0.5, 0.5), locally equivalent to SWAP.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.O">
+<span class="sig-name descname"><span class="pre">O</span></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.O" title="Link to this definition"></a></dt>
+<dd><p>The point (0, 0, 0), locally equivalent to the identity.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.L">
+<span class="sig-name descname"><span class="pre">L</span></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.L" title="Link to this definition"></a></dt>
+<dd><p>The point (0.5, 0, 0), locally equivalent to CNOT.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.M">
+<span class="sig-name descname"><span class="pre">M</span></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.M" title="Link to this definition"></a></dt>
+<dd><p>The point (0.75, 0.25, 0), locally equivalent to the point
+<a class="reference internal" href="#weylchamber.visualize.WeylChamber.Q" title="weylchamber.visualize.WeylChamber.Q"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Q</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.N">
+<span class="sig-name descname"><span class="pre">N</span></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.N" title="Link to this definition"></a></dt>
+<dd><p>The point (0.75, 0.25, 0.25), locally equivalent to √SWAP.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.P">
+<span class="sig-name descname"><span class="pre">P</span></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.P" title="Link to this definition"></a></dt>
+<dd><p>The point (0.25, 0.25, 0.25), locally equivalent to the inverse of
+√SWAP.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.Q">
+<span class="sig-name descname"><span class="pre">Q</span></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.Q" title="Link to this definition"></a></dt>
+<dd><p>The point (0.25, 0.25, 0), locally equivalent to √iSWAP.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.weyl_points">
+<span class="sig-name descname"><span class="pre">weyl_points</span></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.weyl_points" title="Link to this definition"></a></dt>
+<dd><p>Dictionary of Weyl chamber point names to <span class="math notranslate nohighlight">\((c_1, c_2, c_3)\)</span> coordinates
+(class attribute).</p>
+<p>Each point name is also a class attribute itself.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.normal">
+<span class="sig-name descname"><span class="pre">normal</span></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.normal" title="Link to this definition"></a></dt>
+<dd><p>Dictionary of Weyl chamber region names to normal vectors for the
+surface that separates the region from the polyhedron of perfect entanglers
+(class attribute).</p>
+<p>The normal vectors point outwards from the polyhedron. The three regions
+are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">'W0'</span></code>: region from the origin <a class="reference internal" href="#weylchamber.visualize.WeylChamber.O" title="weylchamber.visualize.WeylChamber.O"><code class="xref py py-attr docutils literal notranslate"><span class="pre">O</span></code></a> to the PE polyhedron</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'W0*'</span></code>: region from the point <a class="reference internal" href="#weylchamber.visualize.WeylChamber.A1" title="weylchamber.visualize.WeylChamber.A1"><code class="xref py py-attr docutils literal notranslate"><span class="pre">A1</span></code></a> to the PE polyhedron</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'W1'</span></code>: region from the point <a class="reference internal" href="#weylchamber.visualize.WeylChamber.A3" title="weylchamber.visualize.WeylChamber.A3"><code class="xref py py-attr docutils literal notranslate"><span class="pre">A3</span></code></a> (SWAP gate) to the PE polyhedron</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.anchor">
+<span class="sig-name descname"><span class="pre">anchor</span></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.anchor" title="Link to this definition"></a></dt>
+<dd><p>Dictionary of Weyl chamber region names to anchor points for the
+<a class="reference internal" href="#weylchamber.visualize.WeylChamber.normal" title="weylchamber.visualize.WeylChamber.normal"><code class="xref py py-attr docutils literal notranslate"><span class="pre">normal</span></code></a> vectors (class attribute).</p>
+<p>An anchor point is an arbitrary point on the surface that separates the
+region from the polyhedron of perfect entanglers.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.fig_width">
+<span class="sig-name descname"><span class="pre">fig_width</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.fig_width" title="Link to this definition"></a></dt>
+<dd><p>Figure width, in cm (default: 8.5).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.fig_height">
+<span class="sig-name descname"><span class="pre">fig_height</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.fig_height" title="Link to this definition"></a></dt>
+<dd><p>Figure height, in cm (default: 6.0).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.left_margin">
+<span class="sig-name descname"><span class="pre">left_margin</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.left_margin" title="Link to this definition"></a></dt>
+<dd><p>Distance from the left figure edge to the axes, in cm (default: 0.0).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.bottom_margin">
+<span class="sig-name descname"><span class="pre">bottom_margin</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.bottom_margin" title="Link to this definition"></a></dt>
+<dd><p>Distance from the bottom figure edge to the axes, in cm (default:
+0.0).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.right_margin">
+<span class="sig-name descname"><span class="pre">right_margin</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.right_margin" title="Link to this definition"></a></dt>
+<dd><p>Distance from the right figure edge to the axes, in cm (default:
+0.3).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.top_margin">
+<span class="sig-name descname"><span class="pre">top_margin</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.top_margin" title="Link to this definition"></a></dt>
+<dd><p>Distance from the top figure edge to the axes, in cm (default: 0.0).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.azim">
+<span class="sig-name descname"><span class="pre">azim</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.azim" title="Link to this definition"></a></dt>
+<dd><p>Azimuthal view angle, in degrees (default: -50).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.elev">
+<span class="sig-name descname"><span class="pre">elev</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.elev" title="Link to this definition"></a></dt>
+<dd><p>Elevation view angle, in degrees (default: 20).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.dpi">
+<span class="sig-name descname"><span class="pre">dpi</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.dpi" title="Link to this definition"></a></dt>
+<dd><p>Resolution, in dots per inch, of a figure that is created by
+<a class="reference internal" href="#weylchamber.visualize.WeylChamber.plot" title="weylchamber.visualize.WeylChamber.plot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">plot()</span></code></a>, or shown interactively (default: 300).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.linecolor">
+<span class="sig-name descname"><span class="pre">linecolor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.linecolor" title="Link to this definition"></a></dt>
+<dd><p>Color to be used when drawing lines, e.g., the edges of the Weyl chamber
+(default: <code class="docutils literal notranslate"><span class="pre">'black'</span></code>).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.show_c1_label">
+<span class="sig-name descname"><span class="pre">show_c1_label</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.show_c1_label" title="Link to this definition"></a></dt>
+<dd><p>Whether to show the <span class="math notranslate nohighlight">\(c_1\)</span> axis label (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.show_c2_label">
+<span class="sig-name descname"><span class="pre">show_c2_label</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.show_c2_label" title="Link to this definition"></a></dt>
+<dd><p>Whether to show the <span class="math notranslate nohighlight">\(c_2\)</span> axis label (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.show_c3_label">
+<span class="sig-name descname"><span class="pre">show_c3_label</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.show_c3_label" title="Link to this definition"></a></dt>
+<dd><p>Whether to show the <span class="math notranslate nohighlight">\(c_3\)</span> axis label (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.c1_labelpad">
+<span class="sig-name descname"><span class="pre">c1_labelpad</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.c1_labelpad" title="Link to this definition"></a></dt>
+<dd><p>Padding for the <span class="math notranslate nohighlight">\(c_1\)</span> axis label (default: -9).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.c2_labelpad">
+<span class="sig-name descname"><span class="pre">c2_labelpad</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.c2_labelpad" title="Link to this definition"></a></dt>
+<dd><p>Padding for the <span class="math notranslate nohighlight">\(c_2\)</span> axis label (default: -14).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.c3_labelpad">
+<span class="sig-name descname"><span class="pre">c3_labelpad</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.c3_labelpad" title="Link to this definition"></a></dt>
+<dd><p>Padding for the <span class="math notranslate nohighlight">\(c_3\)</span> axis label (default: -14).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.c1_tickspad">
+<span class="sig-name descname"><span class="pre">c1_tickspad</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.c1_tickspad" title="Link to this definition"></a></dt>
+<dd><p>Padding for the <span class="math notranslate nohighlight">\(c_1\)</span> tick labels (default: -6.0).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.c2_tickspad">
+<span class="sig-name descname"><span class="pre">c2_tickspad</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.c2_tickspad" title="Link to this definition"></a></dt>
+<dd><p>Padding for the <span class="math notranslate nohighlight">\(c_2\)</span> tick labels (default: -4.0).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.c3_tickspad">
+<span class="sig-name descname"><span class="pre">c3_tickspad</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.c3_tickspad" title="Link to this definition"></a></dt>
+<dd><p>Padding for the <span class="math notranslate nohighlight">\(c_3\)</span> tick labels (default: -6.0).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.weyl_edges">
+<span class="sig-name descname"><span class="pre">weyl_edges</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.weyl_edges" title="Link to this definition"></a></dt>
+<dd><p>List of the lines that make up the Weyl chamber.</p>
+<p>Each line is a list <code class="docutils literal notranslate"><span class="pre">[point1,</span> <span class="pre">point2,</span> <span class="pre">foreground]</span></code>, where <code class="docutils literal notranslate"><span class="pre">point1</span></code> and
+<code class="docutils literal notranslate"><span class="pre">point2</span></code> are keys in <a class="reference internal" href="#weylchamber.visualize.WeylChamber.weyl_points" title="weylchamber.visualize.WeylChamber.weyl_points"><code class="xref py py-attr docutils literal notranslate"><span class="pre">weyl_points</span></code></a>, and <code class="docutils literal notranslate"><span class="pre">foreground</span></code> is a <code class="docutils literal notranslate"><span class="pre">bool</span></code> that
+indicates whether the edge is in the foreground or the background
+(depending on the perspective of the plot). By default, only the edge from
+<a class="reference internal" href="#weylchamber.visualize.WeylChamber.O" title="weylchamber.visualize.WeylChamber.O"><code class="xref py py-attr docutils literal notranslate"><span class="pre">O</span></code></a> to <a class="reference internal" href="#weylchamber.visualize.WeylChamber.A2" title="weylchamber.visualize.WeylChamber.A2"><code class="xref py py-attr docutils literal notranslate"><span class="pre">A2</span></code></a> is in the background.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.weyl_edge_fg_properties">
+<span class="sig-name descname"><span class="pre">weyl_edge_fg_properties</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.weyl_edge_fg_properties" title="Link to this definition"></a></dt>
+<dd><p>Properties to be used when drawing the <a class="reference internal" href="#weylchamber.visualize.WeylChamber.weyl_edges" title="weylchamber.visualize.WeylChamber.weyl_edges"><code class="xref py py-attr docutils literal notranslate"><span class="pre">weyl_edges</span></code></a> in the
+foreground (default: solid black lines with a width of 0.5).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.weyl_edge_bg_properties">
+<span class="sig-name descname"><span class="pre">weyl_edge_bg_properties</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.weyl_edge_bg_properties" title="Link to this definition"></a></dt>
+<dd><p>Properties to be used when drawing the <a class="reference internal" href="#weylchamber.visualize.WeylChamber.weyl_edges" title="weylchamber.visualize.WeylChamber.weyl_edges"><code class="xref py py-attr docutils literal notranslate"><span class="pre">weyl_edges</span></code></a> in the
+background (default: dashed black lines with a width of 0.5).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.PE_edges">
+<span class="sig-name descname"><span class="pre">PE_edges</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.PE_edges" title="Link to this definition"></a></dt>
+<dd><p>List of the lines that make up the polyhedron of perfect entanglers, in
+the same format as <a class="reference internal" href="#weylchamber.visualize.WeylChamber.weyl_edges" title="weylchamber.visualize.WeylChamber.weyl_edges"><code class="xref py py-attr docutils literal notranslate"><span class="pre">weyl_edges</span></code></a>.</p>
+<p>By default, the edges between <a class="reference internal" href="#weylchamber.visualize.WeylChamber.M" title="weylchamber.visualize.WeylChamber.M"><code class="xref py py-attr docutils literal notranslate"><span class="pre">M</span></code></a> and <a class="reference internal" href="#weylchamber.visualize.WeylChamber.L" title="weylchamber.visualize.WeylChamber.L"><code class="xref py py-attr docutils literal notranslate"><span class="pre">L</span></code></a>, <a class="reference internal" href="#weylchamber.visualize.WeylChamber.Q" title="weylchamber.visualize.WeylChamber.Q"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Q</span></code></a> and
+<a class="reference internal" href="#weylchamber.visualize.WeylChamber.L" title="weylchamber.visualize.WeylChamber.L"><code class="xref py py-attr docutils literal notranslate"><span class="pre">L</span></code></a>, <a class="reference internal" href="#weylchamber.visualize.WeylChamber.P" title="weylchamber.visualize.WeylChamber.P"><code class="xref py py-attr docutils literal notranslate"><span class="pre">P</span></code></a> and <a class="reference internal" href="#weylchamber.visualize.WeylChamber.Q" title="weylchamber.visualize.WeylChamber.Q"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Q</span></code></a>, and <a class="reference internal" href="#weylchamber.visualize.WeylChamber.P" title="weylchamber.visualize.WeylChamber.P"><code class="xref py py-attr docutils literal notranslate"><span class="pre">P</span></code></a> and <a class="reference internal" href="#weylchamber.visualize.WeylChamber.A2" title="weylchamber.visualize.WeylChamber.A2"><code class="xref py py-attr docutils literal notranslate"><span class="pre">A2</span></code></a> are in the
+background.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.PE_edge_fg_properties">
+<span class="sig-name descname"><span class="pre">PE_edge_fg_properties</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.PE_edge_fg_properties" title="Link to this definition"></a></dt>
+<dd><p>Properties to be used when drawing the <a class="reference internal" href="#weylchamber.visualize.WeylChamber.PE_edges" title="weylchamber.visualize.WeylChamber.PE_edges"><code class="xref py py-attr docutils literal notranslate"><span class="pre">PE_edges</span></code></a> in the
+foreground (default: solid black lines with a width of 0.5).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.PE_edge_bg_properties">
+<span class="sig-name descname"><span class="pre">PE_edge_bg_properties</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.PE_edge_bg_properties" title="Link to this definition"></a></dt>
+<dd><p>Properties to be used when drawing the <a class="reference internal" href="#weylchamber.visualize.WeylChamber.PE_edges" title="weylchamber.visualize.WeylChamber.PE_edges"><code class="xref py py-attr docutils literal notranslate"><span class="pre">PE_edges</span></code></a> in the
+background (default: dashed black lines with a width of 0.5).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.labels">
+<span class="sig-name descname"><span class="pre">labels</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.labels" title="Link to this definition"></a></dt>
+<dd><p>Dictionary of label names to the coordinates <span class="math notranslate nohighlight">\((c_1, c_2, c_3)\)</span> where the
+label should be drawn.</p>
+<p>By default, there is a label next to each of the <a class="reference internal" href="#weylchamber.visualize.WeylChamber.weyl_points" title="weylchamber.visualize.WeylChamber.weyl_points"><code class="xref py py-attr docutils literal notranslate"><span class="pre">weyl_points</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.tex_labels">
+<span class="sig-name descname"><span class="pre">tex_labels</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.tex_labels" title="Link to this definition"></a></dt>
+<dd><p>Whether to wrap label names in dollar signs to produce a LaTeX string
+(default: <code class="docutils literal notranslate"><span class="pre">True</span></code>).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.label_properties">
+<span class="sig-name descname"><span class="pre">label_properties</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.label_properties" title="Link to this definition"></a></dt>
+<dd><p>Properties to be used when drawing <a class="reference internal" href="#weylchamber.visualize.WeylChamber.labels" title="weylchamber.visualize.WeylChamber.labels"><code class="xref py py-attr docutils literal notranslate"><span class="pre">labels</span></code></a> (default: black, with
+the font size <code class="docutils literal notranslate"><span class="pre">'small'</span></code>).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.z_axis_left">
+<span class="sig-name descname"><span class="pre">z_axis_left</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.z_axis_left" title="Link to this definition"></a></dt>
+<dd><p>Whether to draw the <span class="math notranslate nohighlight">\(c_3\)</span> axis on the left (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.grid">
+<span class="sig-name descname"><span class="pre">grid</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.grid" title="Link to this definition"></a></dt>
+<dd><p>Whether to show a grid on the panes (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.panecolor">
+<span class="sig-name descname"><span class="pre">panecolor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.panecolor" title="Link to this definition"></a></dt>
+<dd><p>Color <code class="docutils literal notranslate"><span class="pre">(r,</span> <span class="pre">g,</span> <span class="pre">b,</span> <span class="pre">alpha)</span></code> with values in [0, 1] for the <span class="math notranslate nohighlight">\(c_1\)</span>, <span class="math notranslate nohighlight">\(c_2\)</span>, and
+<span class="math notranslate nohighlight">\(c_3\)</span> panes, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for the default color of Matplotlib (default:
+<code class="docutils literal notranslate"><span class="pre">(1.0,</span> <span class="pre">1.0,</span> <span class="pre">1.0,</span> <span class="pre">0.0)</span></code>).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.facecolor">
+<span class="sig-name descname"><span class="pre">facecolor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.facecolor" title="Link to this definition"></a></dt>
+<dd><p>Name of the color for the figure background (default: <code class="docutils literal notranslate"><span class="pre">'None'</span></code>, for a
+transparent background).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.ticklabelsize">
+<span class="sig-name descname"><span class="pre">ticklabelsize</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.ticklabelsize" title="Link to this definition"></a></dt>
+<dd><p>Font size for the tick labels (default: 7).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.full_cube">
+<span class="sig-name descname"><span class="pre">full_cube</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.full_cube" title="Link to this definition"></a></dt>
+<dd><p>Whether to draw all three axes in the range [0, 1] (default: <code class="docutils literal notranslate"><span class="pre">False</span></code>).</p>
+<p>This may result in a less distorted view of the Weyl chamber.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.figsize">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">figsize</span></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.figsize" title="Link to this definition"></a></dt>
+<dd><p>Tuple (width, height) of the figure size in inches.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.fig">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fig</span></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.fig" title="Link to this definition"></a></dt>
+<dd><p>The figure on which the Weyl chamber has been rendered.</p>
+<p>This is <code class="docutils literal notranslate"><span class="pre">None</span></code> unless <a class="reference internal" href="#weylchamber.visualize.WeylChamber.render" title="weylchamber.visualize.WeylChamber.render"><code class="xref py py-meth docutils literal notranslate"><span class="pre">render()</span></code></a> or <a class="reference internal" href="#weylchamber.visualize.WeylChamber.plot" title="weylchamber.visualize.WeylChamber.plot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">plot()</span></code></a> has been called.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.ax">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ax</span></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.ax" title="Link to this definition"></a></dt>
+<dd><p>The Axes instance on which the Weyl chamber has been rendered.</p>
+<p>This is <code class="docutils literal notranslate"><span class="pre">None</span></code> unless <a class="reference internal" href="#weylchamber.visualize.WeylChamber.render" title="weylchamber.visualize.WeylChamber.render"><code class="xref py py-meth docutils literal notranslate"><span class="pre">render()</span></code></a> or <a class="reference internal" href="#weylchamber.visualize.WeylChamber.plot" title="weylchamber.visualize.WeylChamber.plot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">plot()</span></code></a> has been called.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.artists">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">artists</span></span><a class="headerlink" href="#weylchamber.visualize.WeylChamber.artists" title="Link to this definition"></a></dt>
+<dd><p>List of rendered artists.</p>
+<p>This includes only artists that were created as part of a plotting
+command, not things like the edges of the Weyl chamber or the perfect
+entanglers polyhedron. It is <code class="docutils literal notranslate"><span class="pre">None</span></code> unless <a class="reference internal" href="#weylchamber.visualize.WeylChamber.render" title="weylchamber.visualize.WeylChamber.render"><code class="xref py py-meth docutils literal notranslate"><span class="pre">render()</span></code></a> or
+<a class="reference internal" href="#weylchamber.visualize.WeylChamber.plot" title="weylchamber.visualize.WeylChamber.plot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">plot()</span></code></a> has been called.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.render">
+<span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ax</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/weylchamber/visualize.html#WeylChamber.render"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#weylchamber.visualize.WeylChamber.render" title="Link to this definition"></a></dt>
+<dd><p>Render the Weyl chamber on the given axes.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ax</span></code> (<a class="reference external" href="https://matplotlib.org/stable/api/toolkits/mplot3d/axes3d.html#mpl_toolkits.mplot3d.axes3d.Axes3D" title="(in Matplotlib v3.11.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">mpl_toolkits.mplot3d.axes3d.Axes3D</span></code></a>): The axes on which
+to render</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.plot">
+<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fig</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/weylchamber/visualize.html#WeylChamber.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#weylchamber.visualize.WeylChamber.plot" title="Link to this definition"></a></dt>
+<dd><p>Generate a plot of the Weyl chamber.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">fig</span></code> (<a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.html#matplotlib.figure.Figure" title="(in Matplotlib v3.11.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.figure.Figure</span></code></a> or <code class="docutils literal notranslate"><span class="pre">None</span></code>): The figure on
+which to plot. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, create a new figure with the size
+<a class="reference internal" href="#weylchamber.visualize.WeylChamber.figsize" title="weylchamber.visualize.WeylChamber.figsize"><code class="xref py py-attr docutils literal notranslate"><span class="pre">figsize</span></code></a> and the resolution <a class="reference internal" href="#weylchamber.visualize.WeylChamber.dpi" title="weylchamber.visualize.WeylChamber.dpi"><code class="xref py py-attr docutils literal notranslate"><span class="pre">dpi</span></code></a>.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.scatter">
+<span class="sig-name descname"><span class="pre">scatter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">c1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c3</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/weylchamber/visualize.html#WeylChamber.scatter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#weylchamber.visualize.WeylChamber.scatter" title="Link to this definition"></a></dt>
+<dd><p>Add a scatter plot to the Weyl chamber.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">c1</span></code>, <code class="docutils literal notranslate"><span class="pre">c2</span></code>, <code class="docutils literal notranslate"><span class="pre">c3</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code> or array-like): Weyl chamber coordinates of
+the points, in units of π</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">**kwargs</span></code>: All keyword arguments will be passed to
+<a class="reference external" href="https://matplotlib.org/stable/api/_as_gen/mpl_toolkits.mplot3d.axes3d.Axes3D.scatter.html#mpl_toolkits.mplot3d.axes3d.Axes3D.scatter" title="(in Matplotlib v3.11.2)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mpl_toolkits.mplot3d.axes3d.Axes3D.scatter()</span></code></a>.</p></li>
+</ul>
+<p>The scatter plot will be drawn by <a class="reference internal" href="#weylchamber.visualize.WeylChamber.plot" title="weylchamber.visualize.WeylChamber.plot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">plot()</span></code></a> or <a class="reference internal" href="#weylchamber.visualize.WeylChamber.render" title="weylchamber.visualize.WeylChamber.render"><code class="xref py py-meth docutils literal notranslate"><span class="pre">render()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="weylchamber.visualize.WeylChamber.add_point">
+<span class="sig-name descname"><span class="pre">add_point</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">c1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scatter_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/weylchamber/visualize.html#WeylChamber.add_point"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#weylchamber.visualize.WeylChamber.add_point" title="Link to this definition"></a></dt>
+<dd><p>Add a point to a scatter plot with the given <code class="docutils literal notranslate"><span class="pre">scatter_index</span></code>.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">c1</span></code>, <code class="docutils literal notranslate"><span class="pre">c2</span></code>, <code class="docutils literal notranslate"><span class="pre">c3</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>): Weyl chamber coordinates of the point, in
+units of π</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scatter_index</span></code> (<code class="docutils literal notranslate"><span class="pre">int</span></code>): Index of the scatter plot, in the order in
+which the scatter plots were created. If there is no existing scatter
+plot with that index, a new one will be created, with the next
+available index.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">**kwargs</span></code>: Keyword arguments with which to update the arguments of
+the scatter plot, see <a class="reference internal" href="#weylchamber.visualize.WeylChamber.scatter" title="weylchamber.visualize.WeylChamber.scatter"><code class="xref py py-meth docutils literal notranslate"><span class="pre">scatter()</span></code></a></p></li>
+</ul>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="weylchamber.prec.html" class="btn btn-neutral float-left" title="weylchamber.prec" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../contributing.html" class="btn btn-neutral float-right" title="Contributing" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2027, Michael Goerz.
+      <span class="lastupdated">Last updated on Jan 01, 2027.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
