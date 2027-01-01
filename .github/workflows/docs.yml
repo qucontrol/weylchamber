@@ -30,7 +30,9 @@ jobs:
         run: pip install zip-files
 
       - name: Install apt packages
-        run: sudo apt-get install graphviz imagemagick pandoc
+        run: |
+          sudo apt-get update
+          sudo apt-get install graphviz imagemagick pandoc
 
       - name: Generate HTML Documentation
         run: make docs
