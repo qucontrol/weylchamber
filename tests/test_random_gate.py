@@ -1,5 +1,7 @@
 import qutip
-from weylchamber import concurrence, random_gate, weyl_region, c1c2c3
+
+from weylchamber import c1c2c3, concurrence, random_gate, weyl_region
+
 
 def test_random_gate():
     G = random_gate("SQ")

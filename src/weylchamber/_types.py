@@ -1,8 +1,9 @@
 """Type hints"""
-from typing import Union, Tuple
 
-from qutip import Qobj
+from typing import Tuple, Union
+
 import numpy as np
+from qutip import Qobj
 
 Gate = Union[Qobj, np.ndarray]
 CTuple = Tuple[float, float, float]

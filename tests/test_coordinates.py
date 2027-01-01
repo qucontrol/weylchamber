@@ -155,7 +155,7 @@ def test_custom_tolerance():
     assert point_in_region('W0', *c, tol=1e-8)
     assert weyl_region(*c, tol=1e-8) == 'W0'
     # outside of the perfect entanglers by 1e-9
-    for (c, region) in [
+    for c, region in [
         ((0.3 - 1e-9, 0.2, 0.1), 'W0'),
         ((0.7 + 1e-9, 0.2, 0.1), 'W0*'),
         ((0.5, 0.3, 0.2 + 1e-9), 'W1'),

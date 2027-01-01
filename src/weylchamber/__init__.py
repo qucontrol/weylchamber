@@ -10,7 +10,6 @@ from .visualize import *
 from .gates import *
 from . import prec
 
-
 __all__ = [
     'cartan_decomposition',
     'c1c2c3',

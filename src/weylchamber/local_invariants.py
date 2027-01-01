@@ -1,13 +1,14 @@
-import numpy as np
-from numpy import sin, cos, pi
-import scipy
-from scipy.optimize import leastsq
 import logging
-import qutip
 
-from .prec import DEFAULT_WEYL_PRECISSION
+import numpy as np
+import qutip
+import scipy
+from numpy import cos, pi, sin
+from scipy.optimize import leastsq
+
 from ._types import Gate, GTuple
-from .coordinates import to_magic, c1c2c3, _SQ_unitary, canonical_gate
+from .coordinates import _SQ_unitary, c1c2c3, canonical_gate, to_magic
+from .prec import DEFAULT_WEYL_PRECISSION
 
 __all__ = [
     'g1g2g3',

@@ -6,17 +6,15 @@ import numpy as np
 import qutip
 from qutip import Qobj
 
+from ._types import Gate
 from .coordinates import canonical_gate
 from .gates import Qmagic, SxSx, SySy, SzSz
-from ._types import Gate
 
 __all__ = ['cartan_decomposition']
 
 _Q = Qmagic.full()
 
-_SIGMA = [
-    op.full() for op in (qutip.sigmax(), qutip.sigmay(), qutip.sigmaz())
-]
+_SIGMA = [op.full() for op in (qutip.sigmax(), qutip.sigmay(), qutip.sigmaz())]
 
 _SIGMA_SIGMA = [op.full() for op in (SxSx, SySy, SzSz)]
 
@@ -159,7 +157,7 @@ def _move_to_weyl_chamber(k1, c, k2, tol=1e-12):
 
     def sort():
         """Sort c in descending order"""
-        for (i, j) in [(0, 1), (1, 2), (0, 1)]:
+        for i, j in [(0, 1), (1, 2), (0, 1)]:
             if c[i] < c[j]:
                 R = (np.identity(2) + 1j * _SIGMA[3 - i - j]) / np.sqrt(2)
                 conjugate(np.kron(R, R))

@@ -1,20 +1,28 @@
 """Calculation of Weyl chamber coordinates"""
 
 import numpy as np
-from numpy import less, greater
-from numpy import logical_and as And
-from numpy import less_equal as less_eq
-from numpy import greater_equal as greater_eq
 import qutip
+from numpy import greater
+from numpy import greater_equal as greater_eq
+from numpy import less
+from numpy import less_equal as less_eq
+from numpy import logical_and as And
 
+from ._types import CTuple, Gate
 from .gates import Qmagic, SxSx, SySy, SzSz
 from .prec import DEFAULT_WEYL_PRECISSION
-from ._types import Gate, CTuple
 
 __all__ = [
-    'c1c2c3', 'canonical_gate', 'from_magic', 'point_in_region',
-    'point_in_weyl_chamber', 'random_gate', 'random_weyl_point', 'to_magic',
-    'weyl_region']
+    'c1c2c3',
+    'canonical_gate',
+    'from_magic',
+    'point_in_region',
+    'point_in_weyl_chamber',
+    'random_gate',
+    'random_weyl_point',
+    'to_magic',
+    'weyl_region',
+]
 
 
 def c1c2c3(U: Gate, ndigits=DEFAULT_WEYL_PRECISSION) -> CTuple:
@@ -45,14 +53,15 @@ def c1c2c3(U: Gate, ndigits=DEFAULT_WEYL_PRECISSION) -> CTuple:
         raise ValueError("Gates must have a 4×4 shape")
     U_tilde = SySy * U.trans() * SySy
     ev = np.linalg.eigvals(
-        ((U * U_tilde).full())/np.sqrt(complex(np.linalg.det(U.full()))))
+        ((U * U_tilde).full()) / np.sqrt(complex(np.linalg.det(U.full())))
+    )
     two_S = np.angle(ev) / np.pi
     # The tolerance puts eigenvalues that are at the branch cut up to rounding
     # errors (SWAP) on the same side. It also guarantees n >= 0.
     two_S[two_S < -0.5 + 1e-10] += 2.0
     S = np.sort(two_S / 2.0)[::-1]  # sort decreasing
     n = int(round(sum(S)))
-    S -= np.r_[np.ones(n), np.zeros(4-n)]
+    S -= np.r_[np.ones(n), np.zeros(4 - n)]
     S = np.roll(S, -n)
     M = np.array([[1, 1, 0], [1, 0, 1], [0, 1, 1]])
     c1, c2, c3 = np.dot(M, S[:3])
@@ -63,14 +72,16 @@ def c1c2c3(U: Gate, ndigits=DEFAULT_WEYL_PRECISSION) -> CTuple:
         c3 = 0.0
         if c1 > 0.5:
             c1 = max(1 - c1, c2)
-    return (round(c1, ndigits) + 0.0,  # adding 0.0 turns -0.0 into +0.0
-            round(c2, ndigits) + 0.0,
-            round(c3, ndigits) + 0.0)
+    return (
+        round(c1, ndigits) + 0.0,  # adding 0.0 turns -0.0 into +0.0
+        round(c2, ndigits) + 0.0,
+        round(c3, ndigits) + 0.0,
+    )
 
 
 def point_in_weyl_chamber(
-        c1: float, c2: float, c3: float, raise_exception=False,
-        tol=1e-12) -> bool:
+    c1: float, c2: float, c3: float, raise_exception=False, tol=1e-12
+) -> bool:
     """Check if the coordinates $(c_1, c_2, c_3)$ are inside the Weyl chamber
 
     Points on the surface of the Weyl chamber are inside the Weyl chamber. All
@@ -108,24 +119,28 @@ def point_in_weyl_chamber(
     """
     a1, a2, a3 = np.array(c1), np.array(c2), np.array(c3)
     # These conditions imply c2 >= 0 and 0 <= c1 <= 1
-    result = And(And(
-        less_eq(a2, np.minimum(a1, 1.0-a1) + tol),
-        less_eq(a3, a2 + tol)),
-        greater_eq(a3, -tol))
+    result = And(
+        And(
+            less_eq(a2, np.minimum(a1, 1.0 - a1) + tol), less_eq(a3, a2 + tol)
+        ),
+        greater_eq(a3, -tol),
+    )
     if raise_exception:
         if not np.all(result):
             if np.isscalar(c1):  # assume c2, c3 are scalar, too
                 raise ValueError(
-                    "(%g, %g, %g) is not in the Weyl chamber" % (c1, c2, c3))
+                    "(%g, %g, %g) is not in the Weyl chamber" % (c1, c2, c3)
+                )
             else:
                 raise ValueError(
-                    "Not all values (c1, c2, c3) are in the Weyl chamber")
+                    "Not all values (c1, c2, c3) are in the Weyl chamber"
+                )
     return result
 
 
 def point_in_region(
-        region: str, c1: float, c2: float, c3: float,
-        check_weyl=False, tol=1e-12) -> bool:
+    region: str, c1: float, c2: float, c3: float, check_weyl=False, tol=1e-12
+) -> bool:
     """Check if $(c_1, c_2, c_3)$ are in the given region of the Weyl chamber
 
     The regions are 'W0' (between origin O and perfect entanglers polyhedron),
@@ -174,16 +189,17 @@ def point_in_region(
         return _point_in_PE(c1, c2, c3, check_weyl=check_weyl, tol=tol)
     else:
         in_weyl = point_in_weyl_chamber(
-            c1, c2, c3, raise_exception=check_weyl, tol=tol)
+            c1, c2, c3, raise_exception=check_weyl, tol=tol
+        )
         c1 = np.array(c1)
         c2 = np.array(c2)
         c3 = np.array(c3)
         if region == 'W0':
-            return And(in_weyl, less(c1+c2, 0.5-tol))
+            return And(in_weyl, less(c1 + c2, 0.5 - tol))
         elif region == 'W0*':
-            return And(in_weyl, greater(c1-c2, 0.5+tol))
+            return And(in_weyl, greater(c1 - c2, 0.5 + tol))
         elif region == 'W1':
-            return And(in_weyl, greater(c2+c3, 0.5+tol))
+            return And(in_weyl, greater(c2 + c3, 0.5 + tol))
         else:
             raise ValueError("region %s is not in %s" % (region, regions))
 
@@ -202,18 +218,23 @@ def _point_in_PE(c1, c2, c3, check_weyl=False, tol=1e-12):
     >>> assert np.all(res == np.array([False,  True, False]))
     """
     in_weyl = point_in_weyl_chamber(
-        c1, c2, c3, raise_exception=check_weyl, tol=tol)
-    c1 = np.array(c1); c2 = np.array(c2); c3 = np.array(c3)
-    return And(in_weyl,
-        And(And(
-            greater_eq(c1+c2, 0.5-tol), less_eq(c1-c2, 0.5+tol)),
-            less_eq(c2+c3, 0.5+tol)
-        )
+        c1, c2, c3, raise_exception=check_weyl, tol=tol
+    )
+    c1 = np.array(c1)
+    c2 = np.array(c2)
+    c3 = np.array(c3)
+    return And(
+        in_weyl,
+        And(
+            And(greater_eq(c1 + c2, 0.5 - tol), less_eq(c1 - c2, 0.5 + tol)),
+            less_eq(c2 + c3, 0.5 + tol),
+        ),
     )
 
 
 def weyl_region(
-        c1: float, c2: float, c3: float, check_weyl=True, tol=1e-12) -> str:
+    c1: float, c2: float, c3: float, check_weyl=True, tol=1e-12
+) -> str:
     """Return the region of the Weyl chamber the given point is in.
 
     Points on the surface of the perfect entanglers polyhedron are in the
@@ -252,11 +273,11 @@ def weyl_region(
     Only scalar values are accepted for c1, c2, c3
     """
     point_in_weyl_chamber(c1, c2, c3, raise_exception=check_weyl, tol=tol)
-    if c1+c2 < 0.5-tol:
+    if c1 + c2 < 0.5 - tol:
         return 'W0'
-    elif c1-c2 > 0.5+tol:
+    elif c1 - c2 > 0.5 + tol:
         return 'W0*'
-    elif c2+c3 > 0.5+tol:
+    elif c2 + c3 > 0.5 + tol:
         return 'W1'
     else:
         return 'PE'
@@ -270,7 +291,7 @@ def to_magic(A: Gate) -> qutip.Qobj:
 
 
 def from_magic(A: Gate) -> qutip.Qobj:
-    """ The inverse of :func:`.to_magic`"""
+    """The inverse of :func:`.to_magic`"""
     if A.shape != (4, 4):
         raise ValueError("Gates must have a 4×4 shape")
     return Qmagic * qutip.Qobj(A, dims=[[2, 2], [2, 2]]) * Qmagic.dag()
@@ -301,8 +322,8 @@ def random_weyl_point(region=None) -> CTuple:
     """
     while True:
         c1 = np.random.rand()
-        c2 = 0.5*np.random.rand()
-        c3 = 0.5*np.random.rand()
+        c2 = 0.5 * np.random.rand()
+        c3 = 0.5 * np.random.rand()
         if point_in_weyl_chamber(c1, c2, c3):
             if region is None:
                 return c1, c2, c3
@@ -321,22 +342,35 @@ def _U2(phi, theta, phi1, phi2):
             -\sin\theta e^{-i\phi_2}  & \cos\theta e^{-i\phi_1}\\
             \end{bmatrix}
     """
-    from numpy import exp, sin, cos
-    return exp(1j*phi) * np.array([
-        [  cos(theta) * exp( 1j*phi1), sin(theta) * exp( 1j*phi2) ],
-        [ -sin(theta) * exp(-1j*phi2), cos(theta) * exp(-1j*phi1) ]])
+    from numpy import cos, exp, sin
+
+    return exp(1j * phi) * np.array(
+        [
+            [cos(theta) * exp(1j * phi1), sin(theta) * exp(1j * phi2)],
+            [-sin(theta) * exp(-1j * phi2), cos(theta) * exp(-1j * phi1)],
+        ]
+    )
 
 
 def _SQ_unitary(
-        phi_left, theta_left, phi1_left, phi2_left, phi_right, theta_right,
-        phi1_right, phi2_right):
+    phi_left,
+    theta_left,
+    phi1_left,
+    phi2_left,
+    phi_right,
+    theta_right,
+    phi1_right,
+    phi2_right,
+):
     """Return a non-entangling two-qubit gate (a two-qubit gate locally
     equivalent to the identity)"""
     Id = np.identity(2)
     return qutip.Qobj(
         np.kron(_U2(phi_left, theta_left, phi1_left, phi2_left), Id).dot(
-            np.kron(Id, _U2(phi_right, theta_right, phi1_right, phi2_right))),
-        dims=[[2, 2], [2, 2]])
+            np.kron(Id, _U2(phi_right, theta_right, phi1_right, phi2_right))
+        ),
+        dims=[[2, 2], [2, 2]],
+    )
 
 
 def canonical_gate(c1: float, c2: float, c3: float) -> qutip.Qobj:
@@ -363,7 +397,7 @@ def canonical_gate(c1: float, c2: float, c3: float) -> qutip.Qobj:
         >>> assert np.max(np.abs(
         ...     np.array(c1c2c3(U)) - np.array([0.5, 0, 0]))) < 1e-15
         """
-    return (np.pi*0.5j * (c1 * SxSx + c2 * SySy + c3 * SzSz)).expm()
+    return (np.pi * 0.5j * (c1 * SxSx + c2 * SySy + c3 * SzSz)).expm()
 
 
 def random_gate(region=None) -> qutip.Qobj:

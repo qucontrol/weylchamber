@@ -1,13 +1,12 @@
+import numpy as np
+from matplotlib.patches import FancyArrowPatch
 from mpl_toolkits.mplot3d import Axes3D  # required to activate 2D plotting
 from mpl_toolkits.mplot3d import proj3d
-from matplotlib.patches import FancyArrowPatch
-
-import numpy as np
 
 __all__ = ['WeylChamber']
 
 
-class WeylChamber():
+class WeylChamber:
     """Class for plotting data in the Weyl Chamber
 
     Class Attributes
@@ -112,20 +111,32 @@ class WeylChamber():
         if True, draw all three axes in the range [0,1]. This may result in a
         less distorted view of the Weyl chamber
     """
+
     A1 = np.array((1, 0, 0))
     A2 = np.array((0.5, 0.5, 0))
     A3 = np.array((0.5, 0.5, 0.5))
-    O  = np.array((0, 0, 0))
-    L  = np.array((0.5, 0, 0))
-    M  = np.array((0.75, 0.25, 0))
-    N  = np.array((0.75, 0.25, 0.25))
-    P  = np.array((0.25, 0.25, 0.25))
-    Q  = np.array((0.25, 0.25, 0))
-    weyl_points = {'A1' : A1, 'A2' : A2, 'A3' : A3, 'O' : O, 'L' : L,
-                   'M' : M, 'N' : N, 'P' : P, 'Q': Q}
-    normal = {'W0' : (np.sqrt(2.0)/2.0)*np.array((-1, -1, 0)),
-              'W0*': (np.sqrt(2.0)/2.0)*np.array(( 1, -1, 0)),
-              'W1' : (np.sqrt(2.0)/2.0)*np.array(( 0,  1, 1))}
+    O = np.array((0, 0, 0))
+    L = np.array((0.5, 0, 0))
+    M = np.array((0.75, 0.25, 0))
+    N = np.array((0.75, 0.25, 0.25))
+    P = np.array((0.25, 0.25, 0.25))
+    Q = np.array((0.25, 0.25, 0))
+    weyl_points = {
+        'A1': A1,
+        'A2': A2,
+        'A3': A3,
+        'O': O,
+        'L': L,
+        'M': M,
+        'N': N,
+        'P': P,
+        'Q': Q,
+    }
+    normal = {
+        'W0': (np.sqrt(2.0) / 2.0) * np.array((-1, -1, 0)),
+        'W0*': (np.sqrt(2.0) / 2.0) * np.array((1, -1, 0)),
+        'W1': (np.sqrt(2.0) / 2.0) * np.array((0, 1, 1)),
+    }
     anchor = {'W0': L, 'W0*': L, 'W1': A2}
 
     def __init__(self):
@@ -138,9 +149,9 @@ class WeylChamber():
         self.fig_width = 8.5
         self.fig_height = 6.0
         self.left_margin = 0.0
-        self.bottom_margin =  0.0
-        self.right_margin =  0.3
-        self.top_margin =  0.0
+        self.bottom_margin = 0.0
+        self.right_margin = 0.3
+        self.top_margin = 0.0
         self.linecolor = 'black'
         self.show_c1_label = True
         self.show_c2_label = True
@@ -152,46 +163,56 @@ class WeylChamber():
         self.c2_tickspad = -4.0
         self.c3_tickspad = -6.0
         self.weyl_edge_fg_properties = {
-                'color':'black', 'linestyle':'-', 'lw':0.5}
+            'color': 'black',
+            'linestyle': '-',
+            'lw': 0.5,
+        }
         self.weyl_edge_bg_properties = {
-                'color':'black', 'linestyle':'--', 'lw':0.5}
+            'color': 'black',
+            'linestyle': '--',
+            'lw': 0.5,
+        }
         self.PE_edge_fg_properties = {
-                'color':'black', 'linestyle':'-', 'lw':0.5}
+            'color': 'black',
+            'linestyle': '-',
+            'lw': 0.5,
+        }
         self.PE_edge_bg_properties = {
-                'color':'black', 'linestyle':'--', 'lw':0.5}
+            'color': 'black',
+            'linestyle': '--',
+            'lw': 0.5,
+        }
         self.weyl_edges = [
-            [ 'O', 'A1', True],
+            ['O', 'A1', True],
             ['A1', 'A2', True],
             ['A2', 'A3', True],
             ['A3', 'A1', True],
-            ['A3',  'O', True],
-            [ 'O', 'A2', False]
+            ['A3', 'O', True],
+            ['O', 'A2', False],
         ]
         self.PE_edges = [
-            ['L',  'N', True],
-            ['L',  'P', True],
-            ['N',  'P', True],
+            ['L', 'N', True],
+            ['L', 'P', True],
+            ['N', 'P', True],
             ['N', 'A2', True],
-            ['N',  'M', True],
-            ['M',  'L', False],
-            ['Q',  'L', False],
-            ['P',  'Q', False],
-            ['P', 'A2', False]
+            ['N', 'M', True],
+            ['M', 'L', False],
+            ['Q', 'L', False],
+            ['P', 'Q', False],
+            ['P', 'A2', False],
         ]
         self.labels = {
-            'A_1' : self.A1 + np.array((-0.03, 0.04 , 0.00)),
-            'A_2' : self.A2 + np.array((0.01, 0, -0.01)),
-            'A_3' : self.A3 + np.array((-0.01, 0, 0)),
-            'O'   : self.O  + np.array((-0.025,  0.0, 0.02)),
-            'L'   : self.L  + np.array((-0.075, 0, 0.01)),
-            'M'   : self.M  + np.array((0.05, -0.01, 0)),
-            'N'   : self.N  + np.array((-0.075, 0, 0.009)),
-            'P'   : self.P  + np.array((-0.05, 0, 0.008)),
-            'Q'   : self.Q  + np.array((0, 0.01, 0.03)),
+            'A_1': self.A1 + np.array((-0.03, 0.04, 0.00)),
+            'A_2': self.A2 + np.array((0.01, 0, -0.01)),
+            'A_3': self.A3 + np.array((-0.01, 0, 0)),
+            'O': self.O + np.array((-0.025, 0.0, 0.02)),
+            'L': self.L + np.array((-0.075, 0, 0.01)),
+            'M': self.M + np.array((0.05, -0.01, 0)),
+            'N': self.N + np.array((-0.075, 0, 0.009)),
+            'P': self.P + np.array((-0.05, 0, 0.008)),
+            'Q': self.Q + np.array((0, 0.01, 0.03)),
         }
-        self.label_properties = {
-            'color': 'black',  'fontsize': 'small'
-        }
+        self.label_properties = {'color': 'black', 'fontsize': 'small'}
         self.tex_labels = True
         self.z_axis_left = True
         self.grid = False
@@ -204,8 +225,8 @@ class WeylChamber():
     @property
     def figsize(self):
         """Tuple (width, height) of figure size in inches"""
-        cm2inch = 0.39370079 # conversion factor cm to inch
-        return (self.fig_width*cm2inch, self.fig_height*cm2inch)
+        cm2inch = 0.39370079  # conversion factor cm to inch
+        return (self.fig_width * cm2inch, self.fig_height * cm2inch)
 
     @property
     def fig(self):
@@ -228,8 +249,9 @@ class WeylChamber():
         return self._artists
 
     def _repr_png_(self):  # pragma: no cover
-        from IPython.core.pylabtools import print_figure
         import matplotlib.pyplot as plt
+        from IPython.core.pylabtools import print_figure
+
         fig = plt.figure(figsize=self.figsize, dpi=self.dpi)
         ax = fig.add_subplot(111, projection='3d')
         self.render(ax)
@@ -238,8 +260,9 @@ class WeylChamber():
         return fig_data
 
     def _repr_svg_(self):  # pragma: no cover
-        from IPython.core.pylabtools import print_figure
         import matplotlib.pyplot as plt
+        from IPython.core.pylabtools import print_figure
+
         fig = plt.figure(figsize=self.figsize, dpi=self.dpi)
         ax = fig.add_subplot(111, projection='3d')
         self.render(ax)
@@ -260,25 +283,32 @@ class WeylChamber():
             ax.zaxis.set_pane_color(self.panecolor)
         if self.z_axis_left:
             tmp_planes = ax.zaxis._PLANES
-            ax.zaxis._PLANES = (tmp_planes[2], tmp_planes[3],
-                                tmp_planes[0], tmp_planes[1],
-                                tmp_planes[4], tmp_planes[5])
+            ax.zaxis._PLANES = (
+                tmp_planes[2],
+                tmp_planes[3],
+                tmp_planes[0],
+                tmp_planes[1],
+                tmp_planes[4],
+                tmp_planes[5],
+            )
             ax.zaxis.set_rotate_label(False)
             ax.zaxis.label.set_rotation(90)
         ax.grid(self.grid)
         # background lines
         for P1, P2, fg in self.weyl_edges:
             if not fg:
-                self._draw_line(ax, P1, P2, zorder=-1,
-                               **self.weyl_edge_bg_properties)
+                self._draw_line(
+                    ax, P1, P2, zorder=-1, **self.weyl_edge_bg_properties
+                )
         for P1, P2, fg in self.PE_edges:
             if not fg:
-                self._draw_line(ax, P1, P2, zorder=-1,
-                               **self.PE_edge_bg_properties)
+                self._draw_line(
+                    ax, P1, P2, zorder=-1, **self.PE_edge_bg_properties
+                )
         # scatter plots
         for c1, c2, c3, kwargs in self._scatter:
             self._artists.append(ax.scatter3D(c1, c2, c3, **kwargs))
-        pass # plot everything else
+        pass  # plot everything else
         # labels
         for label in self.labels:
             c1, c2, c3 = self.labels[label]
@@ -310,9 +340,9 @@ class WeylChamber():
             ax.set_ylabel(r'$c_2$', labelpad=self.c2_labelpad)
         if self.show_c3_label:
             ax.set_zlabel(r'$c_3$', labelpad=self.c3_labelpad)
-        ax.set_xlim(0,1)
-        ax.set_ylim(0,0.5)
-        ax.set_zlim(0,0.5)
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, 0.5)
+        ax.set_zlim(0, 0.5)
         ax.xaxis.set_ticks([0, 0.25, 0.5, 0.75, 1])
         ax.xaxis.set_ticklabels(['0', '', r'$\pi/2$', '', r'$\pi$'])
         ax.yaxis.set_ticks([0, 0.1, 0.2, 0.3, 0.4, 0.5])
@@ -333,12 +363,16 @@ class WeylChamber():
         """
         if fig is None:
             import matplotlib.pylab as plt
+
             fig = plt.figure(figsize=self.figsize, dpi=self.dpi)
         w = self.fig_width - (self.left_margin + self.right_margin)
         h = self.fig_height - (self.bottom_margin + self.top_margin)
-        pos = [self.left_margin/self.fig_width,
-               self.bottom_margin/self.fig_height,
-               w/self.fig_width, h/self.fig_height]
+        pos = [
+            self.left_margin / self.fig_width,
+            self.bottom_margin / self.fig_height,
+            w / self.fig_width,
+            h / self.fig_height,
+        ]
         ax = fig.add_axes(pos, projection='3d')
         self.render(ax)
 
@@ -360,13 +394,48 @@ class WeylChamber():
         try:
             c1s, c2s, c3s, kw = self._scatter[scatter_index]
             kw.update(kwargs)
-            self._scatter[scatter_index] = (np.append(c1s, [c1, ]),
-                                            np.append(c2s, [c2, ]),
-                                            np.append(c3s, [c3, ]),
-                                            kw)
+            self._scatter[scatter_index] = (
+                np.append(
+                    c1s,
+                    [
+                        c1,
+                    ],
+                ),
+                np.append(
+                    c2s,
+                    [
+                        c2,
+                    ],
+                ),
+                np.append(
+                    c3s,
+                    [
+                        c3,
+                    ],
+                ),
+                kw,
+            )
         except IndexError:
-            self._scatter.append((np.array([c1, ]), np.array([c2, ]),
-                                  np.array([c3, ]), kwargs))
+            self._scatter.append(
+                (
+                    np.array(
+                        [
+                            c1,
+                        ]
+                    ),
+                    np.array(
+                        [
+                            c2,
+                        ]
+                    ),
+                    np.array(
+                        [
+                            c3,
+                        ]
+                    ),
+                    kwargs,
+                )
+            )
 
     def _draw_line(self, ax, origin, end, **kwargs):
         """Draw a line from origin to end onto the given axis. Both origin and
@@ -379,16 +448,20 @@ class WeylChamber():
             else:
                 o1, o2, o3 = origin
         except ValueError:  # pragma: nocover
-            raise ValueError("origin '%s' is not in weyl_points "
-                             "or a list (c1, c2, c3)" % origin)
+            raise ValueError(
+                "origin '%s' is not in weyl_points "
+                "or a list (c1, c2, c3)" % origin
+            )
         try:
             if end in self.weyl_points:
                 c1, c2, c3 = self.weyl_points[end]
             else:
                 c1, c2, c3 = end
         except ValueError:  # pragma: nocover
-            raise ValueError("origin '%s' is not in weyl_points "
-                             "or a list (c1, c2, c3)" % origin)
+            raise ValueError(
+                "origin '%s' is not in weyl_points "
+                "or a list (c1, c2, c3)" % origin
+            )
         ax.plot([o1, c1], [o2, c2], [o3, c3], **kwargs)
 
     def _draw_arrow(self, ax, origin, end, **kwargs):  # pragma: nocover
@@ -400,19 +473,29 @@ class WeylChamber():
             else:
                 o1, o2, o3 = origin
         except ValueError:  # pragma: nocover
-            raise ValueError("origin '%s' is not in weyl_points "
-                             "or a list (c1, c2, c3)" % origin)
+            raise ValueError(
+                "origin '%s' is not in weyl_points "
+                "or a list (c1, c2, c3)" % origin
+            )
         try:
             if end in self.weyl_points:
                 c1, c2, c3 = self.weyl_points[end]
             else:
                 c1, c2, c3 = end
         except ValueError:  # pragma: nocover
-            raise ValueError("origin '%s' is not in weyl_points "
-                             "or a list (c1, c2, c3)" % origin)
+            raise ValueError(
+                "origin '%s' is not in weyl_points "
+                "or a list (c1, c2, c3)" % origin
+            )
         a = _Arrow3D(
-            [o1, c1], [o2, c2], [o3, c3], mutation_scale=10, lw=1.5,
-            arrowstyle="-|>", **kwargs)
+            [o1, c1],
+            [o2, c2],
+            [o3, c3],
+            mutation_scale=10,
+            lw=1.5,
+            arrowstyle="-|>",
+            **kwargs
+        )
         ax.add_artist(a)
 
 

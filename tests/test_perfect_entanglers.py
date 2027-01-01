@@ -1,9 +1,10 @@
+import os
 import warnings
 
-import os
+import numpy as np
 import pytest
 import qutip
-import numpy as np
+
 from weylchamber import perfect_entanglers
 
 

@@ -32,8 +32,9 @@ r"""Quantum gates required for Weyl chamber calculations
 
     :math:`\Op{\sigma}_z \otimes \Op{\sigma}_z` gate
 """
-import qutip
+
 import numpy as np
+import qutip
 
 __all__ = [
     'Qmagic',

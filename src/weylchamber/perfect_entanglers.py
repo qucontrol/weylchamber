@@ -1,16 +1,13 @@
-import qutip
 import numpy as np
+import qutip
 from numpy import pi, sin
 
-from .coordinates import weyl_region, c1c2c3, from_magic
-from .gates import (
-    Qmagic,
-    bell_basis as get_bell_basis,
-    gate as construct_gate,
-    mapped_basis as apply_gate,
-)
 from ._types import CTuple
-
+from .coordinates import c1c2c3, from_magic, weyl_region
+from .gates import Qmagic
+from .gates import bell_basis as get_bell_basis
+from .gates import gate as construct_gate
+from .gates import mapped_basis as apply_gate
 
 __all__ = [
     'project_to_PE',
@@ -125,7 +122,7 @@ def F_PE(g1: float, g2: float, g3: float) -> float:
         >>> "%.1f" % F_PE(*g1g2g3(qutip.identity([2, 2])))
         '2.0'
     """
-    return g3 * np.sqrt(g1 ** 2 + g2 ** 2) - g1 + 0.0
+    return g3 * np.sqrt(g1**2 + g2**2) - g1 + 0.0
 
 
 def make_PE_krotov_chi_constructor(canonical_basis, unitarity_weight=0):
@@ -198,9 +195,10 @@ def make_PE_krotov_chi_constructor(canonical_basis, unitarity_weight=0):
         for i in range(n):
             bell_proj = qutip.Qobj(np.zeros(shape=fw_states_T[i].shape))
             for j in range(n):
-                bell_proj += bell_basis[j].overlap(fw_states_T[i])            \
-                             * bell_basis[j]
-            chis_out.append((1.0-w) * chis[i] + 0.25*w * bell_proj)
+                bell_proj += (
+                    bell_basis[j].overlap(fw_states_T[i]) * bell_basis[j]
+                )
+            chis_out.append((1.0 - w) * chis[i] + 0.25 * w * bell_proj)
         return chis_out
 
     return chi_constructor
@@ -217,143 +215,150 @@ def _get_a_kl_PE(UB):
     rcdetU1 = 1.0 / detU
     mU = UB.trans() * UB
     tr_mU = mU.tr()
-    tr_mU_sq = (mU*mU).tr()
+    tr_mU_sq = (mU * mU).tr()
     g3 = 0.25 * (tr_mU**2 - tr_mU_sq)
-    Re2Tr = np.real(tr_mU)**2 / 16.0 # This contains already the 1/16 factor
-    Im2Tr = np.imag(tr_mU)**2 / 16.0 # This contains already the 1/16 factor
-    Tr2 = tr_mU**2 / 16.0            # This contains already the 1/16 factor
+    Re2Tr = np.real(tr_mU) ** 2 / 16.0  # This contains already the 1/16 factor
+    Im2Tr = np.imag(tr_mU) ** 2 / 16.0  # This contains already the 1/16 factor
+    Tr2 = tr_mU**2 / 16.0  # This contains already the 1/16 factor
 
     # `alpha` and `beta` are the real and imaginary part of `UB`, respectively
-    alpha = np.zeros(shape=(4,4))
-    beta  = np.zeros(shape=(4,4))
+    alpha = np.zeros(shape=(4, 4))
+    beta = np.zeros(shape=(4, 4))
     for i in range(4):
         for j in range(4):
-            alpha[i,j] = np.real(UB[i,j])
-            beta[i,j]  = np.imag(UB[i,j])
+            alpha[i, j] = np.real(UB[i, j])
+            beta[i, j] = np.imag(UB[i, j])
     alpha = qutip.Qobj(alpha)
-    beta  = qutip.Qobj(beta)
+    beta = qutip.Qobj(beta)
 
     # The c1c2c3 function expects `UB` to be given in the canonical basis, thus
     # we have to convert it from the Bell basis on input
     c1, c2, c3 = c1c2c3(from_magic(UB))
 
-    drcdetU1dAlpha = np.zeros(shape=(4,4), dtype=complex)
-    drcdetU1dBeta  = np.zeros(shape=(4,4), dtype=complex)
-    dg3dAlpha      = np.zeros(shape=(4,4), dtype=complex)
-    dg3dBeta       = np.zeros(shape=(4,4), dtype=complex)
-    dRe2TrdAlpha   = np.zeros(shape=(4,4))
-    dRe2TrdBeta    = np.zeros(shape=(4,4))
-    dIm2TrdAlpha   = np.zeros(shape=(4,4))
-    dIm2TrdBeta    = np.zeros(shape=(4,4))
-    dTr2dAlpha     = np.zeros(shape=(4,4), dtype=complex)
-    dTr2dBeta      = np.zeros(shape=(4,4), dtype=complex)
+    drcdetU1dAlpha = np.zeros(shape=(4, 4), dtype=complex)
+    drcdetU1dBeta = np.zeros(shape=(4, 4), dtype=complex)
+    dg3dAlpha = np.zeros(shape=(4, 4), dtype=complex)
+    dg3dBeta = np.zeros(shape=(4, 4), dtype=complex)
+    dRe2TrdAlpha = np.zeros(shape=(4, 4))
+    dRe2TrdBeta = np.zeros(shape=(4, 4))
+    dIm2TrdAlpha = np.zeros(shape=(4, 4))
+    dIm2TrdBeta = np.zeros(shape=(4, 4))
+    dTr2dAlpha = np.zeros(shape=(4, 4), dtype=complex)
+    dTr2dBeta = np.zeros(shape=(4, 4), dtype=complex)
 
     # Compute auxiliary matrix quantities
     for a in range(4):
         for b in range(4):
 
-            drcdetU1dAlpha[a,b] = - _dDetUdAlpha(UB,a,b) / detU**2
-            drcdetU1dBeta[a,b]  = - _dDetUdBeta(UB,a,b)  / detU**2
+            drcdetU1dAlpha[a, b] = -_dDetUdAlpha(UB, a, b) / detU**2
+            drcdetU1dBeta[a, b] = -_dDetUdBeta(UB, a, b) / detU**2
 
             for k in range(4):
                 for i in range(4):
-                    dg3dAlpha[a,b] = dg3dAlpha[a,b]                           \
-                                 +       alpha[a,b] * alpha[k,i] * alpha[k,i] \
-                                 -       alpha[a,b] * beta[k,i]  * beta[k,i]  \
-                                 - 2.0 * beta[a,b]  * alpha[k,i] * beta[k,i]  \
-                                 -       alpha[k,i] * alpha[a,i] * alpha[k,b] \
-                                 +       alpha[k,b] * beta[a,i]  * beta[k,i]  \
-                                 + 2.0 * beta[k,b]  * alpha[a,i] * beta[k,i]
-                    dg3dBeta[a,b]  = dg3dBeta[a,b]                            \
-                                 +       beta[a,b]  * beta[k,i]  * beta[k,i]  \
-                                 -       beta[a,b]  * alpha[k,i] * alpha[k,i] \
-                                 - 2.0 * alpha[a,b] * alpha[k,i] * beta[k,i]  \
-                                 -       beta[k,i]  * beta[a,i]  * beta[k,b]  \
-                                 +       beta[k,b]  * alpha[a,i] * alpha[k,i] \
-                                 + 2.0 * alpha[k,b] * beta[a,i]  * alpha[k,i]
-                    dg3dAlpha[a,b] = dg3dAlpha[a,b] + 1j * (                  \
-                                 +       beta[a,b]  * alpha[k,i] * alpha[k,i] \
-                                 -       beta[a,b]  * beta[k,i]  * beta[k,i]  \
-                                 + 2.0 * alpha[a,b] * alpha[k,i] * beta[k,i]  \
-                                 -       alpha[a,i] * alpha[k,i] * beta[k,b]  \
-                                 -       alpha[k,b] * alpha[k,i] * beta[a,i]  \
-                                 -       alpha[k,b] * alpha[a,i] * beta[k,i]  \
-                                 +       beta[a,i]  * beta[k,i]  * beta[k,b]  \
-                                 )
-                    dg3dBeta[a,b]  = dg3dBeta[a,b] + 1j * (                   \
-                                 -       alpha[a,b] * beta[k,i]  * beta[k,i]  \
-                                 +       alpha[a,b] * alpha[k,i] * alpha[k,i] \
-                                 - 2.0 * beta[a,b]  * beta[k,i]  * alpha[k,i] \
-                                 +       beta[a,i]  * beta[k,i]  * alpha[k,b] \
-                                 +       beta[k,b]  * beta[k,i]  * alpha[a,i] \
-                                 +       beta[k,b]  * beta[a,i]  * alpha[k,i] \
-                                 -       alpha[a,i] * alpha[k,i] * alpha[k,b] \
-                                 )
+                    dg3dAlpha[a, b] = (
+                        dg3dAlpha[a, b]
+                        + alpha[a, b] * alpha[k, i] * alpha[k, i]
+                        - alpha[a, b] * beta[k, i] * beta[k, i]
+                        - 2.0 * beta[a, b] * alpha[k, i] * beta[k, i]
+                        - alpha[k, i] * alpha[a, i] * alpha[k, b]
+                        + alpha[k, b] * beta[a, i] * beta[k, i]
+                        + 2.0 * beta[k, b] * alpha[a, i] * beta[k, i]
+                    )
+                    dg3dBeta[a, b] = (
+                        dg3dBeta[a, b]
+                        + beta[a, b] * beta[k, i] * beta[k, i]
+                        - beta[a, b] * alpha[k, i] * alpha[k, i]
+                        - 2.0 * alpha[a, b] * alpha[k, i] * beta[k, i]
+                        - beta[k, i] * beta[a, i] * beta[k, b]
+                        + beta[k, b] * alpha[a, i] * alpha[k, i]
+                        + 2.0 * alpha[k, b] * beta[a, i] * alpha[k, i]
+                    )
+                    dg3dAlpha[a, b] = dg3dAlpha[a, b] + 1j * (
+                        +beta[a, b] * alpha[k, i] * alpha[k, i]
+                        - beta[a, b] * beta[k, i] * beta[k, i]
+                        + 2.0 * alpha[a, b] * alpha[k, i] * beta[k, i]
+                        - alpha[a, i] * alpha[k, i] * beta[k, b]
+                        - alpha[k, b] * alpha[k, i] * beta[a, i]
+                        - alpha[k, b] * alpha[a, i] * beta[k, i]
+                        + beta[a, i] * beta[k, i] * beta[k, b]
+                    )
+                    dg3dBeta[a, b] = dg3dBeta[a, b] + 1j * (
+                        -alpha[a, b] * beta[k, i] * beta[k, i]
+                        + alpha[a, b] * alpha[k, i] * alpha[k, i]
+                        - 2.0 * beta[a, b] * beta[k, i] * alpha[k, i]
+                        + beta[a, i] * beta[k, i] * alpha[k, b]
+                        + beta[k, b] * beta[k, i] * alpha[a, i]
+                        + beta[k, b] * beta[a, i] * alpha[k, i]
+                        - alpha[a, i] * alpha[k, i] * alpha[k, b]
+                    )
 
             for k in range(4):
                 for i in range(4):
-                    dTr2dAlpha[a,b] = dTr2dAlpha[a,b]                         \
-                                + 0.25 * alpha[a,b] * alpha[k,i] * alpha[k,i] \
-                                - 0.25 * alpha[a,b] * beta[k,i]  * beta[k,i]  \
-                                - 0.50 * beta[a,b]  * alpha[k,i] * beta[k,i]
-                    dTr2dBeta[a,b]  = dTr2dBeta[a,b]                          \
-                                + 0.25 * beta[a,b]  * beta[k,i]  * beta[k,i]  \
-                                - 0.25 * beta[a,b]  * alpha[k,i] * alpha[k,i] \
-                                - 0.50 * alpha[a,b] * beta[k,i]  * alpha[k,i]
-                    dTr2dAlpha[a,b] = dTr2dAlpha[a,b] + 1j * (                \
-                                + 0.25 * beta[a,b]  * alpha[k,i] * alpha[k,i] \
-                                - 0.25 * beta[a,b]  * beta[k,i]  * beta[k,i]  \
-                                + 0.50 * alpha[a,b] * alpha[k,i] * beta[k,i]  \
-                                )
-                    dTr2dBeta[a,b]  = dTr2dBeta[a,b] + 1j * (                 \
-                                - 0.25 * alpha[a,b] * beta[k,i]  * beta[k,i]  \
-                                + 0.25 * alpha[a,b] * alpha[k,i] * alpha[k,i] \
-                                - 0.50 * beta[a,b]  * beta[k,i]  * alpha[k,i] \
-                                )
+                    dTr2dAlpha[a, b] = (
+                        dTr2dAlpha[a, b]
+                        + 0.25 * alpha[a, b] * alpha[k, i] * alpha[k, i]
+                        - 0.25 * alpha[a, b] * beta[k, i] * beta[k, i]
+                        - 0.50 * beta[a, b] * alpha[k, i] * beta[k, i]
+                    )
+                    dTr2dBeta[a, b] = (
+                        dTr2dBeta[a, b]
+                        + 0.25 * beta[a, b] * beta[k, i] * beta[k, i]
+                        - 0.25 * beta[a, b] * alpha[k, i] * alpha[k, i]
+                        - 0.50 * alpha[a, b] * beta[k, i] * alpha[k, i]
+                    )
+                    dTr2dAlpha[a, b] = dTr2dAlpha[a, b] + 1j * (
+                        +0.25 * beta[a, b] * alpha[k, i] * alpha[k, i]
+                        - 0.25 * beta[a, b] * beta[k, i] * beta[k, i]
+                        + 0.50 * alpha[a, b] * alpha[k, i] * beta[k, i]
+                    )
+                    dTr2dBeta[a, b] = dTr2dBeta[a, b] + 1j * (
+                        -0.25 * alpha[a, b] * beta[k, i] * beta[k, i]
+                        + 0.25 * alpha[a, b] * alpha[k, i] * alpha[k, i]
+                        - 0.50 * beta[a, b] * beta[k, i] * alpha[k, i]
+                    )
 
             for k in range(4):
                 for i in range(4):
-                    dRe2TrdAlpha[a,b] = dRe2TrdAlpha[a,b] + np.real(          \
-                                  0.25 * alpha[a,b] * alpha[k,i] * alpha[k,i] \
-                                - 0.25 * alpha[a,b] * beta[k,i] * beta[k,i]   \
-                                )
-                    dRe2TrdBeta[a,b]  = dRe2TrdBeta[a,b] + np.real(           \
-                                   0.25 * beta[a,b] * beta[k,i] * beta[k,i]   \
-                                 - 0.25 * beta[a,b] * alpha[k,i] * alpha[k,i] \
-                                 )
-                    dIm2TrdAlpha[a,b] = dIm2TrdAlpha[a,b] + np.real(          \
-                                    0.50 * alpha[k,i] * beta[a,b] * beta[k,i] \
-                                    )
-                    dIm2TrdBeta[a,b]  = dIm2TrdBeta[a,b] + np.real(           \
-                                   0.50 * beta[k,i] * alpha[a,b] * alpha[k,i] \
-                                   )
+                    dRe2TrdAlpha[a, b] = dRe2TrdAlpha[a, b] + np.real(
+                        0.25 * alpha[a, b] * alpha[k, i] * alpha[k, i]
+                        - 0.25 * alpha[a, b] * beta[k, i] * beta[k, i]
+                    )
+                    dRe2TrdBeta[a, b] = dRe2TrdBeta[a, b] + np.real(
+                        0.25 * beta[a, b] * beta[k, i] * beta[k, i]
+                        - 0.25 * beta[a, b] * alpha[k, i] * alpha[k, i]
+                    )
+                    dIm2TrdAlpha[a, b] = dIm2TrdAlpha[a, b] + np.real(
+                        0.50 * alpha[k, i] * beta[a, b] * beta[k, i]
+                    )
+                    dIm2TrdBeta[a, b] = dIm2TrdBeta[a, b] + np.real(
+                        0.50 * beta[k, i] * alpha[a, b] * alpha[k, i]
+                    )
 
     # Construct the a_kl coefficients with the previously computed quantities
-    a_kl_coeffs = np.zeros(shape=(4,4), dtype=complex)
+    a_kl_coeffs = np.zeros(shape=(4, 4), dtype=complex)
     for l in range(4):
         for k in range(4):
-            a_kl_coeffs[k,l] =                                                \
-            np.real(                                                          \
-              - drcdetU1dAlpha[k,l] * g3 * Re2Tr                              \
-              - rcdetU1 * dg3dAlpha[k,l] * Re2Tr                              \
-              - rcdetU1 * g3 * dRe2TrdAlpha[k,l]                              \
-              - drcdetU1dAlpha[k,l] * g3 * Im2Tr                              \
-              - rcdetU1 * dg3dAlpha[k,l] * Im2Tr                              \
-              - rcdetU1 * g3 * dIm2TrdAlpha[k,l]                              \
-              + drcdetU1dAlpha[k,l] * Tr2                                     \
-              + rcdetU1 * dTr2dAlpha[k,l])                                    \
-            + 1j *                                                            \
-            np.real(                                                          \
-              - drcdetU1dBeta[k,l] * g3 * Re2Tr                               \
-              - rcdetU1 * dg3dBeta[k,l] * Re2Tr                               \
-              - rcdetU1 * g3 * dRe2TrdBeta[k,l]                               \
-              - drcdetU1dBeta[k,l] * g3 * Im2Tr                               \
-              - rcdetU1 * dg3dBeta[k,l] * Im2Tr                               \
-              - rcdetU1 * g3 * dIm2TrdBeta[k,l]                               \
-              + drcdetU1dBeta[k,l] * Tr2                                      \
-              + rcdetU1 * dTr2dBeta[k,l])
+            a_kl_coeffs[k, l] = np.real(
+                -drcdetU1dAlpha[k, l] * g3 * Re2Tr
+                - rcdetU1 * dg3dAlpha[k, l] * Re2Tr
+                - rcdetU1 * g3 * dRe2TrdAlpha[k, l]
+                - drcdetU1dAlpha[k, l] * g3 * Im2Tr
+                - rcdetU1 * dg3dAlpha[k, l] * Im2Tr
+                - rcdetU1 * g3 * dIm2TrdAlpha[k, l]
+                + drcdetU1dAlpha[k, l] * Tr2
+                + rcdetU1 * dTr2dAlpha[k, l]
+            ) + 1j * np.real(
+                -drcdetU1dBeta[k, l] * g3 * Re2Tr
+                - rcdetU1 * dg3dBeta[k, l] * Re2Tr
+                - rcdetU1 * g3 * dRe2TrdBeta[k, l]
+                - drcdetU1dBeta[k, l] * g3 * Im2Tr
+                - rcdetU1 * dg3dBeta[k, l] * Im2Tr
+                - rcdetU1 * g3 * dIm2TrdBeta[k, l]
+                + drcdetU1dBeta[k, l] * Tr2
+                + rcdetU1 * dTr2dBeta[k, l]
+            )
 
-    if (c2 + c3 > 0.5):
+    if c2 + c3 > 0.5:
         # UB is in the W1 region of the Weyl chamber (between the PE polyhedron
         # and the SWAP gate at the A3 point). In this region, the PE-functional
         # has the wrong sign (cf. Fig 6.1 in Goerz, PhD Thesis, Kassel).
@@ -372,22 +377,36 @@ def _cmat4_det(m):
     Returns:
         float: The determinant $\det(m)$
     """
-    d =   m[0,3]*m[1,2]*m[2,1]*m[3,0] - m[0,2]*m[1,3]*m[2,1]*m[3,0]           \
-        - m[0,3]*m[1,1]*m[2,2]*m[3,0] + m[0,1]*m[1,3]*m[2,2]*m[3,0]           \
-        + m[0,2]*m[1,1]*m[2,3]*m[3,0] - m[0,1]*m[1,2]*m[2,3]*m[3,0]           \
-        - m[0,3]*m[1,2]*m[2,0]*m[3,1] + m[0,2]*m[1,3]*m[2,0]*m[3,1]           \
-        + m[0,3]*m[1,0]*m[2,2]*m[3,1] - m[0,0]*m[1,3]*m[2,2]*m[3,1]           \
-        - m[0,2]*m[1,0]*m[2,3]*m[3,1] + m[0,0]*m[1,2]*m[2,3]*m[3,1]           \
-        + m[0,3]*m[1,1]*m[2,0]*m[3,2] - m[0,1]*m[1,3]*m[2,0]*m[3,2]           \
-        - m[0,3]*m[1,0]*m[2,1]*m[3,2] + m[0,0]*m[1,3]*m[2,1]*m[3,2]           \
-        + m[0,1]*m[1,0]*m[2,3]*m[3,2] - m[0,0]*m[1,1]*m[2,3]*m[3,2]           \
-        - m[0,2]*m[1,1]*m[2,0]*m[3,3] + m[0,1]*m[1,2]*m[2,0]*m[3,3]           \
-        + m[0,2]*m[1,0]*m[2,1]*m[3,3] - m[0,0]*m[1,2]*m[2,1]*m[3,3]           \
-        - m[0,1]*m[1,0]*m[2,2]*m[3,3] + m[0,0]*m[1,1]*m[2,2]*m[3,3]
+    d = (
+        m[0, 3] * m[1, 2] * m[2, 1] * m[3, 0]
+        - m[0, 2] * m[1, 3] * m[2, 1] * m[3, 0]
+        - m[0, 3] * m[1, 1] * m[2, 2] * m[3, 0]
+        + m[0, 1] * m[1, 3] * m[2, 2] * m[3, 0]
+        + m[0, 2] * m[1, 1] * m[2, 3] * m[3, 0]
+        - m[0, 1] * m[1, 2] * m[2, 3] * m[3, 0]
+        - m[0, 3] * m[1, 2] * m[2, 0] * m[3, 1]
+        + m[0, 2] * m[1, 3] * m[2, 0] * m[3, 1]
+        + m[0, 3] * m[1, 0] * m[2, 2] * m[3, 1]
+        - m[0, 0] * m[1, 3] * m[2, 2] * m[3, 1]
+        - m[0, 2] * m[1, 0] * m[2, 3] * m[3, 1]
+        + m[0, 0] * m[1, 2] * m[2, 3] * m[3, 1]
+        + m[0, 3] * m[1, 1] * m[2, 0] * m[3, 2]
+        - m[0, 1] * m[1, 3] * m[2, 0] * m[3, 2]
+        - m[0, 3] * m[1, 0] * m[2, 1] * m[3, 2]
+        + m[0, 0] * m[1, 3] * m[2, 1] * m[3, 2]
+        + m[0, 1] * m[1, 0] * m[2, 3] * m[3, 2]
+        - m[0, 0] * m[1, 1] * m[2, 3] * m[3, 2]
+        - m[0, 2] * m[1, 1] * m[2, 0] * m[3, 3]
+        + m[0, 1] * m[1, 2] * m[2, 0] * m[3, 3]
+        + m[0, 2] * m[1, 0] * m[2, 1] * m[3, 3]
+        - m[0, 0] * m[1, 2] * m[2, 1] * m[3, 3]
+        - m[0, 1] * m[1, 0] * m[2, 2] * m[3, 3]
+        + m[0, 0] * m[1, 1] * m[2, 2] * m[3, 3]
+    )
     return d
 
 
-def _dDetUdAlpha(U,a,b):
+def _dDetUdAlpha(U, a, b):
     """Calculates
 
     .. math::
@@ -405,18 +424,18 @@ def _dDetUdAlpha(U,a,b):
     Returns:
         float: The derivative as specified by $a$ and $b$
     """
-    U_prime = np.zeros(shape=(4,4), dtype=complex)
+    U_prime = np.zeros(shape=(4, 4), dtype=complex)
     for i in range(4):
         for j in range(4):
-            if i==a:
-                U_prime[i,j] = 0
+            if i == a:
+                U_prime[i, j] = 0
             else:
-                U_prime[i,j] = U[i,j]
-    U_prime[a,b] = 1
+                U_prime[i, j] = U[i, j]
+    U_prime[a, b] = 1
     return _cmat4_det(qutip.Qobj(U_prime))
 
 
-def _dDetUdBeta(U,a,b):
+def _dDetUdBeta(U, a, b):
     """Calculates
 
     .. math::
@@ -434,4 +453,4 @@ def _dDetUdBeta(U,a,b):
     Returns:
         float: The derivative as specified by $a$ and $b$
     """
-    return 1j*_dDetUdAlpha(U,a,b)
+    return 1j * _dDetUdAlpha(U, a, b)
