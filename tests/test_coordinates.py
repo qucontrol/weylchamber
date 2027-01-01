@@ -4,7 +4,16 @@ import numpy as np
 import pytest
 import qutip
 
-from weylchamber import c1c2c3, canonical_gate, random_gate
+from weylchamber import (
+    c1c2c3,
+    canonical_gate,
+    point_in_region,
+    point_in_weyl_chamber,
+    random_gate,
+    weyl_region,
+)
+
+REGIONS = ['W0', 'W0*', 'W1', 'PE']
 
 
 @pytest.fixture(autouse=True)
@@ -61,3 +70,97 @@ def test_c1c2c3_swap_branch_cut(monkeypatch, n_above):
     phases[:n_above] += 2e-15
     monkeypatch.setattr(np.linalg, 'eigvals', lambda m: np.exp(1j * phases))
     assert c1c2c3(qutip.core.gates.swap()) == (0.5, 0.5, 0.5)
+
+
+@pytest.mark.parametrize(
+    'c, region',
+    [
+        # surface of the Weyl chamber
+        ((0.0, 0.0, 0.0), 'W0'),
+        ((0.1, 0.0, 0.0), 'W0'),
+        ((0.2, 0.1, 0.1), 'W0'),
+        ((0.2, 0.2, 0.1), 'W0'),
+        ((0.9, 0.1, 0.05), 'W0*'),
+        ((0.8, 0.1, 0.1), 'W0*'),
+        ((0.4, 0.4, 0.2), 'W1'),
+        ((0.6, 0.4, 0.3), 'W1'),
+        ((0.5, 0.5, 0.5), 'W1'),
+        # surface of the perfect entanglers
+        ((0.5, 0.0, 0.0), 'PE'),
+        ((0.5, 0.5, 0.0), 'PE'),
+        ((0.25, 0.25, 0.0), 'PE'),
+        ((0.25, 0.25, 0.25), 'PE'),
+        ((0.75, 0.25, 0.25), 'PE'),
+        ((0.3, 0.2, 0.1), 'PE'),
+        ((0.7, 0.2, 0.1), 'PE'),
+        ((0.5, 0.3, 0.2), 'PE'),
+    ],
+)
+def test_region_on_surface(c, region):
+    """Test that rounding errors don't change the region of a point"""
+    points = [c]
+    for ndigits in [8, 15]:
+        for _ in range(20):
+            U = dress(canonical_gate(*c))
+            points.append(c1c2c3(U, ndigits=ndigits))
+    for point in points:
+        assert point_in_weyl_chamber(*point)
+        assert weyl_region(*point) == region
+        assert [r for r in REGIONS if point_in_region(r, *point)] == [region]
+    # array input
+    assert np.all(point_in_weyl_chamber(*np.transpose(points)))
+    assert np.all(point_in_region(region, *np.transpose(points)))
+
+
+def test_region_random_surface_gates():
+    """Test random gates on the surface c2 = 1 - c1"""
+    for _ in range(200):
+        c2 = 0.5 * np.random.rand()
+        c3 = c2 * np.random.rand()
+        c = c1c2c3(dress(canonical_gate(1 - c2, c2, c3)))
+        assert point_in_weyl_chamber(*c)
+        assert weyl_region(*c) in REGIONS
+
+
+@pytest.mark.parametrize(
+    'c',
+    [
+        (0.2, 0.1, 0.1 + 1e-10),
+        (0.2, 0.2 + 1e-10, 0.1),
+        (0.8, 0.2 + 1e-10, 0.1),
+        (-1e-10, 0.0, 0.0),
+        (1 + 1e-10, 0.0, 0.0),
+        (np.nan, np.nan, np.nan),
+    ],
+)
+def test_outside_of_weyl_chamber(c):
+    """Test that the tolerance is only for rounding errors"""
+    assert not point_in_weyl_chamber(*c)
+    assert not any(point_in_region(region, *c) for region in REGIONS)
+    with pytest.raises(ValueError, match="not in the Weyl chamber"):
+        weyl_region(*c)
+
+
+def test_custom_tolerance():
+    """Test the keyword argument `tol`"""
+    # outside of the Weyl chamber by 1e-9
+    c = (0.2, 0.1, 0.1 + 1e-9)
+    assert not point_in_weyl_chamber(*c)
+    assert point_in_weyl_chamber(*c, tol=1e-8)
+    assert point_in_region('W0', *c, tol=1e-8)
+    assert weyl_region(*c, tol=1e-8) == 'W0'
+    # outside of the perfect entanglers by 1e-9
+    for (c, region) in [
+        ((0.3 - 1e-9, 0.2, 0.1), 'W0'),
+        ((0.7 + 1e-9, 0.2, 0.1), 'W0*'),
+        ((0.5, 0.3, 0.2 + 1e-9), 'W1'),
+    ]:
+        assert weyl_region(*c) == region
+        assert point_in_region(region, *c)
+        assert not point_in_region('PE', *c)
+        assert weyl_region(*c, tol=1e-8) == 'PE'
+        assert not point_in_region(region, *c, tol=1e-8)
+        assert point_in_region('PE', *c, tol=1e-8)
+    # exact comparison
+    assert not point_in_weyl_chamber(0.9, 0.1, 0.05, tol=0)
+    assert weyl_region(0.75, 0.25, 0.25, tol=0) == 'PE'
