@@ -41,7 +41,7 @@ def g1g2g3(U: Gate, ndigits=DEFAULT_WEYL_PRECISSION) -> GTuple:
     g1 = round(g1_2.real + 0.0, ndigits)  # adding 0.0 turns -0.0 into +0.0
     g2 = round(g1_2.imag + 0.0, ndigits)
     g3 = round(g3.real + 0.0, ndigits)
-    return (g1, g2, g3)
+    return (float(g1), float(g2), float(g3))
 
 
 def g1g2g3_from_c1c2c3(
@@ -70,7 +70,7 @@ def g1g2g3_from_c1c2c3(
     )
     g2 = round(0.25 * sin(2 * c1) * sin(2 * c2) * sin(2 * c3) + 0.0, ndigits)
     g3 = round(4 * g1 - cos(2 * c1) * cos(2 * c2) * cos(2 * c3) + 0.0, ndigits)
-    return g1, g2, g3
+    return (float(g1), float(g2), float(g3))
 
 
 def J_T_LI(O: Gate, U: Gate, form='g'):
@@ -82,10 +82,11 @@ def J_T_LI(O: Gate, U: Gate, form='g'):
         form (str): form of the functional to use, 'g' or 'c'
     """
     if form == 'g':
-        return np.sum(np.abs(np.array(g1g2g3(O)) - np.array(g1g2g3(U))) ** 2)
+        delta_g = np.array(g1g2g3(O)) - np.array(g1g2g3(U))
+        return float(np.sum(np.abs(delta_g) ** 2))
     elif form == 'c':
         delta_c = np.array(c1c2c3(O)) - np.array(c1c2c3(U))
-        return np.prod(cos(np.pi * (delta_c) / 2.0))
+        return float(np.prod(cos(np.pi * delta_c / 2.0)))
     else:
         raise ValueError("Illegal value for 'form'")
 

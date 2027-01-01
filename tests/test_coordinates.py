@@ -5,8 +5,13 @@ import pytest
 import qutip
 
 from weylchamber import (
+    F_PE,
+    J_T_LI,
     c1c2c3,
     canonical_gate,
+    concurrence,
+    g1g2g3,
+    g1g2g3_from_c1c2c3,
     point_in_region,
     point_in_weyl_chamber,
     random_gate,
@@ -169,3 +174,23 @@ def test_custom_tolerance():
     # exact comparison
     assert not point_in_weyl_chamber(0.9, 0.1, 0.05, tol=0)
     assert weyl_region(0.75, 0.25, 0.25, tol=0) == 'PE'
+
+
+@pytest.mark.parametrize('region', REGIONS)
+def test_builtin_types(region):
+    """Test that results for a single gate are not numpy scalars"""
+    U = random_gate(region)
+    c = c1c2c3(U)
+    values = [
+        *c,
+        *g1g2g3(U),
+        *g1g2g3_from_c1c2c3(*c),
+        concurrence(*c),
+        F_PE(*g1g2g3(U)),
+        J_T_LI(U, random_gate(), form='g'),
+        J_T_LI(U, random_gate(), form='c'),
+    ]
+    assert {type(value) for value in values} == {float}
+    assert point_in_weyl_chamber(*c) is True
+    assert point_in_region(region, *c) is True
+    assert point_in_region('PE', *c) is (region == 'PE')

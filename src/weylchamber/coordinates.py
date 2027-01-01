@@ -73,9 +73,9 @@ def c1c2c3(U: Gate, ndigits=DEFAULT_WEYL_PRECISSION) -> CTuple:
         if c1 > 0.5:
             c1 = max(1 - c1, c2)
     return (
-        round(c1, ndigits) + 0.0,  # adding 0.0 turns -0.0 into +0.0
-        round(c2, ndigits) + 0.0,
-        round(c3, ndigits) + 0.0,
+        float(round(c1, ndigits) + 0.0),  # adding 0.0 turns -0.0 into +0.0
+        float(round(c2, ndigits) + 0.0),
+        float(round(c3, ndigits) + 0.0),
     )
 
 
@@ -135,7 +135,12 @@ def point_in_weyl_chamber(
                 raise ValueError(
                     "Not all values (c1, c2, c3) are in the Weyl chamber"
                 )
-    return result
+    return _as_bool(result)
+
+
+def _as_bool(result):
+    """Convert a scalar numpy boolean to `bool`, but leave arrays unchanged"""
+    return result if np.ndim(result) > 0 else bool(result)
 
 
 def point_in_region(
@@ -195,11 +200,11 @@ def point_in_region(
         c2 = np.array(c2)
         c3 = np.array(c3)
         if region == 'W0':
-            return And(in_weyl, less(c1 + c2, 0.5 - tol))
+            return _as_bool(And(in_weyl, less(c1 + c2, 0.5 - tol)))
         elif region == 'W0*':
-            return And(in_weyl, greater(c1 - c2, 0.5 + tol))
+            return _as_bool(And(in_weyl, greater(c1 - c2, 0.5 + tol)))
         elif region == 'W1':
-            return And(in_weyl, greater(c2 + c3, 0.5 + tol))
+            return _as_bool(And(in_weyl, greater(c2 + c3, 0.5 + tol)))
         else:
             raise ValueError("region %s is not in %s" % (region, regions))
 
@@ -223,13 +228,14 @@ def _point_in_PE(c1, c2, c3, check_weyl=False, tol=1e-12):
     c1 = np.array(c1)
     c2 = np.array(c2)
     c3 = np.array(c3)
-    return And(
+    result = And(
         in_weyl,
         And(
             And(greater_eq(c1 + c2, 0.5 - tol), less_eq(c1 - c2, 0.5 + tol)),
             less_eq(c2 + c3, 0.5 + tol),
         ),
     )
+    return _as_bool(result)
 
 
 def weyl_region(

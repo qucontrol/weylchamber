@@ -98,17 +98,17 @@ def concurrence(c1: float, c2: float, c3: float) -> float:
         # if we're inside the perfect-entangler polyhedron in the Weyl chamber
         # the concurrence is 1 by definition. the "regular" formula gives wrong
         # results in this case.
-        return 1
+        return 1.0
     else:
         c1_c2_c3 = np.array([c1, c2, c3])
         c3_c1_c2 = np.roll(c1_c2_c3, 1)
         m = np.concatenate((c1_c2_c3 - c3_c1_c2, c1_c2_c3 + c3_c1_c2))
         res = np.max(abs(sin(pi * m)))
         if abs(res) < 1e-15:
-            return 0
+            return 0.0
         elif abs(res - 1) < 1e-15:
-            return 1
-        return res
+            return 1.0
+        return float(res)
 
 
 def F_PE(g1: float, g2: float, g3: float) -> float:
@@ -122,7 +122,7 @@ def F_PE(g1: float, g2: float, g3: float) -> float:
         >>> "%.1f" % F_PE(*g1g2g3(qutip.identity([2, 2])))
         '2.0'
     """
-    return g3 * np.sqrt(g1**2 + g2**2) - g1 + 0.0
+    return g3 * (g1**2 + g2**2) ** 0.5 - g1 + 0.0
 
 
 def make_PE_krotov_chi_constructor(canonical_basis, unitarity_weight=0):
