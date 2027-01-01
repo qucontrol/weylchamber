@@ -38,9 +38,9 @@ def g1g2g3(U: Gate, ndigits=DEFAULT_WEYL_PRECISSION) -> GTuple:
     m = UB.T @ UB
     g1_2 = (np.trace(m)) ** 2 / (16.0 * detU)
     g3 = (np.trace(m) ** 2 - np.trace(m @ m)) / (4.0 * detU)
-    g1 = round(g1_2.real + 0.0, ndigits)  # adding 0.0 turns -0.0 into +0.0
-    g2 = round(g1_2.imag + 0.0, ndigits)
-    g3 = round(g3.real + 0.0, ndigits)
+    g1 = round(g1_2.real, ndigits) + 0.0  # adding 0.0 turns -0.0 into +0.0
+    g2 = round(g1_2.imag, ndigits) + 0.0
+    g3 = round(g3.real, ndigits) + 0.0
     return (float(g1), float(g2), float(g3))
 
 
@@ -64,12 +64,12 @@ def g1g2g3_from_c1c2c3(
     c3 *= pi
     g1 = round(
         cos(c1) ** 2 * cos(c2) ** 2 * cos(c3) ** 2
-        - sin(c1) ** 2 * sin(c2) ** 2 * sin(c3) ** 2
-        + 0.0,
+        - sin(c1) ** 2 * sin(c2) ** 2 * sin(c3) ** 2,
         ndigits,
     )
-    g2 = round(0.25 * sin(2 * c1) * sin(2 * c2) * sin(2 * c3) + 0.0, ndigits)
-    g3 = round(4 * g1 - cos(2 * c1) * cos(2 * c2) * cos(2 * c3) + 0.0, ndigits)
+    g1 += 0.0  # adding 0.0 turns -0.0 into +0.0
+    g2 = round(0.25 * sin(2 * c1) * sin(2 * c2) * sin(2 * c3), ndigits) + 0.0
+    g3 = round(4 * g1 - cos(2 * c1) * cos(2 * c2) * cos(2 * c3), ndigits) + 0.0
     return (float(g1), float(g2), float(g3))
 
 
