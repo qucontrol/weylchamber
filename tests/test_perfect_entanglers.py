@@ -1,6 +1,7 @@
 import warnings
 
 import os
+import pytest
 import qutip
 import numpy as np
 from weylchamber import perfect_entanglers
@@ -64,3 +65,11 @@ def test_pe_chi_construction_nonuni(request):
     chi_out = chi_constructor(fw)
     for i in range(4):
         assert abs((chi_out[i] - chi_exp[i]).norm()) < 1e-12
+
+
+@pytest.mark.parametrize('c', [(0.5, 0.2, -0.1), (0.5, 0.2, 0.25)])
+def test_project_to_PE_outside_of_weyl_chamber(c):
+    """Test `project_to_PE` for points that are not in the Weyl chamber"""
+    with pytest.raises(ValueError, match="not in the Weyl chamber"):
+        perfect_entanglers.project_to_PE(*c)
+    assert perfect_entanglers.project_to_PE(*c, check_weyl=False) == c

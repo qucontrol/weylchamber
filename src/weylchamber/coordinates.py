@@ -87,6 +87,8 @@ def point_in_weyl_chamber(
         True
         >>> point_in_weyl_chamber(0.9, 0.1, 0.05)  # 1 - 0.9 < 0.1
         True
+        >>> point_in_weyl_chamber(0.2, 0.1, -0.1)
+        False
 
         The coordinates may also be array-like, in which case a boolean numpy
         array is returned.
@@ -105,9 +107,11 @@ def point_in_weyl_chamber(
         (1, 0.5, 0) is not in the Weyl chamber
     """
     a1, a2, a3 = np.array(c1), np.array(c2), np.array(c3)
-    result = And(
+    # These conditions imply c2 >= 0 and 0 <= c1 <= 1
+    result = And(And(
         less_eq(a2, np.minimum(a1, 1.0-a1) + tol),
-        less_eq(a3, a2 + tol))
+        less_eq(a3, a2 + tol)),
+        greater_eq(a3, -tol))
     if raise_exception:
         if not np.all(result):
             if np.isscalar(c1):  # assume c2, c3 are scalar, too

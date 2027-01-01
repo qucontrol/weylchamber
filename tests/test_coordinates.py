@@ -130,11 +130,16 @@ def test_region_random_surface_gates():
         (0.8, 0.2 + 1e-10, 0.1),
         (-1e-10, 0.0, 0.0),
         (1 + 1e-10, 0.0, 0.0),
+        (0.2, 0.1, -1e-10),
+        (0.2, 0.1, -0.1),
+        (0.5, 0.2, -0.1),
+        (1.2, -0.3, -0.3),
+        (-0.2, -0.3, -0.3),
         (np.nan, np.nan, np.nan),
     ],
 )
 def test_outside_of_weyl_chamber(c):
-    """Test that the tolerance is only for rounding errors"""
+    """Test points outside of the Weyl chamber by more than rounding errors"""
     assert not point_in_weyl_chamber(*c)
     assert not any(point_in_region(region, *c) for region in REGIONS)
     with pytest.raises(ValueError, match="not in the Weyl chamber"):

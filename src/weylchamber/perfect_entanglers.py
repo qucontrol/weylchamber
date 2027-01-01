@@ -2,7 +2,7 @@ import qutip
 import numpy as np
 from numpy import pi, sin
 
-from .coordinates import _point_in_PE, weyl_region, c1c2c3, from_magic
+from .coordinates import weyl_region, c1c2c3, from_magic
 from .gates import (
     Qmagic,
     bell_basis as get_bell_basis,
@@ -74,10 +74,10 @@ def project_to_PE(c1: float, c2: float, c3: float, check_weyl=True) -> CTuple:
         ...     print(e)
         (1, 0.5, 0) is not in the Weyl chamber
     """
-    if _point_in_PE(c1, c2, c3):
+    region = weyl_region(c1, c2, c3, check_weyl=check_weyl)
+    if region == 'PE':
         return c1, c2, c3
     else:
-        region = weyl_region(c1, c2, c3, check_weyl=check_weyl)
         p = np.array((c1, c2, c3))
         n = _normal[region]
         a = _anchor[region]
