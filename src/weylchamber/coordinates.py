@@ -3,7 +3,6 @@
 import numpy as np
 from numpy import less, greater
 from numpy import logical_and as And
-from numpy import logical_or as Or
 from numpy import less_equal as less_eq
 from numpy import greater_equal as greater_eq
 import qutip
@@ -70,8 +69,14 @@ def c1c2c3(U: Gate, ndigits=DEFAULT_WEYL_PRECISSION) -> CTuple:
 
 
 def point_in_weyl_chamber(
-        c1: float, c2: float, c3: float, raise_exception=False) -> bool:
+        c1: float, c2: float, c3: float, raise_exception=False,
+        tol=1e-12) -> bool:
     """Check if the coordinates $(c_1, c_2, c_3)$ are inside the Weyl chamber
+
+    Points on the surface of the Weyl chamber are inside the Weyl chamber. All
+    conditions have a tolerance `tol` for numerical errors in the coordinates.
+    The default value accounts for rounding errors. Use a larger value for
+    coordinates with a lower accuracy.
 
     Examples:
 
@@ -80,6 +85,10 @@ def point_in_weyl_chamber(
         True
         >>> point_in_weyl_chamber(*c1c2c3(qutip.identity([2, 2])))
         True
+        >>> point_in_weyl_chamber(0.9, 0.1, 0.05)  # 1 - 0.9 < 0.1
+        True
+        >>> point_in_weyl_chamber(0.2, 0.1, -0.1)
+        False
 
         The coordinates may also be array-like, in which case a boolean numpy
         array is returned.
@@ -97,12 +106,12 @@ def point_in_weyl_chamber(
         ...     print(e)
         (1, 0.5, 0) is not in the Weyl chamber
     """
-    result = Or(
-        And(And(
-          less(c1, 0.5), less_eq(c2, c1)), less_eq(c3, c2)),
-        And(And(
-          greater_eq(c1, 0.5), less_eq(c2, 1.0-np.array(c1))), less_eq(c3, c2))
-    )
+    a1, a2, a3 = np.array(c1), np.array(c2), np.array(c3)
+    # These conditions imply c2 >= 0 and 0 <= c1 <= 1
+    result = And(And(
+        less_eq(a2, np.minimum(a1, 1.0-a1) + tol),
+        less_eq(a3, a2 + tol)),
+        greater_eq(a3, -tol))
     if raise_exception:
         if not np.all(result):
             if np.isscalar(c1):  # assume c2, c3 are scalar, too
@@ -116,7 +125,7 @@ def point_in_weyl_chamber(
 
 def point_in_region(
         region: str, c1: float, c2: float, c3: float,
-        check_weyl=False) -> bool:
+        check_weyl=False, tol=1e-12) -> bool:
     """Check if $(c_1, c_2, c_3)$ are in the given region of the Weyl chamber
 
     The regions are 'W0' (between origin O and perfect entanglers polyhedron),
@@ -126,6 +135,9 @@ def point_in_region(
 
     If the `check_weyl` parameter is given a True, raise a ValueError for any
     points outside of the Weyl chamber
+
+    Points on the surface of the perfect entanglers polyhedron are in the
+    region 'PE'. See :func:`point_in_weyl_chamber` for the tolerance `tol`.
 
     Examples:
         >>> from weylchamber.visualize import WeylChamber
@@ -159,23 +171,24 @@ def point_in_region(
     """
     regions = ['W0', 'W0*', 'W1', 'PE']
     if region == 'PE':
-        return _point_in_PE(c1, c2, c3, check_weyl=check_weyl)
+        return _point_in_PE(c1, c2, c3, check_weyl=check_weyl, tol=tol)
     else:
-        in_weyl = point_in_weyl_chamber(c1, c2, c3, raise_exception=check_weyl)
+        in_weyl = point_in_weyl_chamber(
+            c1, c2, c3, raise_exception=check_weyl, tol=tol)
         c1 = np.array(c1)
         c2 = np.array(c2)
         c3 = np.array(c3)
         if region == 'W0':
-            return And(in_weyl, less(c1+c2, 0.5))
+            return And(in_weyl, less(c1+c2, 0.5-tol))
         elif region == 'W0*':
-            return And(in_weyl, greater(c1-c2, 0.5))
+            return And(in_weyl, greater(c1-c2, 0.5+tol))
         elif region == 'W1':
-            return And(in_weyl, greater(c2+c3, 0.5))
+            return And(in_weyl, greater(c2+c3, 0.5+tol))
         else:
             raise ValueError("region %s is not in %s" % (region, regions))
 
 
-def _point_in_PE(c1, c2, c3, check_weyl=False):
+def _point_in_PE(c1, c2, c3, check_weyl=False, tol=1e-12):
     """Return True if the coordinates c1, c2, c3 are inside the
     perfect-entangler polyhedron
 
@@ -188,17 +201,23 @@ def _point_in_PE(c1, c2, c3, check_weyl=False):
     >>> res = _point_in_PE([0.0, 0.5, 0.8], [1.0, 0.25, 0.0], [1.0, 0.25, 0.0])
     >>> assert np.all(res == np.array([False,  True, False]))
     """
-    in_weyl = point_in_weyl_chamber(c1, c2, c3, raise_exception=check_weyl)
+    in_weyl = point_in_weyl_chamber(
+        c1, c2, c3, raise_exception=check_weyl, tol=tol)
     c1 = np.array(c1); c2 = np.array(c2); c3 = np.array(c3)
     return And(in_weyl,
         And(And(
-            greater_eq(c1+c2, 0.5), less_eq(c1-c2, 0.5)), less_eq(c2+c3, 0.5)
+            greater_eq(c1+c2, 0.5-tol), less_eq(c1-c2, 0.5+tol)),
+            less_eq(c2+c3, 0.5+tol)
         )
     )
 
 
-def weyl_region(c1: float, c2: float, c3: float, check_weyl=True) -> str:
+def weyl_region(
+        c1: float, c2: float, c3: float, check_weyl=True, tol=1e-12) -> str:
     """Return the region of the Weyl chamber the given point is in.
+
+    Points on the surface of the perfect entanglers polyhedron are in the
+    region 'PE'. See :func:`point_in_weyl_chamber` for the tolerance `tol`.
 
     Returns:
         One of 'W0', 'W0*', 'W1', 'PE'
@@ -232,12 +251,12 @@ def weyl_region(c1: float, c2: float, c3: float, check_weyl=True) -> str:
 
     Only scalar values are accepted for c1, c2, c3
     """
-    point_in_weyl_chamber(c1, c2, c3, raise_exception=check_weyl)
-    if c1+c2 < 0.5:
+    point_in_weyl_chamber(c1, c2, c3, raise_exception=check_weyl, tol=tol)
+    if c1+c2 < 0.5-tol:
         return 'W0'
-    elif c1-c2 > 0.5:
+    elif c1-c2 > 0.5+tol:
         return 'W0*'
-    elif c2+c3 > 0.5:
+    elif c2+c3 > 0.5+tol:
         return 'W1'
     else:
         return 'PE'
