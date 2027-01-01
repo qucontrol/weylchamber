@@ -56,7 +56,7 @@ pep8: ## check style with pep8
 test: test39 ## run tests on every Python version
 
 .venv/py39/bin/py.test:
-	@conda create -y -m --override-channels -c defaults -p .venv/py39 python=3.9
+	@conda create -y --override-channels -c defaults -p .venv/py39 python=3.9
 	@# if the conda installation does not work, simply comment out the following line, and let pip handle it
 	@conda install -y --override-channels -c defaults -c conda-forge -p .venv/py39 $(CONDA_PACKAGES)
 	@.venv/py39/bin/pip install -e .[dev]
@@ -66,7 +66,7 @@ test39: .venv/py39/bin/py.test ## run tests for Python 3.9
 
 
 .venv/py38/bin/py.test:
-	@conda create -y -m --override-channels -c defaults -p .venv/py38 python=3.8
+	@conda create -y --override-channels -c defaults -p .venv/py38 python=3.8
 	@# if the conda installation does not work, simply comment out the following line, and let pip handle it
 	#@conda install -y --override-channels -c defaults -c conda-forge -p .venv/py38 $(CONDA_PACKAGES)
 	@.venv/py38/bin/pip install -e .[dev]
@@ -76,7 +76,7 @@ test38: .venv/py38/bin/py.test ## run tests for Python 3.8
 
 
 .venv/py37/bin/py.test:
-	@conda create -y -m --override-channels -c defaults -p .venv/py37 python=3.7
+	@conda create -y --override-channels -c defaults -p .venv/py37 python=3.7
 	@# if the conda installation does not work, simply comment out the following line, and let pip handle it
 	#@conda install -y --override-channels -c defaults -c conda-forge -p .venv/py37 $(CONDA_PACKAGES)
 	@.venv/py37/bin/pip install -e .[dev]
