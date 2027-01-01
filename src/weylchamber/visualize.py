@@ -1,126 +1,53 @@
+"""Visualization of two-qubit gates in the Weyl chamber."""
+
 import numpy as np
 from matplotlib.patches import FancyArrowPatch
-from mpl_toolkits.mplot3d import Axes3D  # required to activate 2D plotting
+from mpl_toolkits.mplot3d import Axes3D  # noqa: F401 (for 3D plotting)
 from mpl_toolkits.mplot3d import proj3d
 
 __all__ = ['WeylChamber']
 
 
 class WeylChamber:
-    """Class for plotting data in the Weyl Chamber
+    """Plot of data in the Weyl chamber.
 
-    Class Attributes
-    ----------------
+    The attributes of an instance determine the properties of the plot. Set
+    them before calling {meth}`plot` or {meth}`render`. In a Jupyter notebook,
+    an instance is displayed as the rendered plot.
 
-    weyl_points: dict
-        Dictionary of Weyl chamber point names to (c1, c2, c3) coordinates (in
-        units of pi). Each point name is also a class attribute itself
-    normal: dict
-        Dictionary of Weyl chamber region name to normal vectors for the
-        surface that separates the region from the polyhedron of perfect
-        entanglers (pointing outwards from the PE's). The three regions are:
-
-        * 'W0': region from the origin point (O) to the PE polyhedron
-        * 'W0*': region from the A2 point to the PE polyhedron
-        * 'W1': region from the A2 point (SWAP gate) to the PE polyhedron
-
-    anchor: dict
-        Dictionary of anchor points for the normal vectors (i.e., an arbitrary
-        point on the surface that separates the region specified by the key
-        from the perfect entanglers polyhedron
-
-    Attributes
-    ----------
-    fig_width : float {8.5}
-        Figure width, in cm
-    fig_height: float {6.0}
-        Figure height, in cm
-    left_margin: float {0.0}
-        Distance from left figure edge to axes, in cm
-    bottom_margin: float {0.0}
-        Distance from bottom figure edge to axes, in cm
-    right_margin: float {0.3}
-        Distance from right figure edge to axes, in cm
-    top_margin: float {0.0}
-        Distance from top figure edge to axes, in cm
-    azim: float {-50}
-        azimuthal view angle in degrees
-    elev: float {-20}
-        elevation view angle in degrees
-    dpi: int {300}
-        Resolution to use when saving to dpi, or showing interactively
-    linecolor: str {'black'}
-        Color to be used when drawing lines (e.g. the edges of the Weyl
-        chamber)
-    show_c1_label: bool
-        Whether or not to show the c1 axis label
-    show_c2_label: bool
-        Whether or not to show the c2 axis label
-    show_c3_label: bool
-        Whether or not to show the c3 axis label
-    c1_labelpad: float
-        Label padding for c1 label
-    c2_labelpad: float
-        Label padding for c2 label
-    c3_labelpad: float
-        Label padding for c3 label
-    c1_tickspad: float
-        Padding for c1 tick labels
-    c2_tickspad: float
-        Padding for c2 tick labels
-    c3_tickspad: float
-        Padding for c2 tick labels
-    weyl_edges: list
-        List of tuples (point1, point2, foreground) where point1 and point2 are
-        keys in `weyl_points`, and foreground is a logical to indicate whether
-        the edge is in the background or foreground (depending on the
-        perspective of the plot). Describes the lines that make up the Weyl
-        chamber.
-    weyl_edge_fg_properties: dict
-        Properties to be used when drawing foreground weyl_edges
-    weyl_edge_bg_properties: dict
-        Properties to be used when drawing background weyl_edges
-    PE_edges: list
-        List of tuples (point1, point2, foreground) where point1 and point2 are
-        keys in weyl_points, and foreground is a logical to indicate whether
-        the edge is in the background or foreground (depending on the
-        perspective of the plot). Desribes the lines that make up the
-        polyhedron of perfect entanglers
-    PE_edge_fg_properties: dict
-        Properties to be used when drawing foreground PE_edges
-    PE_edge_bg_properties: dict
-        Properties to be used when drawing background PE_edges
-    labels: dict
-        label names => array (c1, c2, c3) where label should be drawn
-    tex_labels: logical {True}
-        If True wrap label names in dollar signs to produce a latex string.
-    label_properties: dict
-        Properties to be used when drawing labels
-    z_axis_left: logical {True}
-        If True, draw z-axis on the left
-    grid: logical {False}
-        Show a grid on panes?
-    panecolor: None or tuple  {(1.0, 1.0, 1.0, 0.0)}
-        Color (r, g, b, alpha) with values in [0,1] for the c1, c2, and c3
-        panes
-    facecolor: str {'None'}
-        Name of color for figure background
-    ticklabelsize: float {7}
-        font size for tick labels
-    full_cube: logical {False}
-        if True, draw all three axes in the range [0,1]. This may result in a
-        less distorted view of the Weyl chamber
+    All points in the Weyl chamber are given by their coordinates
+    $(c_1, c_2, c_3)$, in units of π.
     """
 
     A1 = np.array((1, 0, 0))
+    """The point (1, 0, 0), locally equivalent to the identity."""
+
     A2 = np.array((0.5, 0.5, 0))
+    """The point (0.5, 0.5, 0), locally equivalent to iSWAP."""
+
     A3 = np.array((0.5, 0.5, 0.5))
+    """The point (0.5, 0.5, 0.5), locally equivalent to SWAP."""
+
     O = np.array((0, 0, 0))
+    """The point (0, 0, 0), locally equivalent to the identity."""
+
     L = np.array((0.5, 0, 0))
+    """The point (0.5, 0, 0), locally equivalent to CNOT."""
+
     M = np.array((0.75, 0.25, 0))
+    """The point (0.75, 0.25, 0), locally equivalent to the point
+    {attr}`Q`."""
+
     N = np.array((0.75, 0.25, 0.25))
+    """The point (0.75, 0.25, 0.25), locally equivalent to √SWAP."""
+
     P = np.array((0.25, 0.25, 0.25))
+    """The point (0.25, 0.25, 0.25), locally equivalent to the inverse of
+    √SWAP."""
+
     Q = np.array((0.25, 0.25, 0))
+    """The point (0.25, 0.25, 0), locally equivalent to √iSWAP."""
+
     weyl_points = {
         'A1': A1,
         'A2': A2,
@@ -132,12 +59,165 @@ class WeylChamber:
         'P': P,
         'Q': Q,
     }
+    """Dictionary of Weyl chamber point names to $(c_1, c_2, c_3)$ coordinates
+    (class attribute).
+
+    Each point name is also a class attribute itself."""
+
     normal = {
         'W0': (np.sqrt(2.0) / 2.0) * np.array((-1, -1, 0)),
         'W0*': (np.sqrt(2.0) / 2.0) * np.array((1, -1, 0)),
         'W1': (np.sqrt(2.0) / 2.0) * np.array((0, 1, 1)),
     }
+    """Dictionary of Weyl chamber region names to normal vectors for the
+    surface that separates the region from the polyhedron of perfect entanglers
+    (class attribute).
+
+    The normal vectors point outwards from the polyhedron. The three regions
+    are:
+
+    - `'W0'`: region from the origin {attr}`O` to the PE polyhedron
+    - `'W0*'`: region from the point {attr}`A1` to the PE polyhedron
+    - `'W1'`: region from the point {attr}`A3` (SWAP gate) to the PE polyhedron
+    """
+
     anchor = {'W0': L, 'W0*': L, 'W1': A2}
+    """Dictionary of Weyl chamber region names to anchor points for the
+    {attr}`normal` vectors (class attribute).
+
+    An anchor point is an arbitrary point on the surface that separates the
+    region from the polyhedron of perfect entanglers."""
+
+    fig_width: float
+    """Figure width, in cm (default: 8.5)."""
+
+    fig_height: float
+    """Figure height, in cm (default: 6.0)."""
+
+    left_margin: float
+    """Distance from the left figure edge to the axes, in cm (default: 0.0)."""
+
+    bottom_margin: float
+    """Distance from the bottom figure edge to the axes, in cm (default:
+    0.0)."""
+
+    right_margin: float
+    """Distance from the right figure edge to the axes, in cm (default:
+    0.3)."""
+
+    top_margin: float
+    """Distance from the top figure edge to the axes, in cm (default: 0.0)."""
+
+    azim: float
+    """Azimuthal view angle, in degrees (default: -50)."""
+
+    elev: float
+    """Elevation view angle, in degrees (default: 20)."""
+
+    dpi: int
+    """Resolution, in dots per inch, of a figure that is created by
+    {meth}`plot`, or shown interactively (default: 300)."""
+
+    linecolor: str
+    """Color to be used when drawing lines, e.g., the edges of the Weyl chamber
+    (default: `'black'`)."""
+
+    show_c1_label: bool
+    """Whether to show the $c_1$ axis label (default: `True`)."""
+
+    show_c2_label: bool
+    """Whether to show the $c_2$ axis label (default: `True`)."""
+
+    show_c3_label: bool
+    """Whether to show the $c_3$ axis label (default: `True`)."""
+
+    c1_labelpad: float
+    """Padding for the $c_1$ axis label (default: -9)."""
+
+    c2_labelpad: float
+    """Padding for the $c_2$ axis label (default: -14)."""
+
+    c3_labelpad: float
+    """Padding for the $c_3$ axis label (default: -14)."""
+
+    c1_tickspad: float
+    """Padding for the $c_1$ tick labels (default: -6.0)."""
+
+    c2_tickspad: float
+    """Padding for the $c_2$ tick labels (default: -4.0)."""
+
+    c3_tickspad: float
+    """Padding for the $c_3$ tick labels (default: -6.0)."""
+
+    weyl_edges: list
+    """List of the lines that make up the Weyl chamber.
+
+    Each line is a list `[point1, point2, foreground]`, where `point1` and
+    `point2` are keys in {attr}`weyl_points`, and `foreground` is a `bool` that
+    indicates whether the edge is in the foreground or the background
+    (depending on the perspective of the plot). By default, only the edge from
+    {attr}`O` to {attr}`A2` is in the background."""
+
+    weyl_edge_fg_properties: dict
+    """Properties to be used when drawing the {attr}`weyl_edges` in the
+    foreground (default: solid black lines with a width of 0.5)."""
+
+    weyl_edge_bg_properties: dict
+    """Properties to be used when drawing the {attr}`weyl_edges` in the
+    background (default: dashed black lines with a width of 0.5)."""
+
+    PE_edges: list
+    """List of the lines that make up the polyhedron of perfect entanglers, in
+    the same format as {attr}`weyl_edges`.
+
+    By default, the edges between {attr}`M` and {attr}`L`, {attr}`Q` and
+    {attr}`L`, {attr}`P` and {attr}`Q`, and {attr}`P` and {attr}`A2` are in the
+    background."""
+
+    PE_edge_fg_properties: dict
+    """Properties to be used when drawing the {attr}`PE_edges` in the
+    foreground (default: solid black lines with a width of 0.5)."""
+
+    PE_edge_bg_properties: dict
+    """Properties to be used when drawing the {attr}`PE_edges` in the
+    background (default: dashed black lines with a width of 0.5)."""
+
+    labels: dict
+    """Dictionary of label names to the coordinates $(c_1, c_2, c_3)$ where the
+    label should be drawn.
+
+    By default, there is a label next to each of the {attr}`weyl_points`."""
+
+    tex_labels: bool
+    """Whether to wrap label names in dollar signs to produce a LaTeX string
+    (default: `True`)."""
+
+    label_properties: dict
+    """Properties to be used when drawing {attr}`labels` (default: black, with
+    the font size `'small'`)."""
+
+    z_axis_left: bool
+    """Whether to draw the $c_3$ axis on the left (default: `True`)."""
+
+    grid: bool
+    """Whether to show a grid on the panes (default: `False`)."""
+
+    panecolor: 'tuple | None'
+    """Color `(r, g, b, alpha)` with values in [0, 1] for the $c_1$, $c_2$, and
+    $c_3$ panes, or `None` for the default color of Matplotlib (default:
+    `(1.0, 1.0, 1.0, 0.0)`)."""
+
+    facecolor: str
+    """Name of the color for the figure background (default: `'None'`, for a
+    transparent background)."""
+
+    ticklabelsize: float
+    """Font size for the tick labels (default: 7)."""
+
+    full_cube: bool
+    """Whether to draw all three axes in the range [0, 1] (default: `False`).
+
+    This may result in a less distorted view of the Weyl chamber."""
 
     def __init__(self):
         self._fig = None
@@ -224,28 +304,35 @@ class WeylChamber:
 
     @property
     def figsize(self):
-        """Tuple (width, height) of figure size in inches"""
+        """Tuple (width, height) of the figure size in inches."""
         cm2inch = 0.39370079  # conversion factor cm to inch
         return (self.fig_width * cm2inch, self.fig_height * cm2inch)
 
     @property
     def fig(self):
-        """Return a reference to the figure on which the Weyl chamber has been
-        rendered. Undefined unless the `render` method has been called."""
+        """The figure on which the Weyl chamber has been rendered.
+
+        This is `None` unless {meth}`render` or {meth}`plot` has been called.
+        """
         return self._fig
 
     @property
     def ax(self):
-        """Return a reference to the Axes instance on which the Weyl chamber
-        has been rendered. Undefined unless the `render` method has been
-        called."""
+        """The Axes instance on which the Weyl chamber has been rendered.
+
+        This is `None` unless {meth}`render` or {meth}`plot` has been called.
+        """
         return self._ax
 
     @property
     def artists(self):
-        """Return a list of rendered artists. This includes only artists that
-        were created as part of a plotting command, not things like the edges
-        of the Weyl chamber or the perfect entanglers polyhedron"""
+        """List of rendered artists.
+
+        This includes only artists that were created as part of a plotting
+        command, not things like the edges of the Weyl chamber or the perfect
+        entanglers polyhedron. It is `None` unless {meth}`render` or
+        {meth}`plot` has been called.
+        """
         return self._artists
 
     def _repr_png_(self):  # pragma: no cover
@@ -271,7 +358,13 @@ class WeylChamber:
         return fig_data
 
     def render(self, ax):
-        """Render the Weyl chamber on the given Axes3D object"""
+        """Render the Weyl chamber on the given axes.
+
+        Arguments:
+
+        - `ax` ({class}`mpl_toolkits.mplot3d.axes3d.Axes3D`): The axes on which
+          to render
+        """
         self._ax = ax
         self._fig = ax.figure
         self._artists = []
@@ -358,8 +451,13 @@ class WeylChamber:
         [t.set_ha('right') for t in ax.get_zticklabels()]
 
     def plot(self, fig=None):
-        """Generate a plot of the Weyl chamber on the given figure, or create a
-        new figure if fig argument is not given.
+        """Generate a plot of the Weyl chamber.
+
+        Arguments:
+
+        - `fig` ({class}`matplotlib.figure.Figure` or `None`): The figure on
+          which to plot. If `None`, create a new figure with the size
+          {attr}`figsize` and the resolution {attr}`dpi`.
         """
         if fig is None:
             import matplotlib.pylab as plt
@@ -377,19 +475,32 @@ class WeylChamber:
         self.render(ax)
 
     def scatter(self, c1, c2, c3, **kwargs):
-        """Add a scatter plot to the Weyl chamber
+        """Add a scatter plot to the Weyl chamber.
 
-        All keyword arguments will be passed to matplotlib scatter3D
-        function.
+        Arguments:
+
+        - `c1`, `c2`, `c3` (`float` or array-like): Weyl chamber coordinates of
+          the points, in units of π
+        - `**kwargs`: All keyword arguments will be passed to
+          {meth}`mpl_toolkits.mplot3d.axes3d.Axes3D.scatter`.
+
+        The scatter plot will be drawn by {meth}`plot` or {meth}`render`.
         """
         self._scatter.append((c1, c2, c3, kwargs))
 
     def add_point(self, c1, c2, c3, scatter_index=0, **kwargs):
         """Add a point to a scatter plot with the given `scatter_index`.
 
-        If there is no existing scatter plot with that index, a new one will be
-        created.  The arguments of the scatter plot are updated with the given
-        kwargs.
+        Arguments:
+
+        - `c1`, `c2`, `c3` (`float`): Weyl chamber coordinates of the point, in
+          units of π
+        - `scatter_index` (`int`): Index of the scatter plot, in the order in
+          which the scatter plots were created. If there is no existing scatter
+          plot with that index, a new one will be created, with the next
+          available index.
+        - `**kwargs`: Keyword arguments with which to update the arguments of
+          the scatter plot, see {meth}`scatter`
         """
         try:
             c1s, c2s, c3s, kw = self._scatter[scatter_index]
@@ -438,9 +549,10 @@ class WeylChamber:
             )
 
     def _draw_line(self, ax, origin, end, **kwargs):
-        """Draw a line from origin to end onto the given axis. Both origin and
-        end must either be 3-tuples, or names of Weyl points. All keyword
-        arguments are passed to the `ax.plot` method
+        """Draw a line from `origin` to `end` onto the given axes.
+
+        Both `origin` and `end` must either be 3-tuples, or names of Weyl
+        points. All keyword arguments are passed to the `ax.plot` method.
         """
         try:
             if origin in self.weyl_points:
@@ -494,7 +606,7 @@ class WeylChamber:
             mutation_scale=10,
             lw=1.5,
             arrowstyle="-|>",
-            **kwargs
+            **kwargs,
         )
         ax.add_artist(a)
 

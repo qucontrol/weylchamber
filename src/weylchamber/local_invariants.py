@@ -1,3 +1,9 @@
+"""Local invariants of two-qubit gates, and functionals based on them.
+
+Two gates have the same local invariants $(g_1, g_2, g_3)$ if and only if they
+are equivalent up to single-qubit operations.
+"""
+
 import logging
 
 import numpy as np
@@ -20,15 +26,28 @@ __all__ = [
 
 
 def g1g2g3(U: Gate, ndigits=DEFAULT_WEYL_PRECISSION) -> GTuple:
-    """Calculate local invariants $(g_1, g_3, g_3)$
+    """Calculate the local invariants $(g_1, g_2, g_3)$.
 
-    Given a two-qubit gate, calculate local invariants $(g_1, g_2, g_3)$.
-    U must be in the canonical basis. For numerical stability, the resulting
-    values are rounded to the given precision, cf. the `ndigits` parameter of
-    the built-in :func:`round` function.
+    Arguments:
 
+    - `U` ({class}`qutip.Qobj` or {class}`numpy.ndarray`): Two-qubit gate, in
+      the canonical basis
+    - `ndigits` (`int`): Number of decimal digits to which to round the
+      result, for numerical stability, cf. the built-in {func}`round` function
+
+    Returns the tuple $(g_1, g_2, g_3)$ of local invariants (`float`).
+
+    Raises:
+
+    - `ValueError`: If `U` is not a 4×4 matrix
+
+    Example:
+
+    ```python
     >>> print("%.2f %.2f %.2f" % g1g2g3(qutip.core.gates.cnot()))
     0.00 0.00 1.00
+
+    ```
     """
     # mathematically, the determinant of U and UB is the same, but
     # we seem to get better numerical accuracy if we calculate detU with
@@ -47,17 +66,25 @@ def g1g2g3(U: Gate, ndigits=DEFAULT_WEYL_PRECISSION) -> GTuple:
 def g1g2g3_from_c1c2c3(
     c1: float, c2: float, c3: float, ndigits=DEFAULT_WEYL_PRECISSION
 ) -> GTuple:
-    """Calculate local invariants from the Weyl chamber coordinates
+    """Calculate the local invariants from the Weyl chamber coordinates.
 
-    Calculate the local invariants $(g_1, g_2, g_3)$ from the Weyl chamber
-    coordinates $(c_1, c_2, c_3)$, in units of π. The result is rounded to the
-    given precision, in order to enhance numerical stability (cf. `ndigits`
-    parameter of the built-in :func:`round` function)
+    Arguments:
+
+    - `c1`, `c2`, `c3` (`float`): Weyl chamber coordinates
+      $(c_1, c_2, c_3)$, in units of π
+    - `ndigits` (`int`): Number of decimal digits to which to round the
+      result, for numerical stability, cf. the built-in {func}`round` function
+
+    Returns the tuple $(g_1, g_2, g_3)$ of local invariants (`float`).
 
     Example:
-        >>> CNOT = qutip.core.gates.cnot()
-        >>> print("%.2f %.2f %.2f" % g1g2g3_from_c1c2c3(*c1c2c3(CNOT)))
-        0.00 0.00 1.00
+
+    ```python
+    >>> CNOT = qutip.core.gates.cnot()
+    >>> print("%.2f %.2f %.2f" % g1g2g3_from_c1c2c3(*c1c2c3(CNOT)))
+    0.00 0.00 1.00
+
+    ```
     """
     c1 *= pi
     c2 *= pi
@@ -74,12 +101,39 @@ def g1g2g3_from_c1c2c3(
 
 
 def J_T_LI(O: Gate, U: Gate, form='g'):
-    """Calculate value of the local-invariants functional
+    r"""Calculate the value of the local-invariants functional.
 
-    Args:
-        O: The optimal gate
-        U: The achieved gate
-        form (str): form of the functional to use, 'g' or 'c'
+    For `form='g'`, the value is
+
+    $$
+    \sum_{i=1}^{3} \Abs{\Delta g_i}^2
+    $$
+
+    where $\Delta g_i$ is the difference of the local invariants of `O` and
+    `U`, see {func}`.g1g2g3`. It is zero if the two gates are locally
+    equivalent.
+
+    For `form='c'`, the value is
+
+    $$
+    \prod_{i=1}^{3} \cos\left(\frac{\pi}{2} \Delta c_i\right)
+    $$
+
+    where $\Delta c_i$ is the difference of the Weyl chamber coordinates of `O`
+    and `U` in units of π, see {func}`.c1c2c3`. It is one if the two gates are
+    locally equivalent.
+
+    Arguments:
+
+    - `O` ({class}`qutip.Qobj` or {class}`numpy.ndarray`): The optimal gate
+    - `U` ({class}`qutip.Qobj` or {class}`numpy.ndarray`): The achieved gate
+    - `form` (`str`): Form of the functional to use, `'g'` or `'c'`
+
+    Returns the value of the functional (`float`).
+
+    Raises:
+
+    - `ValueError`: If `form` is not one of the supported values
     """
     if form == 'g':
         delta_g = np.array(g1g2g3(O)) - np.array(g1g2g3(U))
@@ -94,9 +148,27 @@ def J_T_LI(O: Gate, U: Gate, form='g'):
 def closest_LI(
     U: Gate, c1: float, c2: float, c3: float, method='leastsq', limit=1.0e-6
 ):
-    """Find the closest gate that has the given Weyl chamber coordinates
+    """Find the closest gate that has the given Weyl chamber coordinates.
 
-    The `c1`, `c2`, `c3` are given in units of π
+    The distance between two gates is the Hilbert-Schmidt norm of their
+    difference. It is minimized numerically, for different random starting
+    points, until the result agrees with the smallest distance for the
+    previous starting points.
+
+    Arguments:
+
+    - `U` ({class}`qutip.Qobj` or {class}`numpy.ndarray`): Two-qubit gate, in
+      the canonical basis
+    - `c1`, `c2`, `c3` (`float`): Weyl chamber coordinates, in units of π
+    - `method` (`str`): Name of the minimization method. Either `'leastsq'`
+      for {func}`scipy.optimize.leastsq`, or the name of a method of
+      {func}`scipy.optimize.minimize` that does not require a gradient.
+    - `limit` (`float`): Absolute difference to the previous smallest distance
+      below which the minimization is considered as converged. The limit is
+      automatically increased by an order of magnitude every 100 iterations.
+
+    Returns the gate with the coordinates $(c_1, c_2, c_3)$ that is closest to
+    `U` ({class}`qutip.Qobj`).
     """
     A = canonical_gate(c1, c2, c3)
 
@@ -107,22 +179,27 @@ def closest_LI(
 
 
 def _closest_gate(U, f_U, n, x_max=2 * pi, method='leastsq', limit=1.0e-6):
-    """Find the closest gate to U that fulfills the parametrization implied by
-    the function f_U
+    """Find the closest gate to `U` in the parametrization `f_U`.
 
-    Args:
-        U (Gate): Target gate
-        f_U (callable): function that takes an array of n values and returns an
-            gate.
-        n (integer): Number of parameters (size of the argument of f_U)
-        x_max (float): Maximum value for each element of the array passed as an
-            argument to f_U. There is no way to have different a different
-            range for the different elements
-        method (str): Name of mimimization method, either 'leastsq' or any of
-            the gradient-free methods implemented by scipy.optimize.mimize
-        limit (float): absolute error of the distance between the target gate
-            and the optimized gate for convergence. The limit is automatically
-            increased by an order of magnitude every 100 iterations
+    Arguments:
+
+    - `U` ({class}`qutip.Qobj` or {class}`numpy.ndarray`): Target gate
+    - `f_U` (callable): Function that takes an array of `n` values and returns
+      a gate
+    - `n` (`int`): Number of parameters (size of the argument of `f_U`)
+    - `x_max` (`float`): Maximum value in the random starting point for each
+      element of the array passed as an argument to `f_U`. There is no way to
+      have a different range for the different elements.
+    - `method` (`str`): Name of the minimization method, either `'leastsq'` or
+      any of the gradient-free methods implemented by
+      {func}`scipy.optimize.minimize`
+    - `limit` (`float`): Convergence limit for the absolute difference between
+      the distance (of the target gate and the optimized gate) for the current
+      starting point and the smallest distance for the previous starting
+      points. The limit is automatically increased by an order of magnitude
+      every 100 iterations.
+
+    Returns the optimized gate, i.e., the result of `f_U`.
     """
     logger = logging.getLogger(__name__)
     logger.debug("_closests_gate with method %s", method)
@@ -179,19 +256,23 @@ def _closest_gate(U, f_U, n, x_max=2 * pi, method='leastsq', limit=1.0e-6):
 
 
 def _vectorize(a, order='F'):
-    """Return vectorization of multi-dimensional numpy array or matrix `a`
+    """Return the vectorization of a multi-dimensional array or matrix `a`.
 
     Examples:
-        >>> a = np.array([1,2,3,4])
-        >>> _vectorize(a)
-        array([1, 2, 3, 4])
 
-        >>> a = np.array([[1,2],[3,4]])
-        >>> _vectorize(a)
-        array([1, 3, 2, 4])
+    ```python
+    >>> a = np.array([1, 2, 3, 4])
+    >>> _vectorize(a)
+    array([1, 2, 3, 4])
 
-        >>> _vectorize(a, order='C')
-        array([1, 2, 3, 4])
+    >>> a = np.array([[1, 2], [3, 4]])
+    >>> _vectorize(a)
+    array([1, 3, 2, 4])
+
+    >>> _vectorize(a, order='C')
+    array([1, 2, 3, 4])
+
+    ```
     """
     if isinstance(a, qutip.Qobj):
         a = a.full()
@@ -200,18 +281,15 @@ def _vectorize(a, order='F'):
 
 
 def _norm(v):
-    """Calculate the norm of a vector or matrix `v`, matching the inner product
-    defined in the `inner` routine. An algorithm like
-    Gram-Schmidt-Orthonormalization will only work if the choice of norm and
-    inner product are compatible.
+    """Calculate the norm of a vector or matrix `v`.
 
-    If `v` is a vector, the norm is the 2-norm (i.e. the standard Euclidian
+    If `v` is a vector, the norm is the 2-norm (i.e., the standard Euclidean
     vector norm).
 
-    If `v` is a matrix, the norm is the Hilbert-Schmidt (aka Frobenius) norm.
-    Note that the HS norm of a matrix is identical to the 2-norm of any
-    vectorization of that matrix (e.g. writing the columns of the matrix
-    underneat each other). Also, the HS norm of the m x 1 matrix is the same as
+    If `v` is a matrix, the norm is the Hilbert-Schmidt (also known as
+    Frobenius) norm. The HS norm of a matrix is identical to the 2-norm of any
+    vectorization of that matrix (e.g., writing the columns of the matrix
+    underneath each other). Also, the HS norm of an m×1 matrix is the same as
     the 2-norm of the equivalent m-dimensional vector.
     """
     if isinstance(v, qutip.Qobj):
@@ -223,37 +301,46 @@ def _norm(v):
 
 
 def make_LI_krotov_chi_constructor(gate, canonical_basis, unitarity_weight=0):
-    r"""Return a constructor for the χ's in an LI optimization.
+    r"""Constructor for the states $\ket{\chi}$ in an LI optimization.
 
-    Return a `chi_constructor` that determines the boundary condition of the
-    backwards propagation in an optimization towards the local equivalence
-    class of `gate` in Krotov's method, based on the foward-propagtion of the
-    Bell states.
+    :::{note}
+    This function is not implemented. Calling it raises a
+    `NotImplementedError`.
+    :::
 
-    Args:
-        gate (qutip.Qobj): A 4×4 quantum gate, in the `canonical_basis`.
-        canonical_basis (list[qutip.Qobj]): A list of four basis states that
-            define the canonical basis $\ket{00}$, $\ket{01}$, $\ket{10}$, and
-            $\ket{11}$ of the logical subspace.
-        unitarity_weight (float): A weight in [0, 1] that determines how much
-            emphasis is placed on  maintaining population in the logical
-            subspace.
+    The `chi_constructor` determines the boundary condition of the backward
+    propagation in an optimization towards the local equivalence class of
+    `gate` in Krotov's method, based on the forward propagation of the Bell
+    states.
 
-    Returns:
-        callable: a function ``chi_constructor(fw_states_T, *args)`` that
-        receive the result of a foward propagation of the Bell states (obtained
-        from `canonical_basis` via :func:`weylchamber.gates.bell_basis`), and
-        returns a list of statex $\ket{\chi}$ that are the boundary condition
-        for the backward propagation in Krotov's method. Positional arguments
-        beyond `fw_states_T` are ignored.
+    Arguments:
+
+    - `gate` ({class}`qutip.Qobj`): A 4×4 quantum gate, in the
+      `canonical_basis`
+    - `canonical_basis` (`list` of {class}`qutip.Qobj`): A list of four basis
+      states that define the canonical basis $\ket{00}$, $\ket{01}$,
+      $\ket{10}$, and $\ket{11}$ of the logical subspace
+    - `unitarity_weight` (`float`): A weight in [0, 1] that determines how much
+      emphasis is placed on maintaining population in the logical subspace
+
+    Returns a function `chi_constructor(fw_states_T, *args)` that receives the
+    result of a forward propagation of the Bell states (obtained from
+    `canonical_basis` via {func}`.bell_basis`), and returns a list of states
+    $\ket{\chi}$ that are the boundary condition for the backward propagation
+    in Krotov's method. Positional arguments beyond `fw_states_T` are ignored.
+
+    Raises:
+
+    - `NotImplementedError`: Always
     """
     # see make_PE_krotov_chi_constructor
     raise NotImplementedError()
 
 
 def _get_a_kl_PE(UB):
-    """Return the 4×4 `A_kl` coefficient matrix (:class:`qutip.Qobj`)
-    for the perfect-entanglers functional, for a given gate `UB` in the Bell
-    basis.
+    """Return the coefficient matrix for the perfect-entanglers functional.
+
+    This function is not implemented, see `_get_a_kl_PE` in
+    {mod}`weylchamber.perfect_entanglers`.
     """
     raise NotImplementedError()

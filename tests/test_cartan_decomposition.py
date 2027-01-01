@@ -20,8 +20,8 @@ SPECIAL_POINTS = {
     'iSWAP': (0.5, 0.5, 0),
     'SWAP': (0.5, 0.5, 0.5),
     'sqrtISWAP': (0.25, 0.25, 0),
-    'sqrtSWAP': (0.25, 0.25, 0.25),
-    'inverse sqrtSWAP': (0.75, 0.25, 0.25),
+    'inverse sqrtSWAP': (0.25, 0.25, 0.25),
+    'sqrtSWAP': (0.75, 0.25, 0.25),
     'weak CPHASE': (0.01, 0, 0),
 }
 

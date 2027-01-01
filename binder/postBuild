@@ -1,0 +1,5 @@
+#!/bin/bash
+# Install the package from the checked-out revision, with everything the
+# notebooks import.
+set -e
+python -m pip install --no-cache-dir . watermark

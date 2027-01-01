@@ -1,4 +1,4 @@
-* weylchamber version:
+* Weylchamber version:
 * Python version:
 * Operating System:
 

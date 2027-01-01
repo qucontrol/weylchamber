@@ -1,0 +1,173 @@
+[build-system]
+requires = ["uv_build>=0.9,<0.15"]
+build-backend = "uv_build"
+
+[project]
+name = "weylchamber"
+version = "0.6.0+dev"
+description = "Python package for analyzing two-qubit gates in the Weyl chamber"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Michael Goerz", email = "mail@michaelgoerz.net" },
+]
+keywords = [
+    "cartan decomposition",
+    "local invariants",
+    "perfect entanglers",
+    "quantum computing",
+    "qutip",
+    "two-qubit gates",
+    "weyl chamber",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "qutip>=5.1",
+    "scipy>=1.12",
+]
+
+[project.urls]
+Homepage = "https://github.com/qucontrol/weylchamber"
+Documentation = "https://qucontrol.github.io/weylchamber/"
+Changelog = "https://github.com/qucontrol/weylchamber/blob/master/CHANGELOG.md"
+Issues = "https://github.com/qucontrol/weylchamber/issues"
+
+[dependency-groups]
+dev = [
+    "pytest>=7",
+    "pytest-cov>=4",
+    "pytest-xdist>=3",
+    "packaging>=21",
+    "coverage>=7",
+    "coveralls>=3",
+    "ipdb>=0.13",
+    "ipykernel>=6.25",
+    "nbconvert>=7.8",
+    "nbval>=0.11",
+    "watermark>=2.4",
+]
+docs = [
+    "sphinx>=7",
+    "sphinx_rtd_theme>=2",
+    "sphinx-copybutton>=0.5",
+    "sphinx-autobuild>=2024.2",
+    "myst-parser>=2",
+    "docs-versions-menu>=0.6",
+    "gitpython>=3",
+    "sphinx-autodoc2>=0.5",
+    "nbsphinx>=0.9.3",
+]
+lint = [
+    "black>=24",
+    "isort>=5",
+    "flake8>=6",
+    "flake8-pyproject>=1",
+    "pylint>=3",
+    "pre-commit>=3.5",
+]
+release = [
+    "click>=8",
+    "gitpython>=3",
+    "packaging>=21",
+    "pytest>=7",
+]
+
+[tool.uv.build-backend]
+source-exclude = [".ipynb_checkpoints"]
+wheel-exclude = [".ipynb_checkpoints"]
+
+[tool.black]
+line-length = 79
+skip-string-normalization = true
+
+[tool.isort]
+known_first_party = ["weylchamber"]
+force_single_line = false
+lines_after_imports = -1
+line_length = 79
+use_parentheses = true
+multi_line_output = 3
+include_trailing_comma = true
+skip_glob = ["src/*/__init__.py"]
+
+[tool.flake8]
+exclude = ["docs"]
+max-line-length = 79
+extend-ignore = [
+    # See https://github.com/PyCQA/pycodestyle/issues/373
+    "E203",
+    # don't care about "ambiguous variable names"
+    "E741",
+    # when I use lambdas, I know what I'm doing
+    "E731",
+]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+
+[tool.coverage.run]
+relative_files = true
+source = ["weylchamber"]
+
+[tool.pylint."messages control"]
+disable = [
+    "invalid-name",
+    "unidiomatic-typecheck",
+    "consider-iterating-dictionary",
+    "consider-using-enumerate",
+    "too-many-lines",
+    "multiple-statements",
+    "wrong-spelling-in-comment",
+    "wrong-spelling-in-docstring",
+    "len-as-condition",
+    "import-error",
+    "too-many-function-args",
+    "assignment-from-none",
+    "too-many-instance-attributes",
+    "too-few-public-methods",
+    "too-many-public-methods",
+    "too-many-return-statements",
+    "too-many-branches",
+    "too-many-arguments",
+    "too-many-locals",
+    "too-many-statements",
+    "too-many-boolean-expressions",
+    "too-many-nested-blocks",
+    "exec-used",
+    "eval-used",
+    "using-constant-test",
+    "protected-access",
+    "global-statement",
+    "unused-argument",
+    "no-else-return",
+    "ungrouped-imports",
+    "unnecessary-lambda",
+]
+
+[tool.pylint.format]
+max-line-length = 79
+
+[tool.pylint.design]
+max-args = 10
+max-attributes = 15
+max-bool-expr = 10
+max-branches = 20
+max-locals = 30
+max-returns = 10
+max-statements = 200
+max-public-methods = 40

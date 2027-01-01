@@ -1,162 +1,138 @@
-.PHONY: clean clean-test clean-pyc clean-build clean-venvs line pep8 docs dist install develop help
-.DEFAULT_GOAL := help
-CONDA_PACKAGES = qutip
-TESTENV =
-#TESTENV = MATPLOTLIBRC=tests
-TESTOPTIONS = --doctest-modules --cov=weylchamber --nbval --sanitize-with docs/nbval_sanitize.cfg
-TESTS = src tests docs/*.rst docs/*.ipynb
+# Makefile for weylchamber development, built around uv.
+#
+# Run `make help` for an overview of the available targets.
 
+.PHONY: help develop repl test test-lowest test-notebooks coverage \
+        coverage-xml docs notebooks jupyter-lab \
+        black black-check isort isort-check flake8 pylint lint pre-commit \
+        check-changelog changelog \
+        dist dist-check test-upload upload release \
+        upgrade clean distclean
+
+.DEFAULT_GOAL := help
+
+# Python version for the development environment. Override on the command line,
+# e.g. `make PYTHON=3.11 test`. uv downloads the interpreter if it is missing.
+# If unset, uv picks the highest Python compatible with requires-python.
+ifdef PYTHON
+  PYTHON_ARG := --python $(PYTHON)
+endif
+
+# Dependency resolution strategy. Use `make test-lowest` to verify the project
+# against the lowest declared dependency versions.
+RESOLUTION ?= highest
+
+# All development tooling lives in dependency groups (see pyproject.toml).
+# `uv run` transparently creates and syncs the environment before running, and
+# installs this project *editable*, so every target below picks up uncommitted
+# source changes immediately, with no rebuild or reinstall step.
+UV := uv run $(PYTHON_ARG) --resolution $(RESOLUTION) --all-groups
+
+# Locations passed to the linters and formatters.
+SOURCES ?= src tests
+
+# Notebooks for `make test-notebooks` and `make notebooks`.
+NOTEBOOKS ?= $(sort $(wildcard docs/sources/*.ipynb))
 
 define PRINT_HELP_PYSCRIPT
 import re, sys
 
 for line in sys.stdin:
-	match = re.match(r'^([a-zA-Z_-]+):.*?## (.*)$$', line)
-	if match:
-		target, help = match.groups()
-		print("%-20s %s" % (target, help))
+    match = re.match(r'^([a-z0-9A-Z_-]+):.*?## (.*)$$', line)
+    if match:
+        target, help = match.groups()
+        print("%-20s %s" % (target, help))
 endef
 export PRINT_HELP_PYSCRIPT
 
-help:
+help:  ## show this help
 	@python -c "$$PRINT_HELP_PYSCRIPT" < $(MAKEFILE_LIST)
 
-clean: clean-build clean-pyc clean-test clean-venvs ## remove all build, test, coverage, and Python artifacts, as well as environments
-	$(MAKE) -C docs clean
+develop:  ## create or sync the development environment
+	uv sync $(PYTHON_ARG) --resolution $(RESOLUTION) --all-groups
 
-clean-build: ## remove build artifacts
-	rm -fr build/
-	rm -fr dist/
-	rm -fr .eggs/
-	rm -fr src/*.egg-info
-	find tests src -name '*.egg-info' -exec rm -fr {} +
-	find tests src -name '*.egg' -exec rm -f {} +
+repl:  ## start an IPython REPL in the development environment
+	$(UV) --with ipython ipython
 
-clean-pyc: ## remove Python file artifacts
-	find tests src -name '*.pyc' -exec rm -f {} +
-	find tests src -name '*.pyo' -exec rm -f {} +
-	find tests src -name '*~' -exec rm -f {} +
-	find tests src -name '__pycache__' -exec rm -fr {} +
+test:  ## run the test suite (without the notebooks)
+	$(UV) pytest -vvv --doctest-modules --doctest-glob="*.md" --cov=weylchamber --durations=10 -x -s src tests docs README.md CONTRIBUTING.md
 
-clean-test: ## remove test and coverage artifacts
-	rm -f .coverage
-	rm -fr htmlcov/
+test-lowest:  ## run the test suite against the lowest supported Python and dependencies
+	$(MAKE) PYTHON=3.11 RESOLUTION=lowest-direct test
 
-clean-venvs: ## remove testing/build environments
-	rm -fr .tox
-	rm -fr .venv
+test-notebooks:  ## verify the stored output of the notebooks in the documentation (NOTEBOOKS)
+	$(UV) pytest --nbval --nbval-sanitize-with docs/sources/nbval_sanitize.cfg --cov=weylchamber --cov-append --durations=10 $(NOTEBOOKS)
 
-lint: ## check style with flake8
-	flake8 src tests
-
-pep8: ## check style with pep8
-	pep8 src tests
-
-
-test: test39 ## run tests on every Python version
-
-.venv/py39/bin/py.test:
-	@conda create -y --override-channels -c defaults -p .venv/py39 python=3.9
-	@# if the conda installation does not work, simply comment out the following line, and let pip handle it
-	@conda install -y --override-channels -c defaults -c conda-forge -p .venv/py39 $(CONDA_PACKAGES)
-	@.venv/py39/bin/pip install -e .[dev]
-
-test39: .venv/py39/bin/py.test ## run tests for Python 3.9
-	$(TESTENV) $< -v $(TESTOPTIONS) $(TESTS)
-
-
-.venv/py38/bin/py.test:
-	@conda create -y --override-channels -c defaults -p .venv/py38 python=3.8
-	@# if the conda installation does not work, simply comment out the following line, and let pip handle it
-	#@conda install -y --override-channels -c defaults -c conda-forge -p .venv/py38 $(CONDA_PACKAGES)
-	@.venv/py38/bin/pip install -e .[dev]
-
-test38: .venv/py38/bin/py.test ## run tests for Python 3.8
-	$(TESTENV) $< -v $(TESTOPTIONS) $(TESTS)
-
-
-.venv/py37/bin/py.test:
-	@conda create -y --override-channels -c defaults -p .venv/py37 python=3.7
-	@# if the conda installation does not work, simply comment out the following line, and let pip handle it
-	#@conda install -y --override-channels -c defaults -c conda-forge -p .venv/py37 $(CONDA_PACKAGES)
-	@.venv/py37/bin/pip install -e .[dev]
-
-test37: .venv/py37/bin/py.test ## run tests for Python 3.7
-	$(TESTENV) $< -v $(TESTOPTIONS) $(TESTS)
-
-
-.venv/py39/bin/python: .venv/py39/bin/py.test
-
-.venv/py39/bin/sphinx-build: .venv/py39/bin/py.test
-
-docs: .venv/py39/bin/sphinx-build ## generate Sphinx HTML documentation, including API docs
-	$(MAKE) -C docs SPHINXBUILD=../.venv/py39/bin/sphinx-build clean
-	$(MAKE) -C docs SPHINXBUILD=../.venv/py39/bin/sphinx-build html
-	@echo "open docs/_build/html/index.html"
-
-spellcheck: .venv/py39/bin/sphinx-build ## check spelling in docs
-	@.venv/py39/bin/pip install sphinxcontrib-spelling
-	SPELLCHECK=en_US $(MAKE) -C docs SPHINXBUILD=../.venv/py39/bin/sphinx-build spelling
-
-coverage: test39  ## generate coverage report in ./htmlcov
-	.venv/py39/bin/coverage html
+coverage:  ## generate coverage report in ./htmlcov
+	$(UV) pytest --cov=weylchamber --cov-report=term --cov-report=html src tests
 	@echo "open htmlcov/index.html"
 
-test-upload: .venv/py39/bin/python clean-build clean-pyc dist ## package and upload a release to test.pypi.org
-	.venv/py39/bin/twine check dist/*
-	.venv/py39/bin/twine upload --repository-url https://test.pypi.org/legacy/ dist/*
+coverage-xml:  ## convert .coverage data to coverage.xml (for CI upload)
+	$(UV) coverage xml
 
-upload: .venv/py39/bin/python clean-build clean-pyc dist ## package and upload a release to pypi.org
-	.venv/py39/bin/twine check dist/*
-	.venv/py39/bin/twine upload dist/*
-
-release: clean .venv/py39/bin/python ## Create a new version, package and upload it
-	.venv/py39/bin/python ./scripts/release.py
-
-
-dist: .venv/py39/bin/python clean-build clean-pyc ## builds source and wheel package
-	@$< setup.py sdist
-	@$< setup.py bdist_wheel
-	ls -l dist
-
-dist-check: .venv/py39/bin/python  ## Check all dist files for correctness
-	.venv/py39/bin/twine check dist/*
-
-install: clean-build clean-pyc ## install the package to the active Python's site-packages
-	pip install .
-
-uninstall:  ## uinstall the package from the active Python's site-packages
-	pip uninstall weylchamber
-
-develop: clean-build clean-pyc ## install the package to the active Python's site-packages, in develop mode
-	pip install -e .
-
-develop-test: develop ## run tests within the active Python environment
-	$(TESTENV) py.test -v $(TESTOPTIONS) $(TESTS)
-
-develop-docs: develop  ## generate Sphinx HTML documentation, including API docs, within the active Python environment
-	$(MAKE) -C docs clean
-	$(MAKE) -C docs html
+docs:  ## generate Sphinx HTML documentation, including API docs
+	$(UV) sphinx-build -W --keep-going -j auto -b html docs/sources docs/_build/html
 	@echo "open docs/_build/html/index.html"
 
-.venv/py39/bin/jupyter: .venv/py39/bin/py.test
+notebooks:  ## re-execute the notebooks in the documentation in place (NOTEBOOKS)
+	$(UV) jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=python3 --ExecutePreprocessor.timeout=-1 $(NOTEBOOKS)
 
-# How to execute notebook files
-%.ipynb.log: %.ipynb .venv/py39/bin/jupyter
-	@echo ""
-	@.venv/py39/bin/jupyter nbconvert --to notebook --execute --inplace --allow-errors --ExecutePreprocessor.kernel_name='python3' --config=/dev/null $< 2>&1 | tee $@
+jupyter-lab:  ## run a JupyterLab server for editing the notebooks in the documentation
+	$(UV) --with jupyterlab jupyter lab docs/sources
 
-NOTEBOOKFILES = $(shell find docs/ -iname '*.ipynb'  -maxdepth 1)
-NOTEBOOKLOGS = $(patsubst %.ipynb,%.ipynb.log,$(NOTEBOOKFILES))
+black:  ## apply 'black' code style to all src and test files
+	$(UV) black $(SOURCES)
 
-notebooks: $(NOTEBOOKLOGS)  ## re-evaluate the notebooks
-	@echo ""
-	@echo "All notebook are now up to date; the were executed using the python3 kernel"
-	@.venv/py39/bin/jupyter kernelspec list | grep python3
+black-check:  ## check all src and test files for compliance to 'black' code style
+	$(UV) black --check --diff $(SOURCES)
 
-jupyter-notebook: .venv/py39/bin/jupyter  ## run a notebook server for editing the examples
-	.venv/py39/bin/jupyter notebook --config=/dev/null
+isort:  ## sort imports in all src and test files
+	$(UV) isort $(SOURCES)
 
-jupyter-lab: .venv/py39/bin/jupyter  ## run a jupyterlab server for editing the examples
-	@.venv/py39/bin/pip install jupyterlab
-	.venv/py39/bin/jupyter lab --config=/dev/null
+isort-check:  ## check all src and test files for correctly sorted imports
+	$(UV) isort --check-only --diff $(SOURCES)
+
+flake8:  ## check style with flake8 (advisory)
+	-$(UV) flake8 $(SOURCES)  # leading '-' ignores a non-zero exit
+
+pylint:  ## check the code with pylint (advisory)
+	-$(UV) pylint src  # leading '-' ignores a non-zero exit
+
+lint: black-check isort-check flake8 pylint check-changelog  ## run all linters
+
+check-changelog:  ## validate the reference links in CHANGELOG.md (no network)
+	python scripts/check_changelog.py
+
+changelog:  ## validate CHANGELOG.md and add any missing issue/PR link targets
+	python scripts/check_changelog.py --fix
+
+pre-commit:  ## install the pre-commit git hooks
+	$(UV) pre-commit install
+
+dist:  ## build a source distribution and wheel into ./dist
+	uv build --clear
+	ls -l dist
+
+dist-check: dist  ## check all dist files for correctness
+	uvx twine check dist/*
+
+test-upload: dist-check  ## package and upload a release to test.pypi.org
+	uvx twine upload --repository-url https://test.pypi.org/legacy/ dist/*
+
+upload: dist-check  ## package and upload a release to pypi.org
+	uvx twine upload dist/*
+
+release:  ## create a new version, package and upload it
+	$(UV) python scripts/release.py
+
+upgrade:  ## upgrade locked dependency versions to the latest compatible release
+	uv lock --upgrade
+
+clean:  ## remove build, test, and documentation artifacts
+	rm -rf build dist .eggs *.egg-info
+	rm -rf .pytest_cache .coverage htmlcov .mypy_cache .ruff_cache
+	rm -rf docs/_build docs/sources/apidocs
+	find . -type d -name __pycache__ -exec rm -rf {} +
+
+distclean: clean  ## remove all generated files, including the .venv environments
+	rm -rf .venv uv.lock

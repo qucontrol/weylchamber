@@ -1,3 +1,10 @@
+"""Perfect entanglers, and the functional for their optimization.
+
+The perfect entanglers are the two-qubit gates that can generate a maximally
+entangled state from a separable state. They form a polyhedron in the Weyl
+chamber.
+"""
+
 import numpy as np
 import qutip
 from numpy import pi, sin
@@ -17,13 +24,13 @@ __all__ = [
 ]
 
 
-#: Dictionary of Weyl chamber region name to normal vectors for the
-#: surface that separates the region from the polyhedron of perfect
-#: entanglers (pointing outwards from the PE's). The three regions are:
-#:
-#: * 'W0': region from the origin point (O) to the PE polyhedron
-#: * 'W0*': region from the A2 point to the PE polyhedron
-#: * 'W1': region from the A2 point (SWAP gate) to the PE polyhedron
+# Dictionary of Weyl chamber region name to normal vectors for the surface
+# that separates the region from the polyhedron of perfect entanglers (pointing
+# outwards from the PE polyhedron). The three regions are:
+#
+# * 'W0': region from the origin point (O) to the PE polyhedron
+# * 'W0*': region from the A1 point to the PE polyhedron
+# * 'W1': region from the A3 point (SWAP gate) to the PE polyhedron
 _normal = {
     'W0': (np.sqrt(2.0) / 2.0) * np.array((-1, -1, 0)),
     'W0*': (np.sqrt(2.0) / 2.0) * np.array((1, -1, 0)),
@@ -31,9 +38,9 @@ _normal = {
 }
 
 
-#: Dictionary of anchor points for the normal vectors (i.e., an arbitrary
-#: point on the surface that separates the region specified by the key
-#: from the perfect entanglers polyhedron
+# Dictionary of anchor points for the normal vectors (i.e., an arbitrary point
+# on the surface that separates the region specified by the key from the
+# perfect entanglers polyhedron)
 _anchor = {
     'W0': np.array((0.5, 0, 0)),
     'W0*': np.array((0.5, 0, 0)),
@@ -42,34 +49,51 @@ _anchor = {
 
 
 def project_to_PE(c1: float, c2: float, c3: float, check_weyl=True) -> CTuple:
-    """Project onto the boundary surface of the perfect entanglers
+    """Project onto the boundary surface of the perfect entanglers.
 
-    Return new tuple (c1', c2', c3') obtained by projecting the given input
-    point (c1, c2, c3) onto the closest boundary of the perfect entanglers
-    polyhedron. If the input point already is a perfect entangler, it will be
-    returned unchanged
+    Arguments:
+
+    - `c1`, `c2`, `c3` (`float`): Weyl chamber coordinates, in units of π
+    - `check_weyl` (`bool`): If `True`, raise an exception if the point is
+      outside of the Weyl chamber
+
+    Returns the new point $(c_1', c_2', c_3')$ obtained by projecting the
+    given input point $(c_1, c_2, c_3)$ onto the closest boundary of the
+    perfect entanglers polyhedron ({class}`numpy.ndarray`). If the input point
+    already is a perfect entangler, it is returned unchanged (`tuple` of
+    `float`).
+
+    Raises:
+
+    - `ValueError`: If `check_weyl` is `True` and the point is outside of the
+      Weyl chamber
 
     Example:
-        >>> from weylchamber.visualize import WeylChamber
-        >>> print("%.2f, %.2f, %.2f" % tuple(project_to_PE(*WeylChamber.A3)))
-        0.50, 0.25, 0.25
-        >>> print("%.3f, %.3f, %.3f" % tuple(project_to_PE(0.5, 0.5, 0.25)))
-        0.500, 0.375, 0.125
-        >>> print("%.3f, %.3f, %.3f" % tuple(project_to_PE(0.25, 0, 0)))
-        0.375, 0.125, 0.000
-        >>> print("%.3f, %.3f, %.3f" % tuple(project_to_PE(0.75, 0, 0)))
-        0.625, 0.125, 0.000
-        >>> print("%.3f, %.3f, %.3f" % tuple(project_to_PE(0.3125, 0.0625, 0.01)))
-        0.375, 0.125, 0.010
-        >>> print("%.1f, %.1f, %.1f" % tuple(project_to_PE(0.5, 0, 0)))
-        0.5, 0.0, 0.0
-        >>> print("%.1f, %.1f, %.1f" % tuple(project_to_PE(0.5, 0.2, 0.2)))
-        0.5, 0.2, 0.2
-        >>> try:
-        ...     project_to_PE(1.0, 0.5, 0)
-        ... except ValueError as e:
-        ...     print(e)
-        (1, 0.5, 0) is not in the Weyl chamber
+
+    ```python
+    >>> from weylchamber.visualize import WeylChamber
+    >>> print("%.2f, %.2f, %.2f" % tuple(project_to_PE(*WeylChamber.A3)))
+    0.50, 0.25, 0.25
+    >>> print("%.3f, %.3f, %.3f" % tuple(project_to_PE(0.5, 0.5, 0.25)))
+    0.500, 0.375, 0.125
+    >>> print("%.3f, %.3f, %.3f" % tuple(project_to_PE(0.25, 0, 0)))
+    0.375, 0.125, 0.000
+    >>> print("%.3f, %.3f, %.3f" % tuple(project_to_PE(0.75, 0, 0)))
+    0.625, 0.125, 0.000
+    >>> res = project_to_PE(0.3125, 0.0625, 0.01)
+    >>> print("%.3f, %.3f, %.3f" % tuple(res))
+    0.375, 0.125, 0.010
+    >>> print("%.1f, %.1f, %.1f" % tuple(project_to_PE(0.5, 0, 0)))
+    0.5, 0.0, 0.0
+    >>> print("%.1f, %.1f, %.1f" % tuple(project_to_PE(0.5, 0.2, 0.2)))
+    0.5, 0.2, 0.2
+    >>> try:
+    ...     project_to_PE(1.0, 0.5, 0)
+    ... except ValueError as e:
+    ...     print(e)
+    (1, 0.5, 0) is not in the Weyl chamber
+
+    ```
     """
     region = weyl_region(c1, c2, c3, check_weyl=check_weyl)
     if region == 'PE':
@@ -82,17 +106,34 @@ def project_to_PE(c1: float, c2: float, c3: float, check_weyl=True) -> CTuple:
 
 
 def concurrence(c1: float, c2: float, c3: float) -> float:
-    """Calculate the concurrence directly from the Weyl Chamber coordinates
+    r"""Calculate the concurrence directly from the Weyl chamber coordinates.
+
+    The concurrence is 1 inside the perfect entanglers polyhedron. Elsewhere in
+    the Weyl chamber, it is
+
+    $$
+    \max_{i \neq j} \Abs{\sin\left(\pi (c_i \pm c_j)\right)}.
+    $$
+
+    Arguments:
+
+    - `c1`, `c2`, `c3` (`float`): Weyl chamber coordinates, in units of π
+
+    Returns the concurrence (`float`).
 
     Example:
-        >>> import qutip
-        >>> from weylchamber.coordinates import c1c2c3
-        >>> '%.1f' % concurrence(*c1c2c3(qutip.core.gates.swap()))
-        '0.0'
-        >>> '%.1f' % concurrence(*c1c2c3(qutip.core.gates.cnot()))
-        '1.0'
-        >>> '%.1f' % concurrence(*c1c2c3(qutip.identity([2, 2])))
-        '0.0'
+
+    ```python
+    >>> import qutip
+    >>> from weylchamber.coordinates import c1c2c3
+    >>> '%.1f' % concurrence(*c1c2c3(qutip.core.gates.swap()))
+    '0.0'
+    >>> '%.1f' % concurrence(*c1c2c3(qutip.core.gates.cnot()))
+    '1.0'
+    >>> '%.1f' % concurrence(*c1c2c3(qutip.identity([2, 2])))
+    '0.0'
+
+    ```
     """
     if ((c1 + c2) >= 0.5) and (c1 - c2 <= 0.5) and ((c2 + c3) <= 0.5):
         # if we're inside the perfect-entangler polyhedron in the Weyl chamber
@@ -112,65 +153,81 @@ def concurrence(c1: float, c2: float, c3: float) -> float:
 
 
 def F_PE(g1: float, g2: float, g3: float) -> float:
-    """Evaluate the Perfect-Entangler Functional
+    r"""Evaluate the perfect-entanglers functional.
+
+    $$
+    F_{PE} = g_3 \sqrt{g_1^2 + g_2^2} - g_1
+    $$
+
+    The functional is zero on the surfaces that separate the perfect entanglers
+    polyhedron from the other regions of the Weyl chamber. It is positive in
+    the regions `'W0'` and `'W0*'` of the Weyl chamber, and negative in the
+    region `'W1'`, see {func}`.point_in_region`. Inside the polyhedron, it can
+    have either sign.
+
+    Arguments:
+
+    - `g1`, `g2`, `g3` (`float`): Local invariants, see {func}`.g1g2g3`
+
+    Returns the value of the functional (`float`).
 
     Example:
-        >>> import qutip
-        >>> from weylchamber.local_invariants import g1g2g3
-        >>> "%.1f" % F_PE(*g1g2g3(qutip.core.gates.cnot()))
-        '0.0'
-        >>> "%.1f" % F_PE(*g1g2g3(qutip.identity([2, 2])))
-        '2.0'
+
+    ```python
+    >>> import qutip
+    >>> from weylchamber.local_invariants import g1g2g3
+    >>> "%.1f" % F_PE(*g1g2g3(qutip.core.gates.cnot()))
+    '0.0'
+    >>> "%.1f" % F_PE(*g1g2g3(qutip.identity([2, 2])))
+    '2.0'
+
+    ```
     """
     return g3 * (g1**2 + g2**2) ** 0.5 - g1 + 0.0
 
 
 def make_PE_krotov_chi_constructor(canonical_basis, unitarity_weight=0):
-    r"""Return a constructor for the χ's in a PE optimization.
+    r"""Constructor for the states $\ket{\chi_i}$ in a PE optimization.
 
-    Return a `chi_constructor` that determines the boundary condition of the
-    backwards propagation in an optimization towards a perfect entangler in
-    Krotov's method, based on the foward-propagtion of the Bell states. In
-    detail, the function returns a callable function that calculates
+    The returned `chi_constructor` determines the boundary condition of the
+    backward propagation in an optimization towards a perfect entangler in
+    Krotov's method, based on the forward propagation of the Bell states. In
+    detail, it calculates
 
-    .. math::
+    $$
+    \ket{\chi_{i}}
+    = -\left.\frac{\partial F_{PE}}{\partial \bra{\phi_i}}
+      \right\vert_{\ket{\phi_{i}(T)}}
+    $$
 
-        \ket{\chi_{i}}
-        =
-        \frac{\partial F_{PE}}{\partial \bra{\phi_i}}
-        \Bigg|_{\ket{\phi_{i}(T)}}
+    for all $i$, with $\ket{\phi_{0}(T)}, \dots, \ket{\phi_{3}(T)}$ the
+    forward-propagated Bell states at final time $T$, cf. Eq. (33b) in
+    [Goerz et al., Phys. Rev. A 91, 062307
+    (2015)](https://doi.org/10.1103/PhysRevA.91.062307). $F_{PE}$ is the
+    perfect-entanglers functional {func}`.F_PE`. For the details of the
+    derivative, see Appendix G in [M. H. Goerz, *Optimizing Robust Quantum
+    Gates in Open Quantum Systems*, PhD thesis, University of Kassel
+    (2015)](https://michaelgoerz.net/research/diss_goerz.pdf).
 
-    for all $i$ with $\ket{\phi_{0}(T)}, ..., \ket{\phi_{3}(T)}$ the forward
-    propagated Bell states at final time $T$, cf. Eq. (33b) in Ref. [1].
-    $F_{PE}$ is the perfect-entangler functional
-    :func:`~weylchamber.perfect_entanglers.F_PE`. For the details of the
-    derivative see Appendix G in Ref. [2].
+    In the region `'W1'` of the Weyl chamber (see {func}`.point_in_region`),
+    where $F_{PE}$ is negative, the states have the opposite sign, so that the
+    optimization goes towards the perfect entanglers, not towards SWAP.
 
-    References:
+    Arguments:
 
-    [1] `M. H. Goerz, et al., Phys. Rev. A 91, 062307 (2015)
-    <https://doi.org/10.1103/PhysRevA.91.062307>`_
+    - `canonical_basis` (`list` of {class}`qutip.Qobj`): A list of four basis
+      states that define the canonical basis $\ket{00}$, $\ket{01}$,
+      $\ket{10}$, and $\ket{11}$ of the logical subspace
+    - `unitarity_weight` (`float`): A weight in [0, 1] that determines how much
+      emphasis is placed on maintaining population in the logical subspace.
+      Values outside of this range are clipped.
 
-    [2] `M. H. Goerz, Optimizing Robust Quantum Gates in Open Quantum Systems.
-    PhD thesis, University of Kassel, 2015
-    <https://michaelgoerz.net/research/diss_goerz.pdf>`_
-
-    Args:
-        canonical_basis (list[qutip.Qobj]): A list of four basis states that
-            define the canonical basis $\ket{00}$, $\ket{01}$, $\ket{10}$, and
-            $\ket{11}$ of the logical subspace.
-        unitarity_weight (float): A weight in [0, 1] that determines how much
-            emphasis is placed on  maintaining population in the logical
-            subspace.
-
-    Returns:
-        callable: a function ``chi_constructor(fw_states_T, **kwargs)`` that
-        receives the result of a foward propagation of the Bell states
-        (obtained from `canonical_basis` via
-        :func:`weylchamber.gates.bell_basis`), and returns a list of statex
-        $\ket{\chi_{i}}$ that are the boundary condition for the backward
-        propagation in Krotov's method. Positional arguments beyond
-        `fw_states_T` are ignored.
+    Returns a function `chi_constructor(fw_states_T, **kwargs)` that receives
+    the result of a forward propagation of the Bell states (obtained from
+    `canonical_basis` via {func}`.bell_basis`), and returns a list of states
+    $\ket{\chi_{i}}$ that are the boundary condition for the backward
+    propagation in Krotov's method. Keyword arguments other than `fw_states_T`
+    are ignored.
     """
 
     bell_basis = get_bell_basis(canonical_basis)
@@ -182,7 +239,7 @@ def make_PE_krotov_chi_constructor(canonical_basis, unitarity_weight=0):
         w = 1
 
     def chi_constructor(fw_states_T, **kwargs):
-        # *args is ignored, it exists so that the chi_constructor fits the
+        # **kwargs is ignored, it exists so that the chi_constructor fits the
         # krotov API directly
         UB = construct_gate(bell_basis, fw_states_T)
         A = (Qmagic * _get_a_kl_PE(UB)) / 2
@@ -205,9 +262,14 @@ def make_PE_krotov_chi_constructor(canonical_basis, unitarity_weight=0):
 
 
 def _get_a_kl_PE(UB):
-    """Return the 4×4 `A_kl` coefficient matrix (:class:`qutip.Qobj`)
-    for the perfect-entanglers functional, for a given gate `UB` in the Bell
-    basis.
+    """Return the coefficient matrix for the perfect-entanglers functional.
+
+    Arguments:
+
+    - `UB` ({class}`qutip.Qobj`): The achieved two-qubit gate, in the Bell
+      basis
+
+    Returns the 4×4 matrix of the coefficients `A_kl` ({class}`qutip.Qobj`).
     """
 
     # Compute auxiliary scalar quantities
@@ -369,13 +431,13 @@ def _get_a_kl_PE(UB):
 
 
 def _cmat4_det(m):
-    """Calculates the complex determinant of a 4x4 matrix.
+    r"""Calculate the complex determinant of a 4×4 matrix.
 
-    Args:
-        m (qutip.Qobj): A 4x4 quantum gate for a two-qubit system
+    Arguments:
 
-    Returns:
-        float: The determinant $\det(m)$
+    - `m` ({class}`qutip.Qobj`): A 4×4 quantum gate for a two-qubit system
+
+    Returns the determinant $\det(m)$ (`complex`).
     """
     d = (
         m[0, 3] * m[1, 2] * m[2, 1] * m[3, 0]
@@ -407,22 +469,22 @@ def _cmat4_det(m):
 
 
 def _dDetUdAlpha(U, a, b):
-    """Calculates
+    r"""Calculate the derivative of det(U) for the real part of U[a, b].
 
-    .. math::
+    $$
+    \partial \det(U) / \partial \alpha_{a,b} = \det(U'_{a,b})
+    $$
 
-        \partial \det(U) / \partial \\alpha_{a,b} = \det(U'_{a,b})
+    where $U'_{a,b}$ is constructed from $U$ by replacing the row $a$ with the
+    unit vector $b$, and $\alpha$ is the real part of $U$.
 
-    where $U'$ is constructed from $U$ by replacing the row $a$ with the unit
-    vector $b$ and $\\alpha$ is the real part of $U$.
+    Arguments:
 
-    Args:
-        U (qutip.Qobj): A 4x4 quantum gate for a two-qubit system
-        a (integer): An integer specifying the derivative
-        b (integer): An integer specifying the derivative
+    - `U` ({class}`qutip.Qobj`): A 4×4 quantum gate for a two-qubit system
+    - `a` (`int`): The row index $a$
+    - `b` (`int`): The column index $b$
 
-    Returns:
-        float: The derivative as specified by $a$ and $b$
+    Returns the derivative as specified by $a$ and $b$ (`complex`).
     """
     U_prime = np.zeros(shape=(4, 4), dtype=complex)
     for i in range(4):
@@ -436,21 +498,21 @@ def _dDetUdAlpha(U, a, b):
 
 
 def _dDetUdBeta(U, a, b):
-    """Calculates
+    r"""Calculate the derivative of det(U) for the imaginary part of U[a, b].
 
-    .. math::
+    $$
+    \partial \det(U) / \partial \beta_{a,b} = i \det(U'_{a,b})
+    $$
 
-        \partial \det(U) / \partial \\beta_{a,b} = \det(U'_{a,b})
+    where $U'_{a,b}$ is constructed from $U$ by replacing the row $a$ with the
+    unit vector $b$, and $\beta$ is the imaginary part of $U$.
 
-    where $U'$ is constructed from $U$ by replacing the row $a$ with the unit
-    vector $b$ and $\\beta$ is the imaginary part of $U$.
+    Arguments:
 
-    Args:
-        U (qutip.Qobj): A 4x4 quantum gate for a two-qubit system
-        a (integer): An integer specifying the derivative
-        b (integer): An integer specifying the derivative
+    - `U` ({class}`qutip.Qobj`): A 4×4 quantum gate for a two-qubit system
+    - `a` (`int`): The row index $a$
+    - `b` (`int`): The column index $b$
 
-    Returns:
-        float: The derivative as specified by $a$ and $b$
+    Returns the derivative as specified by $a$ and $b$ (`complex`).
     """
     return 1j * _dDetUdAlpha(U, a, b)

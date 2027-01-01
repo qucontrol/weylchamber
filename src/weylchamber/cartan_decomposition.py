@@ -1,6 +1,4 @@
-"""Cartan decomposition of two-qubit gates"""
-
-from typing import Tuple
+"""Cartan decomposition of two-qubit gates."""
 
 import numpy as np
 import qutip
@@ -19,53 +17,57 @@ _SIGMA = [op.full() for op in (qutip.sigmax(), qutip.sigmay(), qutip.sigmaz())]
 _SIGMA_SIGMA = [op.full() for op in (SxSx, SySy, SzSz)]
 
 
-def cartan_decomposition(U: Gate) -> Tuple[Qobj, Qobj, Qobj]:
-    r"""Calculate the Cartan decomposition of the given U in U(4)
+def cartan_decomposition(U: Gate) -> tuple[Qobj, Qobj, Qobj]:
+    r"""Calculate the Cartan decomposition of the given `U` in U(4).
 
-    .. math::
+    $$
+    \Op{U} = e^{i \alpha} \Op{k}_1  \Op{A}  \Op{k}_2
+    $$
 
-        \Op{U} = e^{i \alpha} \Op{k}_1  \Op{A}  \Op{k}_2
+    Arguments:
 
-    Args:
-        U: Two-qubit quantum gate. Must be unitary.
+    - `U` ({class}`qutip.Qobj` or {class}`numpy.ndarray`): Two-qubit quantum
+      gate. Must be unitary.
 
-    Returns:
-        tuple $(\Op{k}_1, \Op{A}, \Op{k}_2)$ where $\Op{k}_1$ and $\Op{k}_2$
-        are local operations in SU(2) x SU(2), and $\Op{A}$ is the
-        :func:`.canonical_gate` for the Weyl chamber coordinates of `U`.
+    Returns a tuple $(\Op{k}_1, \Op{A}, \Op{k}_2)$ of {class}`qutip.Qobj`,
+    where $\Op{k}_1$ and $\Op{k}_2$ are local operations in SU(2) × SU(2), and
+    $\Op{A}$ is the {func}`.canonical_gate` for the Weyl chamber coordinates of
+    `U`.
 
     Raises:
-        ValueError: if `U` is not a unitary 4×4 matrix
+
+    - `ValueError`: If `U` is not a unitary 4×4 matrix
 
     Example:
 
-        The global phase is not part of the result. It follows from the
-        product of the three factors:
+    The global phase is not part of the result. It follows from the product of
+    the three factors:
 
-        >>> U = qutip.core.gates.cnot()
-        >>> k1, A, k2 = cartan_decomposition(U)
-        >>> phase_factor = ((k1 * A * k2).dag() * U).tr() / 4
-        >>> assert (phase_factor * k1 * A * k2 - U).norm() < 1e-13
+    ```python
+    >>> U = qutip.core.gates.cnot()
+    >>> k1, A, k2 = cartan_decomposition(U)
+    >>> phase_factor = ((k1 * A * k2).dag() * U).tr() / 4
+    >>> assert (phase_factor * k1 * A * k2 - U).norm() < 1e-13
 
-    Notes:
+    ```
 
-        The phase factor $e^{i \alpha}$ is one of the four values of
-        $(\det \Op{U})^{\frac{1}{4}}$, but not necessarily the principal one.
+    :::{note}
+    The phase factor $e^{i \alpha}$ is one of the four values of
+    $(\det \Op{U})^{\frac{1}{4}}$, but not necessarily the principal one.
 
-        The local operations are not unique. If $\Op{U}$ is on a face of the
-        Weyl chamber other than $c_3 = 0$, they have continuous degrees of
-        freedom.
+    The local operations are not unique. If $\Op{U}$ is on a face of the Weyl
+    chamber other than $c_3 = 0$, they have continuous degrees of freedom.
 
-        If you are working with a logical subspace, you should unitarize U
-        before calculating the Cartan decomposition. Deviations from unitarity
-        below $10^{-8}$ are allowed; the result is then the decomposition of
-        the closest unitary matrix.
+    If you are working with a logical subspace, you should unitarize `U` before
+    calculating the Cartan decomposition. Deviations from unitarity below
+    $10^{-8}$ are allowed; the result is then the decomposition of the closest
+    unitary matrix.
+    :::
 
-    References:
-
-        * Zhang et al. PRA 67, 042313 (2003)
-
-        * Bullock and Markov. PRA 68, 012318 (2003)
+    See [Zhang et al., Phys. Rev. A 67, 042313
+    (2003)](https://doi.org/10.1103/PhysRevA.67.042313) and [Bullock and
+    Markov, Phys. Rev. A 68, 012318
+    (2003)](https://doi.org/10.1103/PhysRevA.68.012318).
     """
     if isinstance(U, Qobj):
         U = U.full()
@@ -77,8 +79,8 @@ def cartan_decomposition(U: Gate) -> Tuple[Qobj, Qobj, Qobj]:
     V, _, Wh = np.linalg.svd(U)
     U = V @ Wh  # closest unitary matrix
 
-    # In the magic basis, UB = O_1 F O_2 with O_1, O_2 in SO(4) and the diagonal
-    # matrix F = exp(i θ). Thus, O_2 diagonalizes m = O_2^T F^2 O_2.
+    # In the magic basis, UB = O_1 F O_2 with O_1, O_2 in SO(4) and the
+    # diagonal matrix F = exp(i θ). Thus, O_2 diagonalizes m = O_2^T F^2 O_2.
     UB = _Q.conj().T @ U @ _Q
     m = UB.T @ UB
     O_2 = _real_eigenbasis(m)
@@ -103,10 +105,10 @@ def cartan_decomposition(U: Gate) -> Tuple[Qobj, Qobj, Qobj]:
 
 
 def _real_eigenbasis(m):
-    """Return a matrix O in SO(4) for which O m O^T is diagonal
+    """Return a matrix O in SO(4) for which O m O^T is diagonal.
 
     The matrix `m` must be unitary and symmetric. Its eigenvectors can be
-    chosen as real, but the eigenvectors that :func:`numpy.linalg.eig` returns
+    chosen as real, but the eigenvectors that {func}`numpy.linalg.eig` returns
     for degenerate eigenvalues are neither real nor orthogonal. They are
     accurate only if the eigenvalues are well separated.
 
@@ -131,15 +133,16 @@ def _real_eigenbasis(m):
 
 
 def _move_to_weyl_chamber(k1, c, k2, tol=1e-12):
-    """Move the coordinates `c` (units of π) into the Weyl chamber
+    """Move the coordinates `c` (in units of π) into the Weyl chamber.
 
     Return new `k1`, `c`, `k2` so that k1 A(c) k2 is unchanged, up to a global
-    phase. On the base of the chamber (c3 = 0), choose the point with c1 <= 0.5.
+    phase. On the base of the chamber (c3 = 0), choose the point with
+    c1 <= 0.5.
     """
     c = np.array(c)
 
     def shift(i, n):
-        """Add n to c[i]"""
+        """Add n to c[i]."""
         nonlocal k2
         c[i] += n
         if n % 2 != 0:
@@ -151,12 +154,12 @@ def _move_to_weyl_chamber(k1, c, k2, tol=1e-12):
         k2 = V.conj().T @ k2
 
     def flip(i, j):
-        """Reverse the signs of c[i] and c[j]"""
+        """Reverse the signs of c[i] and c[j]."""
         conjugate(np.kron(1j * _SIGMA[3 - i - j], np.identity(2)))
         c[[i, j]] *= -1
 
     def sort():
-        """Sort c in descending order"""
+        """Sort c in descending order."""
         for i, j in [(0, 1), (1, 2), (0, 1)]:
             if c[i] < c[j]:
                 R = (np.identity(2) + 1j * _SIGMA[3 - i - j]) / np.sqrt(2)
