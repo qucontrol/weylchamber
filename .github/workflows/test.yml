@@ -15,6 +15,9 @@ jobs:
   run_tests:
     name: ${{ matrix.title || matrix.os }}
     runs-on: ${{ matrix.os }}
+    env:
+      # Without this, uv would use the Python that the runner comes with.
+      UV_PYTHON: ${{ matrix.python || '3.15' }}
     strategy:
       fail-fast: false
       matrix:
@@ -57,7 +60,7 @@ jobs:
 
       - name: Run tests
         if: matrix.lowest != true && matrix.notebooks != true
-        run: make ${{ matrix.python && format('PYTHON={0}', matrix.python) }} test
+        run: make test
 
       - name: Run tests (lowest versions)
         if: matrix.lowest == true

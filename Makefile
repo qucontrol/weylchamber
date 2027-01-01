@@ -13,7 +13,7 @@
 
 # Python version for the development environment. Override on the command line,
 # e.g. `make PYTHON=3.11 test`. uv downloads the interpreter if it is missing.
-# If unset, uv picks the highest Python compatible with requires-python.
+# If unset, uv picks an installed Python compatible with requires-python.
 ifdef PYTHON
   PYTHON_ARG := --python $(PYTHON)
 endif

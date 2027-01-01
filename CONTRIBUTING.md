@@ -92,7 +92,7 @@ From a checkout of the repository, run
 make test
 ~~~
 
-to run the entire suite except for the tutorial notebook. By default, uv selects the highest supported Python; use e.g. `make PYTHON=3.11 test` to run on a specific interpreter, or `make test-lowest` to test against the lowest supported Python and dependency versions.
+to run the entire suite except for the tutorial notebook. By default, uv selects an installed Python that is supported; use e.g. `make PYTHON=3.11 test` to run on a specific interpreter, or `make test-lowest` to test against the lowest supported Python and dependency versions.
 
 Tests live in the `tests` subfolder, in files named `test_*.py` containing functions named `test_*`. In addition, [doctests](https://docs.python.org/3/library/doctest.html) in docstrings and in the documentation source files are collected and run. Write doctests inside fenced ` ```python ` blocks, with a blank line before the closing fence.
 
