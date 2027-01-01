@@ -29,11 +29,17 @@ def c1c2c3(U: Gate, ndigits=DEFAULT_WEYL_PRECISSION) -> CTuple:
     `round` function). Otherwise, rounding errors would likely to result in
     points that are not in the Weyl chamber, e.g. (0.1, 0.0, 1.0e-13)
 
+    On the base of the Weyl chamber, $c_3 = 0$, the points $(c_1, c_2, 0)$ and
+    $(1 - c_1, c_2, 0)$ are locally equivalent. The result is always the point
+    with $c_1 \\leq 0.5$.
+
     Algorithm from Childs et al., PRA 68, 052311 (2003).
 
     Example:
         >>> print("%.2f %.2f %.2f" % c1c2c3(qutip.core.gates.cnot()))
         0.50 0.00 0.00
+        >>> print("%.2f %.2f %.2f" % c1c2c3(canonical_gate(0.75, 0.25, 0)))
+        0.25 0.25 0.00
     """
     U = qutip.Qobj(U, dims=[[2, 2], [2, 2]])
     if U.shape != (4, 4):
@@ -42,9 +48,9 @@ def c1c2c3(U: Gate, ndigits=DEFAULT_WEYL_PRECISSION) -> CTuple:
     ev = np.linalg.eigvals(
         ((U * U_tilde).full())/np.sqrt(complex(np.linalg.det(U.full()))))
     two_S = np.angle(ev) / np.pi
-    for i in range(len(two_S)):
-        if two_S[i] <= -0.5:
-            two_S[i] += 2.0
+    # The tolerance puts eigenvalues that are at the branch cut up to rounding
+    # errors (SWAP) on the same side. It also guarantees n >= 0.
+    two_S[two_S < -0.5 + 1e-10] += 2.0
     S = np.sort(two_S / 2.0)[::-1]  # sort decreasing
     n = int(round(sum(S)))
     S -= np.r_[np.ones(n), np.zeros(4-n)]
@@ -54,9 +60,13 @@ def c1c2c3(U: Gate, ndigits=DEFAULT_WEYL_PRECISSION) -> CTuple:
     if c3 < 0:
         c1 = 1 - c1
         c3 = -c3
-    return (round(c1+0.0, ndigits),  # adding 0.0 turns -0.0 into +0.0
-            round(c2+0.0, ndigits),
-            round(c3+0.0, ndigits))
+    if round(c3, min(ndigits, 12)) == 0:  # base of the Weyl chamber
+        c3 = 0.0
+        if c1 > 0.5:
+            c1 = max(1 - c1, c2)
+    return (round(c1, ndigits) + 0.0,  # adding 0.0 turns -0.0 into +0.0
+            round(c2, ndigits) + 0.0,
+            round(c3, ndigits) + 0.0)
 
 
 def point_in_weyl_chamber(
